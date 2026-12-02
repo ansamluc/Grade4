@@ -300,9 +300,21 @@
   @media print {
     body > *:not(#printArea) { display: none !important; }
     #printArea { display: block; color: #000; }
-    #printArea .pq { margin-bottom: 16px; font-size: 12pt; }
+    #printArea { font-size: 12pt; line-height: 1.4; }
+    #printArea h2 { font-size: 16pt; margin: 4px 0 14px; padding-bottom: 6px; border-bottom: 2px solid #000; }
+    #printArea h3 { font-size: 13pt; margin: 18px 0 10px; }
+    #printArea .pq { margin: 0 0 18px; font-size: 12pt; break-inside: avoid; page-break-inside: avoid; }
+    #printArea .pq-stem { display: flex; gap: 6px; margin-bottom: 6px; }
+    #printArea .pq-num { font-weight: bold; min-width: 1.8em; }
+    #printArea .pq-opts { list-style: none; margin: 0; padding: 0 0 0 2.4em; }
+    #printArea .pq-opts li { display: flex; gap: 6px; margin: 3px 0; }
+    #printArea .pq-letter { font-weight: bold; min-width: 1.4em; }
     #printArea .key-page { page-break-before: always; }
   }
+  /* Stacked fractions (Math Ch3) */
+  .frac { display:inline-flex; flex-direction:column; align-items:center; vertical-align:middle; font-size:0.85em; line-height:1.15; margin:0 2px; }
+  .frac sup, .frac sub { font-size:1em; vertical-align:baseline; position:static; padding:0 2px; }
+  .frac sup { border-bottom:1.5px solid currentColor; }
 </style>
 </head>
 <body>
@@ -625,11 +637,11 @@
       <p class="intro" id="chapterLessonIntro"></p>
       <div id="chapterLessonCards"></div>
       <div id="chapterLessonWorksheet"></div>
-      <div class="set-controls">
+      <div class="set-controls" id="chapterLessonPracticeControls">
         <span class="score-pill" id="chapterLessonQuiz-score"></span>
         <button class="print-btn" style="margin:0" onclick="renderChapterLessonPractice()">🔄 New practice set</button>
       </div>
-      <div class="practice-block">
+      <div class="practice-block" id="chapterLessonPracticeBlock">
         <h3 id="chapterLessonQuizTitle">Lesson Practice</h3>
         <div id="chapterLessonQuizQs"></div>
       </div>
@@ -7854,6 +7866,97 @@
         {"prompt": "A number ends in <strong>0</strong>. It is definitely a multiple of which numbers?", "options": ["2, 5, and 10", "3 and 9", "4 and 8", "only 10"], "answer": "2, 5, and 10", "why": "A last digit of 0 passes the 2 test (even), the 5 test (0 or 5), and the 10 test (0).", "mult": true},
         {"prompt": "729 is a multiple of 9. Is it also a multiple of 3?", "options": ["Yes — its digit sum, 18, is divisible by 3", "No — only 9", "No — it is odd", "Yes — it ends in 9"], "answer": "Yes — its digit sum, 18, is divisible by 3", "why": "Every multiple of 9 is also a multiple of 3, because a sum divisible by 9 is also divisible by 3.", "mult": true},
         {"prompt": "Which number is a multiple of <strong>both 2 and 5</strong>?", "options": ["340", "345", "342", "335"], "answer": "340", "why": "It must end in 0 to be even AND end in 0 or 5. 340 ends in 0.", "mult": true},
+      ],
+    },
+    chapter3: {
+      name: "Chapter 3: Fractions and Mixed Numbers",
+      lessonName: "Chapter 3 Summary Lesson",
+      lessons: [
+        {"title": "1. 🟰 Equivalent Fractions", "rule": "<strong>Equivalent fractions</strong> name the same amount. To find one, <strong>multiply</strong> or <strong>divide</strong> the numerator AND the denominator by the <em>same</em> number.", "tip": "Whatever you do to the top, do to the bottom!", "examples": [{"label": "✖️ Multiply", "text": "<span class='frac'><sup>2</sup><sub>3</sub></span> = <span class='frac'><sup>2 × 2</sup><sub>3 × 2</sub></span> = <span class='frac'><sup>4</sup><sub>6</sub></span>"}, {"label": "➗ Divide", "text": "<span class='frac'><sup>3</sup><sub>12</sub></span> = <span class='frac'><sup>3 ÷ 3</sup><sub>12 ÷ 3</sub></span> = <span class='frac'><sup>1</sup><sub>4</sub></span>"}, {"label": "📋 First four equivalent fractions of ¼", "text": "<span class='frac'><sup>1</sup><sub>4</sub></span> = <span class='frac'><sup>2</sup><sub>8</sub></span> = <span class='frac'><sup>3</sup><sub>12</sub></span> = <span class='frac'><sup>4</sup><sub>16</sub></span> = <span class='frac'><sup>5</sup><sub>20</sub></span>"}]},
+        {"title": "2. ✂️ Simplest Form", "rule": "A fraction is in <strong>simplest form</strong> when the only number that divides both the numerator and the denominator is 1. Divide both by the biggest number that goes into both.", "tip": "Keep dividing until you can't divide both numbers any more.", "examples": [{"label": "Example", "text": "<span class='frac'><sup>6</sup><sub>8</sub></span> = <span class='frac'><sup>6 ÷ 2</sup><sub>8 ÷ 2</sub></span> = <span class='frac'><sup>3</sup><sub>4</sub></span>"}, {"label": "Example", "text": "<span class='frac'><sup>9</sup><sub>12</sub></span> = <span class='frac'><sup>9 ÷ 3</sup><sub>12 ÷ 3</sub></span> = <span class='frac'><sup>3</sup><sub>4</sub></span>"}]},
+        {"title": "3. ⚖️ Comparing with a Common Denominator", "rule": "To compare <strong>unlike fractions</strong>, rename them so they have the <strong>same denominator</strong>. Then compare the numerators.", "tip": "List equivalent fractions for each until you find a denominator they share.", "examples": [{"label": "Find twelfths", "text": "<span class='frac'><sup>3</sup><sub>4</sub></span> = <span class='frac'><sup>6</sup><sub>8</sub></span> = <span class='frac'><sup>9</sup><sub>12</sub></span> &nbsp;&nbsp; <span class='frac'><sup>1</sup><sub>3</sub></span> = <span class='frac'><sup>2</sup><sub>6</sub></span> = <span class='frac'><sup>3</sup><sub>9</sub></span> = <span class='frac'><sup>4</sup><sub>12</sub></span>"}, {"label": "Compare", "text": "<span class='frac'><sup>9</sup><sub>12</sub></span> is greater than <span class='frac'><sup>4</sup><sub>12</sub></span>. So <strong><span class='frac'><sup>3</sup><sub>4</sub></span> &gt; <span class='frac'><sup>1</sup><sub>3</sub></span></strong>."}]},
+        {"title": "4. 🔁 Comparing with a Common Numerator", "rule": "If the <strong>numerators are the same</strong>, look at the denominators. The fraction with the <strong>smaller denominator</strong> is greater, because its pieces are bigger.", "tip": "1 slice of a pizza cut into 4 is bigger than 1 slice of a pizza cut into 9!", "examples": [{"label": "Make the numerators match", "text": "<span class='frac'><sup>1</sup><sub>3</sub></span> = <span class='frac'><sup>3</sup><sub>9</sub></span>"}, {"label": "Compare", "text": "<span class='frac'><sup>3</sup><sub>9</sub></span> is less than <span class='frac'><sup>3</sup><sub>4</sub></span>. So <strong><span class='frac'><sup>1</sup><sub>3</sub></span> &lt; <span class='frac'><sup>3</sup><sub>4</sub></span></strong>."}]},
+        {"title": "5. 🎯 Benchmark ½ and Ordering", "rule": "Use <strong><span class='frac'><sup>1</sup><sub>2</sub></span></strong> as a benchmark. A fraction is greater than <span class='frac'><sup>1</sup><sub>2</sub></span> if its numerator is <em>more than half</em> of its denominator, and less than <span class='frac'><sup>1</sup><sub>2</sub></span> if its numerator is <em>less than half</em>.", "tip": "To order fractions, sort them into “less than ½” and “greater than ½” first.", "examples": [{"label": "Benchmark", "text": "<span class='frac'><sup>3</sup><sub>4</sub></span> &gt; <span class='frac'><sup>1</sup><sub>2</sub></span> &nbsp;&nbsp; <span class='frac'><sup>1</sup><sub>3</sub></span> &lt; <span class='frac'><sup>1</sup><sub>2</sub></span>"}, {"label": "Order (greatest to least)", "text": "<span class='frac'><sup>3</sup><sub>4</sub></span>, <span class='frac'><sup>1</sup><sub>2</sub></span>, <span class='frac'><sup>1</sup><sub>3</sub></span>"}, {"label": "⚠️ Watch out", "text": "Don't compare only the numerators! <span class='frac'><sup>2</sup><sub>5</sub></span> is NOT greater than <span class='frac'><sup>1</sup><sub>2</sub></span> — <span class='frac'><sup>2</sup><sub>5</sub></span> = <span class='frac'><sup>4</sup><sub>10</sub></span> and <span class='frac'><sup>1</sup><sub>2</sub></span> = <span class='frac'><sup>5</sup><sub>10</sub></span>."}]},
+        {"title": "6. 🍕 Mixed Numbers and Improper Fractions", "rule": "A <strong>mixed number</strong> has a whole number and a fraction: 2<span class='frac'><sup>1</sup><sub>4</sub></span> = 2 + <span class='frac'><sup>1</sup><sub>4</sub></span>.<br>An <strong>improper fraction</strong> has a numerator equal to or greater than its denominator, like <span class='frac'><sup>5</sup><sub>5</sub></span> or <span class='frac'><sup>6</sup><sub>5</sub></span>. It is equal to or greater than 1.", "tip": "Improper → mixed: divide the numerator by the denominator. Mixed → improper: whole × denominator + numerator.", "examples": [{"label": "Improper → mixed", "text": "<span class='frac'><sup>9</sup><sub>4</sub></span> = <span class='frac'><sup>8</sup><sub>4</sub></span> + <span class='frac'><sup>1</sup><sub>4</sub></span> = 2<span class='frac'><sup>1</sup><sub>4</sub></span> &nbsp;(9 ÷ 4 = 2 R 1)"}, {"label": "Mixed → improper", "text": "2<span class='frac'><sup>1</sup><sub>4</sub></span> = 2 + <span class='frac'><sup>1</sup><sub>4</sub></span> = <span class='frac'><sup>8</sup><sub>4</sub></span> + <span class='frac'><sup>1</sup><sub>4</sub></span> = <span class='frac'><sup>9</sup><sub>4</sub></span> &nbsp;(2 × 4 + 1 = 9)"}]},
+        {"title": "7. ➕➖ Adding and Subtracting Like Fractions", "rule": "When the denominators are the <strong>same</strong>, add or subtract the <strong>numerators</strong> and keep the denominator. For mixed numbers, work with the wholes and the fractions. Always simplify your answer.", "tip": "Not enough to subtract? Rename 1 whole as a fraction (e.g. 1 = ⁴⁄₄).", "examples": [{"label": "Like fractions", "text": "<span class='frac'><sup>4</sup><sub>8</sub></span> + <span class='frac'><sup>1</sup><sub>8</sub></span> = <span class='frac'><sup>5</sup><sub>8</sub></span> &nbsp;&nbsp; <span class='frac'><sup>6</sup><sub>12</sub></span> − <span class='frac'><sup>5</sup><sub>12</sub></span> = <span class='frac'><sup>1</sup><sub>12</sub></span>"}, {"label": "Add mixed numbers", "text": "3<span class='frac'><sup>2</sup><sub>5</sub></span> + 1<span class='frac'><sup>1</sup><sub>5</sub></span> = 4<span class='frac'><sup>2</sup><sub>5</sub></span> + <span class='frac'><sup>1</sup><sub>5</sub></span> = 4<span class='frac'><sup>3</sup><sub>5</sub></span>"}, {"label": "Subtract from a whole", "text": "6 − 2<span class='frac'><sup>3</sup><sub>4</sub></span> = 4 − <span class='frac'><sup>3</sup><sub>4</sub></span> = 3<span class='frac'><sup>4</sup><sub>4</sub></span> − <span class='frac'><sup>3</sup><sub>4</sub></span> = 3<span class='frac'><sup>1</sup><sub>4</sub></span>"}]},
+        {"title": "8. ✖️ Multiplying Fractions and Whole Numbers", "rule": "Think of a fraction as groups of unit fractions: <span class='frac'><sup>2</sup><sub>5</sub></span> = 2 × <span class='frac'><sup>1</sup><sub>5</sub></span>. To multiply a whole number by a fraction, <strong>multiply the whole number by the numerator</strong> and keep the denominator.", "tip": "If the answer is an improper fraction, change it to a mixed number.", "examples": [{"label": "Unit fractions", "text": "3 × <span class='frac'><sup>2</sup><sub>5</sub></span> = 3 × 2 × <span class='frac'><sup>1</sup><sub>5</sub></span> = 6 × <span class='frac'><sup>1</sup><sub>5</sub></span> = <span class='frac'><sup>6</sup><sub>5</sub></span> = 1<span class='frac'><sup>1</sup><sub>5</sub></span>"}, {"label": "Shortcut", "text": "3 × <span class='frac'><sup>2</sup><sub>5</sub></span> = <span class='frac'><sup>3 × 2</sup><sub>5</sub></span> = <span class='frac'><sup>6</sup><sub>5</sub></span> = 1<span class='frac'><sup>1</sup><sub>5</sub></span>"}]},
+        {"title": "9. 📊 Line Plots and Word Problems", "rule": "A <strong>line plot</strong> uses ✕ marks above a number line to show data, including fractions. Read how many ✕s are at each value, then add, subtract, or multiply to answer questions. For word problems, <strong>draw a bar model</strong> first.", "tip": "“Total height of 2 posts that are 1½ m tall” → 2 × 1½. “Difference” → subtract.", "examples": [{"label": "Example", "text": "2 posts that are 1<span class='frac'><sup>1</sup><sub>2</sub></span> m tall: 2 × <span class='frac'><sup>3</sup><sub>2</sub></span> = <span class='frac'><sup>6</sup><sub>2</sub></span> = 3 m"}, {"label": "Example", "text": "Jason had 1<span class='frac'><sup>3</sup><sub>5</sub></span> m of ribbon and bought 2<span class='frac'><sup>2</sup><sub>5</sub></span> m more: 1<span class='frac'><sup>3</sup><sub>5</sub></span> + 2<span class='frac'><sup>2</sup><sub>5</sub></span> = 3<span class='frac'><sup>5</sup><sub>5</sub></span> = 4 m"}]},
+      ],
+      quizBank: [
+        {"prompt": "Which fraction is equivalent to <span class='frac'><sup>1</sup><sub>4</sub></span>?", "options": ["<span class='frac'><sup>3</sup><sub>12</sub></span>", "<span class='frac'><sup>3</sup><sub>4</sub></span>", "<span class='frac'><sup>4</sup><sub>8</sub></span>", "<span class='frac'><sup>2</sup><sub>6</sub></span>"], "answer": "<span class='frac'><sup>3</sup><sub>12</sub></span>", "why": "Multiply the numerator and denominator by 3: <span class='frac'><sup>1</sup><sub>4</sub></span> = <span class='frac'><sup>1 × 3</sup><sub>4 × 3</sub></span> = <strong><span class='frac'><sup>3</sup><sub>12</sub></span></strong>."},
+        {"prompt": "Which list shows the first four equivalent fractions of <span class='frac'><sup>1</sup><sub>5</sub></span>?", "options": ["<span class='frac'><sup>2</sup><sub>10</sub></span>, <span class='frac'><sup>3</sup><sub>15</sub></span>, <span class='frac'><sup>4</sup><sub>20</sub></span>, <span class='frac'><sup>5</sup><sub>25</sub></span>", "<span class='frac'><sup>2</sup><sub>5</sub></span>, <span class='frac'><sup>3</sup><sub>5</sub></span>, <span class='frac'><sup>4</sup><sub>5</sub></span>, <span class='frac'><sup>5</sup><sub>5</sub></span>", "<span class='frac'><sup>1</sup><sub>10</sub></span>, <span class='frac'><sup>1</sup><sub>15</sub></span>, <span class='frac'><sup>1</sup><sub>20</sub></span>, <span class='frac'><sup>1</sup><sub>25</sub></span>", "<span class='frac'><sup>2</sup><sub>6</sub></span>, <span class='frac'><sup>3</sup><sub>7</sub></span>, <span class='frac'><sup>4</sup><sub>8</sub></span>, <span class='frac'><sup>5</sup><sub>9</sub></span>"], "answer": "<span class='frac'><sup>2</sup><sub>10</sub></span>, <span class='frac'><sup>3</sup><sub>15</sub></span>, <span class='frac'><sup>4</sup><sub>20</sub></span>, <span class='frac'><sup>5</sup><sub>25</sub></span>", "why": "Multiply the top AND bottom by 2, 3, 4, and 5: <strong><span class='frac'><sup>2</sup><sub>10</sub></span>, <span class='frac'><sup>3</sup><sub>15</sub></span>, <span class='frac'><sup>4</sup><sub>20</sub></span>, <span class='frac'><sup>5</sup><sub>25</sub></span></strong>."},
+        {"prompt": "Find the missing denominator: <span class='frac'><sup>3</sup><sub>5</sub></span> = <span class='frac'><sup>9</sup><sub>?</sub></span>", "options": ["15", "10", "12", "8"], "answer": "15", "why": "3 × 3 = 9, so multiply the denominator by 3 too: 5 × 3 = <strong>15</strong>."},
+        {"prompt": "Find the missing numerator: <span class='frac'><sup>?</sup><sub>8</sub></span> = <span class='frac'><sup>6</sup><sub>16</sub></span>", "options": ["3", "4", "6", "2"], "answer": "3", "why": "16 ÷ 2 = 8, so divide the numerator by 2 too: 6 ÷ 2 = <strong>3</strong>."},
+        {"prompt": "Find the missing denominator: <span class='frac'><sup>2</sup><sub>3</sub></span> = <span class='frac'><sup>8</sup><sub>?</sub></span>", "options": ["12", "9", "11", "6"], "answer": "12", "why": "2 × 4 = 8, so 3 × 4 = <strong>12</strong>."},
+        {"prompt": "Find the missing numerator: <span class='frac'><sup>2</sup><sub>5</sub></span> = <span class='frac'><sup>?</sup><sub>10</sub></span> = <span class='frac'><sup>6</sup><sub>15</sub></span>", "options": ["4", "3", "5", "7"], "answer": "4", "why": "5 × 2 = 10, so 2 × 2 = <strong>4</strong>. (<span class='frac'><sup>4</sup><sub>10</sub></span> and <span class='frac'><sup>6</sup><sub>15</sub></span> are both equal to <span class='frac'><sup>2</sup><sub>5</sub></span>.)"},
+        {"prompt": "Which fraction is <strong>NOT</strong> equivalent to <span class='frac'><sup>1</sup><sub>3</sub></span>?", "options": ["<span class='frac'><sup>3</sup><sub>6</sub></span>", "<span class='frac'><sup>2</sup><sub>6</sub></span>", "<span class='frac'><sup>4</sup><sub>12</sub></span>", "<span class='frac'><sup>3</sup><sub>9</sub></span>"], "answer": "<span class='frac'><sup>3</sup><sub>6</sub></span>", "why": "<span class='frac'><sup>2</sup><sub>6</sub></span>, <span class='frac'><sup>3</sup><sub>9</sub></span>, and <span class='frac'><sup>4</sup><sub>12</sub></span> all simplify to <span class='frac'><sup>1</sup><sub>3</sub></span>. But <strong><span class='frac'><sup>3</sup><sub>6</sub></span></strong> = <span class='frac'><sup>1</sup><sub>2</sub></span>."},
+        {"prompt": "Write <span class='frac'><sup>4</sup><sub>12</sub></span> in simplest form.", "options": ["<span class='frac'><sup>1</sup><sub>3</sub></span>", "<span class='frac'><sup>2</sup><sub>6</sub></span>", "<span class='frac'><sup>1</sup><sub>4</sub></span>", "<span class='frac'><sup>2</sup><sub>3</sub></span>"], "answer": "<span class='frac'><sup>1</sup><sub>3</sub></span>", "why": "Divide the numerator and denominator by 4: <span class='frac'><sup>4 ÷ 4</sup><sub>12 ÷ 4</sub></span> = <strong><span class='frac'><sup>1</sup><sub>3</sub></span></strong>."},
+        {"prompt": "Write <span class='frac'><sup>6</sup><sub>10</sub></span> in simplest form.", "options": ["<span class='frac'><sup>3</sup><sub>5</sub></span>", "<span class='frac'><sup>2</sup><sub>5</sub></span>", "<span class='frac'><sup>3</sup><sub>10</sub></span>", "<span class='frac'><sup>1</sup><sub>2</sub></span>"], "answer": "<span class='frac'><sup>3</sup><sub>5</sub></span>", "why": "Divide the numerator and denominator by 2: <span class='frac'><sup>6 ÷ 2</sup><sub>10 ÷ 2</sub></span> = <strong><span class='frac'><sup>3</sup><sub>5</sub></span></strong>."},
+        {"prompt": "Write <span class='frac'><sup>8</sup><sub>12</sub></span> in simplest form.", "options": ["<span class='frac'><sup>2</sup><sub>3</sub></span>", "<span class='frac'><sup>4</sup><sub>6</sub></span>", "<span class='frac'><sup>3</sup><sub>4</sub></span>", "<span class='frac'><sup>1</sup><sub>3</sub></span>"], "answer": "<span class='frac'><sup>2</sup><sub>3</sub></span>", "why": "Divide the numerator and denominator by 4: <span class='frac'><sup>8 ÷ 4</sup><sub>12 ÷ 4</sub></span> = <strong><span class='frac'><sup>2</sup><sub>3</sub></span></strong>."},
+        {"prompt": "Write <span class='frac'><sup>10</sup><sub>12</sub></span> in simplest form.", "options": ["<span class='frac'><sup>5</sup><sub>6</sub></span>", "<span class='frac'><sup>5</sup><sub>12</sub></span>", "<span class='frac'><sup>2</sup><sub>3</sub></span>", "<span class='frac'><sup>1</sup><sub>6</sub></span>"], "answer": "<span class='frac'><sup>5</sup><sub>6</sub></span>", "why": "Divide the numerator and denominator by 2: <span class='frac'><sup>10 ÷ 2</sup><sub>12 ÷ 2</sub></span> = <strong><span class='frac'><sup>5</sup><sub>6</sub></span></strong>."},
+        {"prompt": "Which comparison is correct?", "options": ["<span class='frac'><sup>3</sup><sub>4</sub></span> &gt; <span class='frac'><sup>5</sup><sub>8</sub></span>", "<span class='frac'><sup>3</sup><sub>4</sub></span> &lt; <span class='frac'><sup>5</sup><sub>8</sub></span>", "<span class='frac'><sup>3</sup><sub>4</sub></span> = <span class='frac'><sup>5</sup><sub>8</sub></span>", "<span class='frac'><sup>5</sup><sub>8</sub></span> &gt; <span class='frac'><sup>3</sup><sub>4</sub></span>"], "answer": "<span class='frac'><sup>3</sup><sub>4</sub></span> &gt; <span class='frac'><sup>5</sup><sub>8</sub></span>", "why": "Use a common denominator: <span class='frac'><sup>3</sup><sub>4</sub></span> = <span class='frac'><sup>6</sup><sub>8</sub></span>. <span class='frac'><sup>6</sup><sub>8</sub></span> is greater than <span class='frac'><sup>5</sup><sub>8</sub></span>, so <strong><span class='frac'><sup>3</sup><sub>4</sub></span> &gt; <span class='frac'><sup>5</sup><sub>8</sub></span></strong>."},
+        {"prompt": "Which comparison is correct?", "options": ["<span class='frac'><sup>2</sup><sub>3</sub></span> &lt; <span class='frac'><sup>5</sup><sub>6</sub></span>", "<span class='frac'><sup>2</sup><sub>3</sub></span> &gt; <span class='frac'><sup>5</sup><sub>6</sub></span>", "<span class='frac'><sup>2</sup><sub>3</sub></span> = <span class='frac'><sup>5</sup><sub>6</sub></span>", "<span class='frac'><sup>5</sup><sub>6</sub></span> &lt; <span class='frac'><sup>2</sup><sub>3</sub></span>"], "answer": "<span class='frac'><sup>2</sup><sub>3</sub></span> &lt; <span class='frac'><sup>5</sup><sub>6</sub></span>", "why": "<span class='frac'><sup>2</sup><sub>3</sub></span> = <span class='frac'><sup>4</sup><sub>6</sub></span>, and <span class='frac'><sup>4</sup><sub>6</sub></span> is less than <span class='frac'><sup>5</sup><sub>6</sub></span>, so <strong><span class='frac'><sup>2</sup><sub>3</sub></span> &lt; <span class='frac'><sup>5</sup><sub>6</sub></span></strong>."},
+        {"prompt": "Which comparison is correct?", "options": ["<span class='frac'><sup>5</sup><sub>6</sub></span> &gt; <span class='frac'><sup>3</sup><sub>4</sub></span>", "<span class='frac'><sup>5</sup><sub>6</sub></span> &lt; <span class='frac'><sup>3</sup><sub>4</sub></span>", "<span class='frac'><sup>5</sup><sub>6</sub></span> = <span class='frac'><sup>3</sup><sub>4</sub></span>", "<span class='frac'><sup>3</sup><sub>4</sub></span> &gt; <span class='frac'><sup>5</sup><sub>6</sub></span>"], "answer": "<span class='frac'><sup>5</sup><sub>6</sub></span> &gt; <span class='frac'><sup>3</sup><sub>4</sub></span>", "why": "Use 12 as the common denominator: <span class='frac'><sup>5</sup><sub>6</sub></span> = <span class='frac'><sup>10</sup><sub>12</sub></span> and <span class='frac'><sup>3</sup><sub>4</sub></span> = <span class='frac'><sup>9</sup><sub>12</sub></span>. So <strong><span class='frac'><sup>5</sup><sub>6</sub></span> &gt; <span class='frac'><sup>3</sup><sub>4</sub></span></strong>."},
+        {"prompt": "The fractions <span class='frac'><sup>2</sup><sub>5</sub></span> and <span class='frac'><sup>2</sup><sub>7</sub></span> have the same numerator. Which comparison is correct?", "options": ["<span class='frac'><sup>2</sup><sub>5</sub></span> &gt; <span class='frac'><sup>2</sup><sub>7</sub></span>", "<span class='frac'><sup>2</sup><sub>5</sub></span> &lt; <span class='frac'><sup>2</sup><sub>7</sub></span>", "<span class='frac'><sup>2</sup><sub>5</sub></span> = <span class='frac'><sup>2</sup><sub>7</sub></span>", "<span class='frac'><sup>2</sup><sub>7</sub></span> &gt; <span class='frac'><sup>2</sup><sub>5</sub></span>"], "answer": "<span class='frac'><sup>2</sup><sub>5</sub></span> &gt; <span class='frac'><sup>2</sup><sub>7</sub></span>", "why": "When the numerators are the same, the fraction with the <em>smaller</em> denominator has bigger pieces. Fifths are bigger than sevenths, so <strong><span class='frac'><sup>2</sup><sub>5</sub></span> &gt; <span class='frac'><sup>2</sup><sub>7</sub></span></strong>."},
+        {"prompt": "Use a common numerator to compare <span class='frac'><sup>1</sup><sub>3</sub></span> and <span class='frac'><sup>3</sup><sub>4</sub></span>. Which is correct?", "options": ["<span class='frac'><sup>1</sup><sub>3</sub></span> = <span class='frac'><sup>3</sup><sub>9</sub></span>, so <span class='frac'><sup>1</sup><sub>3</sub></span> &lt; <span class='frac'><sup>3</sup><sub>4</sub></span>", "<span class='frac'><sup>1</sup><sub>3</sub></span> = <span class='frac'><sup>3</sup><sub>9</sub></span>, so <span class='frac'><sup>1</sup><sub>3</sub></span> &gt; <span class='frac'><sup>3</sup><sub>4</sub></span>", "<span class='frac'><sup>1</sup><sub>3</sub></span> = <span class='frac'><sup>3</sup><sub>6</sub></span>, so <span class='frac'><sup>1</sup><sub>3</sub></span> &lt; <span class='frac'><sup>3</sup><sub>4</sub></span>", "<span class='frac'><sup>1</sup><sub>3</sub></span> = <span class='frac'><sup>3</sup><sub>4</sub></span>"], "answer": "<span class='frac'><sup>1</sup><sub>3</sub></span> = <span class='frac'><sup>3</sup><sub>9</sub></span>, so <span class='frac'><sup>1</sup><sub>3</sub></span> &lt; <span class='frac'><sup>3</sup><sub>4</sub></span>", "why": "<span class='frac'><sup>1</sup><sub>3</sub></span> = <span class='frac'><sup>3</sup><sub>9</sub></span>. Ninths are smaller pieces than fourths, so <span class='frac'><sup>3</sup><sub>9</sub></span> &lt; <span class='frac'><sup>3</sup><sub>4</sub></span>. <strong><span class='frac'><sup>1</sup><sub>3</sub></span> &lt; <span class='frac'><sup>3</sup><sub>4</sub></span></strong>."},
+        {"prompt": "Use the benchmark <span class='frac'><sup>1</sup><sub>2</sub></span> to compare <span class='frac'><sup>2</sup><sub>5</sub></span> and <span class='frac'><sup>5</sup><sub>8</sub></span>. Which is correct?", "options": ["<span class='frac'><sup>2</sup><sub>5</sub></span> &lt; <span class='frac'><sup>5</sup><sub>8</sub></span>", "<span class='frac'><sup>2</sup><sub>5</sub></span> &gt; <span class='frac'><sup>5</sup><sub>8</sub></span>", "<span class='frac'><sup>2</sup><sub>5</sub></span> = <span class='frac'><sup>5</sup><sub>8</sub></span>", "<span class='frac'><sup>5</sup><sub>8</sub></span> &lt; <span class='frac'><sup>2</sup><sub>5</sub></span>"], "answer": "<span class='frac'><sup>2</sup><sub>5</sub></span> &lt; <span class='frac'><sup>5</sup><sub>8</sub></span>", "why": "<span class='frac'><sup>2</sup><sub>5</sub></span> is less than <span class='frac'><sup>1</sup><sub>2</sub></span> (half of 5 is 2½). <span class='frac'><sup>5</sup><sub>8</sub></span> is greater than <span class='frac'><sup>1</sup><sub>2</sub></span> (half of 8 is 4). So <strong><span class='frac'><sup>2</sup><sub>5</sub></span> &lt; <span class='frac'><sup>5</sup><sub>8</sub></span></strong>."},
+        {"prompt": "Use the benchmark <span class='frac'><sup>1</sup><sub>2</sub></span> to compare <span class='frac'><sup>1</sup><sub>4</sub></span> and <span class='frac'><sup>3</sup><sub>8</sub></span>. Which is correct?", "options": ["<span class='frac'><sup>1</sup><sub>4</sub></span> &lt; <span class='frac'><sup>3</sup><sub>8</sub></span>", "<span class='frac'><sup>1</sup><sub>4</sub></span> &gt; <span class='frac'><sup>3</sup><sub>8</sub></span>", "<span class='frac'><sup>1</sup><sub>4</sub></span> = <span class='frac'><sup>3</sup><sub>8</sub></span>", "<span class='frac'><sup>3</sup><sub>8</sub></span> &lt; <span class='frac'><sup>1</sup><sub>4</sub></span>"], "answer": "<span class='frac'><sup>1</sup><sub>4</sub></span> &lt; <span class='frac'><sup>3</sup><sub>8</sub></span>", "why": "Both are less than <span class='frac'><sup>1</sup><sub>2</sub></span>, so compare with eighths: <span class='frac'><sup>1</sup><sub>4</sub></span> = <span class='frac'><sup>2</sup><sub>8</sub></span>, and <span class='frac'><sup>2</sup><sub>8</sub></span> &lt; <span class='frac'><sup>3</sup><sub>8</sub></span>. <strong><span class='frac'><sup>1</sup><sub>4</sub></span> &lt; <span class='frac'><sup>3</sup><sub>8</sub></span></strong>."},
+        {"prompt": "Which fraction is <strong>greater than</strong> <span class='frac'><sup>1</sup><sub>2</sub></span>?", "options": ["<span class='frac'><sup>5</sup><sub>8</sub></span>", "<span class='frac'><sup>3</sup><sub>8</sub></span>", "<span class='frac'><sup>2</sup><sub>5</sub></span>", "<span class='frac'><sup>1</sup><sub>3</sub></span>"], "answer": "<span class='frac'><sup>5</sup><sub>8</sub></span>", "why": "Half of 8 is 4. <span class='frac'><sup>5</sup><sub>8</sub></span> has more than 4 eighths, so <strong><span class='frac'><sup>5</sup><sub>8</sub></span></strong> &gt; <span class='frac'><sup>1</sup><sub>2</sub></span>."},
+        {"prompt": "Which fraction is <strong>less than</strong> <span class='frac'><sup>1</sup><sub>2</sub></span>?", "options": ["<span class='frac'><sup>3</sup><sub>10</sub></span>", "<span class='frac'><sup>4</sup><sub>6</sub></span>", "<span class='frac'><sup>5</sup><sub>8</sub></span>", "<span class='frac'><sup>7</sup><sub>12</sub></span>"], "answer": "<span class='frac'><sup>3</sup><sub>10</sub></span>", "why": "Half of 10 is 5. <span class='frac'><sup>3</sup><sub>10</sub></span> has fewer than 5 tenths, so <strong><span class='frac'><sup>3</sup><sub>10</sub></span></strong> &lt; <span class='frac'><sup>1</sup><sub>2</sub></span>."},
+        {"prompt": "Order from <strong>greatest to least</strong>: <span class='frac'><sup>2</sup><sub>3</sub></span>&nbsp;&nbsp; <span class='frac'><sup>1</sup><sub>4</sub></span>&nbsp;&nbsp; <span class='frac'><sup>5</sup><sub>12</sub></span>", "options": ["<span class='frac'><sup>2</sup><sub>3</sub></span>, <span class='frac'><sup>5</sup><sub>12</sub></span>, <span class='frac'><sup>1</sup><sub>4</sub></span>", "<span class='frac'><sup>1</sup><sub>4</sub></span>, <span class='frac'><sup>5</sup><sub>12</sub></span>, <span class='frac'><sup>2</sup><sub>3</sub></span>", "<span class='frac'><sup>5</sup><sub>12</sub></span>, <span class='frac'><sup>2</sup><sub>3</sub></span>, <span class='frac'><sup>1</sup><sub>4</sub></span>", "<span class='frac'><sup>2</sup><sub>3</sub></span>, <span class='frac'><sup>1</sup><sub>4</sub></span>, <span class='frac'><sup>5</sup><sub>12</sub></span>"], "answer": "<span class='frac'><sup>2</sup><sub>3</sub></span>, <span class='frac'><sup>5</sup><sub>12</sub></span>, <span class='frac'><sup>1</sup><sub>4</sub></span>", "why": "Change to twelfths: <span class='frac'><sup>2</sup><sub>3</sub></span> = <span class='frac'><sup>8</sup><sub>12</sub></span>, <span class='frac'><sup>1</sup><sub>4</sub></span> = <span class='frac'><sup>3</sup><sub>12</sub></span>, <span class='frac'><sup>5</sup><sub>12</sub></span>. Greatest to least: <strong><span class='frac'><sup>2</sup><sub>3</sub></span>, <span class='frac'><sup>5</sup><sub>12</sub></span>, <span class='frac'><sup>1</sup><sub>4</sub></span></strong>."},
+        {"prompt": "Order from <strong>least to greatest</strong>: <span class='frac'><sup>3</sup><sub>5</sub></span>&nbsp;&nbsp; <span class='frac'><sup>1</sup><sub>2</sub></span>&nbsp;&nbsp; <span class='frac'><sup>3</sup><sub>10</sub></span>", "options": ["<span class='frac'><sup>3</sup><sub>10</sub></span>, <span class='frac'><sup>1</sup><sub>2</sub></span>, <span class='frac'><sup>3</sup><sub>5</sub></span>", "<span class='frac'><sup>3</sup><sub>5</sub></span>, <span class='frac'><sup>1</sup><sub>2</sub></span>, <span class='frac'><sup>3</sup><sub>10</sub></span>", "<span class='frac'><sup>1</sup><sub>2</sub></span>, <span class='frac'><sup>3</sup><sub>10</sub></span>, <span class='frac'><sup>3</sup><sub>5</sub></span>", "<span class='frac'><sup>3</sup><sub>10</sub></span>, <span class='frac'><sup>3</sup><sub>5</sub></span>, <span class='frac'><sup>1</sup><sub>2</sub></span>"], "answer": "<span class='frac'><sup>3</sup><sub>10</sub></span>, <span class='frac'><sup>1</sup><sub>2</sub></span>, <span class='frac'><sup>3</sup><sub>5</sub></span>", "why": "Change to tenths: <span class='frac'><sup>3</sup><sub>10</sub></span>, <span class='frac'><sup>1</sup><sub>2</sub></span> = <span class='frac'><sup>5</sup><sub>10</sub></span>, <span class='frac'><sup>3</sup><sub>5</sub></span> = <span class='frac'><sup>6</sup><sub>10</sub></span>. Least to greatest: <strong><span class='frac'><sup>3</sup><sub>10</sub></span>, <span class='frac'><sup>1</sup><sub>2</sub></span>, <span class='frac'><sup>3</sup><sub>5</sub></span></strong>."},
+        {"prompt": "Order from <strong>greatest to least</strong>: <span class='frac'><sup>3</sup><sub>10</sub></span>&nbsp;&nbsp; <span class='frac'><sup>4</sup><sub>5</sub></span>&nbsp;&nbsp; <span class='frac'><sup>1</sup><sub>4</sub></span>", "options": ["<span class='frac'><sup>4</sup><sub>5</sub></span>, <span class='frac'><sup>3</sup><sub>10</sub></span>, <span class='frac'><sup>1</sup><sub>4</sub></span>", "<span class='frac'><sup>1</sup><sub>4</sub></span>, <span class='frac'><sup>3</sup><sub>10</sub></span>, <span class='frac'><sup>4</sup><sub>5</sub></span>", "<span class='frac'><sup>4</sup><sub>5</sub></span>, <span class='frac'><sup>1</sup><sub>4</sub></span>, <span class='frac'><sup>3</sup><sub>10</sub></span>", "<span class='frac'><sup>3</sup><sub>10</sub></span>, <span class='frac'><sup>4</sup><sub>5</sub></span>, <span class='frac'><sup>1</sup><sub>4</sub></span>"], "answer": "<span class='frac'><sup>4</sup><sub>5</sub></span>, <span class='frac'><sup>3</sup><sub>10</sub></span>, <span class='frac'><sup>1</sup><sub>4</sub></span>", "why": "<span class='frac'><sup>4</sup><sub>5</sub></span> is greater than <span class='frac'><sup>1</sup><sub>2</sub></span>; the other two are less. Compare with 20ths: <span class='frac'><sup>3</sup><sub>10</sub></span> = <span class='frac'><sup>6</sup><sub>20</sub></span> and <span class='frac'><sup>1</sup><sub>4</sub></span> = <span class='frac'><sup>5</sup><sub>20</sub></span>. So: <strong><span class='frac'><sup>4</sup><sub>5</sub></span>, <span class='frac'><sup>3</sup><sub>10</sub></span>, <span class='frac'><sup>1</sup><sub>4</sub></span></strong>."},
+        {"prompt": "Ken says <span class='frac'><sup>3</sup><sub>8</sub></span> is greater than <span class='frac'><sup>1</sup><sub>2</sub></span> because 3 is greater than 1. Which is true?", "options": ["Ken is wrong: <span class='frac'><sup>1</sup><sub>2</sub></span> = <span class='frac'><sup>4</sup><sub>8</sub></span>, and <span class='frac'><sup>3</sup><sub>8</sub></span> &lt; <span class='frac'><sup>4</sup><sub>8</sub></span>", "Ken is right: a bigger numerator always means a bigger fraction", "Ken is right: <span class='frac'><sup>3</sup><sub>8</sub></span> = <span class='frac'><sup>6</sup><sub>8</sub></span>", "They are equal because both are less than 1"], "answer": "Ken is wrong: <span class='frac'><sup>1</sup><sub>2</sub></span> = <span class='frac'><sup>4</sup><sub>8</sub></span>, and <span class='frac'><sup>3</sup><sub>8</sub></span> &lt; <span class='frac'><sup>4</sup><sub>8</sub></span>", "why": "You can't compare only the numerators when the denominators are different. Make them the same: <span class='frac'><sup>1</sup><sub>2</sub></span> = <span class='frac'><sup>4</sup><sub>8</sub></span>. <strong><span class='frac'><sup>3</sup><sub>8</sub></span> &lt; <span class='frac'><sup>1</sup><sub>2</sub></span></strong>."},
+        {"prompt": "Which of these is an <strong>improper fraction</strong>?", "options": ["<span class='frac'><sup>7</sup><sub>4</sub></span>", "<span class='frac'><sup>3</sup><sub>4</sub></span>", "1<span class='frac'><sup>3</sup><sub>4</sub></span>", "<span class='frac'><sup>4</sup><sub>7</sub></span>"], "answer": "<span class='frac'><sup>7</sup><sub>4</sub></span>", "why": "An improper fraction has a numerator equal to or greater than its denominator. 7 &gt; 4, so <strong><span class='frac'><sup>7</sup><sub>4</sub></span></strong> is improper."},
+        {"prompt": "Which of these is a <strong>mixed number</strong>?", "options": ["2<span class='frac'><sup>1</sup><sub>3</sub></span>", "<span class='frac'><sup>7</sup><sub>3</sub></span>", "<span class='frac'><sup>1</sup><sub>3</sub></span>", "<span class='frac'><sup>3</sup><sub>3</sub></span>"], "answer": "2<span class='frac'><sup>1</sup><sub>3</sub></span>", "why": "A mixed number has a whole number and a fraction: <strong>2<span class='frac'><sup>1</sup><sub>3</sub></span></strong> = 2 + <span class='frac'><sup>1</sup><sub>3</sub></span>."},
+        {"prompt": "Which fraction is equal to <strong>1</strong>?", "options": ["<span class='frac'><sup>5</sup><sub>5</sub></span>", "<span class='frac'><sup>1</sup><sub>5</sub></span>", "<span class='frac'><sup>5</sup><sub>1</sub></span>", "<span class='frac'><sup>6</sup><sub>5</sub></span>"], "answer": "<span class='frac'><sup>5</sup><sub>5</sub></span>", "why": "When the numerator and denominator are the same, the fraction equals 1: <strong><span class='frac'><sup>5</sup><sub>5</sub></span></strong> = 1."},
+        {"prompt": "Express <span class='frac'><sup>11</sup><sub>4</sub></span> as a mixed number.", "options": ["2<span class='frac'><sup>3</sup><sub>4</sub></span>", "3<span class='frac'><sup>3</sup><sub>4</sub></span>", "2<span class='frac'><sup>1</sup><sub>4</sub></span>", "1<span class='frac'><sup>3</sup><sub>4</sub></span>"], "answer": "2<span class='frac'><sup>3</sup><sub>4</sub></span>", "why": "11 ÷ 4 = 2 R 3. So <span class='frac'><sup>11</sup><sub>4</sub></span> = <span class='frac'><sup>8</sup><sub>4</sub></span> + <span class='frac'><sup>3</sup><sub>4</sub></span> = <strong>2<span class='frac'><sup>3</sup><sub>4</sub></span></strong>."},
+        {"prompt": "Express <span class='frac'><sup>17</sup><sub>5</sub></span> as a mixed number.", "options": ["3<span class='frac'><sup>2</sup><sub>5</sub></span>", "2<span class='frac'><sup>2</sup><sub>5</sub></span>", "3<span class='frac'><sup>3</sup><sub>5</sub></span>", "5<span class='frac'><sup>2</sup><sub>3</sub></span>"], "answer": "3<span class='frac'><sup>2</sup><sub>5</sub></span>", "why": "17 ÷ 5 = 3 R 2. So <span class='frac'><sup>17</sup><sub>5</sub></span> = <span class='frac'><sup>15</sup><sub>5</sub></span> + <span class='frac'><sup>2</sup><sub>5</sub></span> = <strong>3<span class='frac'><sup>2</sup><sub>5</sub></span></strong>."},
+        {"prompt": "Express <span class='frac'><sup>19</sup><sub>6</sub></span> as a mixed number.", "options": ["3<span class='frac'><sup>1</sup><sub>6</sub></span>", "2<span class='frac'><sup>1</sup><sub>6</sub></span>", "3<span class='frac'><sup>5</sup><sub>6</sub></span>", "4<span class='frac'><sup>1</sup><sub>6</sub></span>"], "answer": "3<span class='frac'><sup>1</sup><sub>6</sub></span>", "why": "19 ÷ 6 = 3 R 1. So <span class='frac'><sup>19</sup><sub>6</sub></span> = <span class='frac'><sup>18</sup><sub>6</sub></span> + <span class='frac'><sup>1</sup><sub>6</sub></span> = <strong>3<span class='frac'><sup>1</sup><sub>6</sub></span></strong>."},
+        {"prompt": "Express <span class='frac'><sup>23</sup><sub>8</sub></span> as a mixed number.", "options": ["2<span class='frac'><sup>7</sup><sub>8</sub></span>", "3<span class='frac'><sup>7</sup><sub>8</sub></span>", "2<span class='frac'><sup>3</sup><sub>8</sub></span>", "2<span class='frac'><sup>5</sup><sub>8</sub></span>"], "answer": "2<span class='frac'><sup>7</sup><sub>8</sub></span>", "why": "23 ÷ 8 = 2 R 7. So <span class='frac'><sup>23</sup><sub>8</sub></span> = <span class='frac'><sup>16</sup><sub>8</sub></span> + <span class='frac'><sup>7</sup><sub>8</sub></span> = <strong>2<span class='frac'><sup>7</sup><sub>8</sub></span></strong>."},
+        {"prompt": "Express <span class='frac'><sup>9</sup><sub>4</sub></span> as a mixed number.", "options": ["2<span class='frac'><sup>1</sup><sub>4</sub></span>", "1<span class='frac'><sup>1</sup><sub>4</sub></span>", "2<span class='frac'><sup>3</sup><sub>4</sub></span>", "4<span class='frac'><sup>1</sup><sub>9</sub></span>"], "answer": "2<span class='frac'><sup>1</sup><sub>4</sub></span>", "why": "9 ÷ 4 = 2 R 1. So <span class='frac'><sup>9</sup><sub>4</sub></span> = <span class='frac'><sup>8</sup><sub>4</sub></span> + <span class='frac'><sup>1</sup><sub>4</sub></span> = <strong>2<span class='frac'><sup>1</sup><sub>4</sub></span></strong>."},
+        {"prompt": "Express 4<span class='frac'><sup>1</sup><sub>3</sub></span> as an improper fraction.", "options": ["<span class='frac'><sup>13</sup><sub>3</sub></span>", "<span class='frac'><sup>7</sup><sub>3</sub></span>", "<span class='frac'><sup>12</sup><sub>3</sub></span>", "<span class='frac'><sup>5</sup><sub>3</sub></span>"], "answer": "<span class='frac'><sup>13</sup><sub>3</sub></span>", "why": "4 wholes = <span class='frac'><sup>12</sup><sub>3</sub></span>. Add <span class='frac'><sup>1</sup><sub>3</sub></span>: <span class='frac'><sup>12</sup><sub>3</sub></span> + <span class='frac'><sup>1</sup><sub>3</sub></span> = <strong><span class='frac'><sup>13</sup><sub>3</sub></span></strong>."},
+        {"prompt": "Express 2<span class='frac'><sup>5</sup><sub>8</sub></span> as an improper fraction.", "options": ["<span class='frac'><sup>21</sup><sub>8</sub></span>", "<span class='frac'><sup>18</sup><sub>8</sub></span>", "<span class='frac'><sup>10</sup><sub>8</sub></span>", "<span class='frac'><sup>25</sup><sub>8</sub></span>"], "answer": "<span class='frac'><sup>21</sup><sub>8</sub></span>", "why": "2 wholes = <span class='frac'><sup>16</sup><sub>8</sub></span>. Add <span class='frac'><sup>5</sup><sub>8</sub></span>: <span class='frac'><sup>16</sup><sub>8</sub></span> + <span class='frac'><sup>5</sup><sub>8</sub></span> = <strong><span class='frac'><sup>21</sup><sub>8</sub></span></strong>."},
+        {"prompt": "Express 3<span class='frac'><sup>1</sup><sub>4</sub></span> as an improper fraction.", "options": ["<span class='frac'><sup>13</sup><sub>4</sub></span>", "<span class='frac'><sup>12</sup><sub>4</sub></span>", "<span class='frac'><sup>7</sup><sub>4</sub></span>", "<span class='frac'><sup>31</sup><sub>4</sub></span>"], "answer": "<span class='frac'><sup>13</sup><sub>4</sub></span>", "why": "3 wholes = <span class='frac'><sup>12</sup><sub>4</sub></span>. Add <span class='frac'><sup>1</sup><sub>4</sub></span>: <span class='frac'><sup>12</sup><sub>4</sub></span> + <span class='frac'><sup>1</sup><sub>4</sub></span> = <strong><span class='frac'><sup>13</sup><sub>4</sub></span></strong>."},
+        {"prompt": "Express 2<span class='frac'><sup>2</sup><sub>3</sub></span> as an improper fraction.", "options": ["<span class='frac'><sup>8</sup><sub>3</sub></span>", "<span class='frac'><sup>4</sup><sub>3</sub></span>", "<span class='frac'><sup>7</sup><sub>3</sub></span>", "<span class='frac'><sup>6</sup><sub>3</sub></span>"], "answer": "<span class='frac'><sup>8</sup><sub>3</sub></span>", "why": "2 wholes = <span class='frac'><sup>6</sup><sub>3</sub></span>. Add <span class='frac'><sup>2</sup><sub>3</sub></span>: <span class='frac'><sup>6</sup><sub>3</sub></span> + <span class='frac'><sup>2</sup><sub>3</sub></span> = <strong><span class='frac'><sup>8</sup><sub>3</sub></span></strong>."},
+        {"prompt": "How many halves are in 3<span class='frac'><sup>1</sup><sub>2</sub></span>?", "options": ["7", "6", "5", "4"], "answer": "7", "why": "Each whole has 2 halves: 3 × 2 = 6 halves, plus 1 more half = <strong>7</strong> halves. So 3<span class='frac'><sup>1</sup><sub>2</sub></span> = <span class='frac'><sup>7</sup><sub>2</sub></span>."},
+        {"prompt": "Two circles are each cut into 8 equal parts. The whole first circle and 3 parts of the second circle are shaded. What <strong>mixed number</strong> do the shaded parts show?", "options": ["1<span class='frac'><sup>3</sup><sub>8</sub></span>", "1<span class='frac'><sup>5</sup><sub>8</sub></span>", "<span class='frac'><sup>3</sup><sub>8</sub></span>", "2<span class='frac'><sup>3</sup><sub>8</sub></span>"], "answer": "1<span class='frac'><sup>3</sup><sub>8</sub></span>", "why": "1 whole circle + <span class='frac'><sup>3</sup><sub>8</sub></span> of another circle = <strong>1<span class='frac'><sup>3</sup><sub>8</sub></span></strong>."},
+        {"prompt": "Two circles are each cut into 8 equal parts. The whole first circle and 3 parts of the second circle are shaded. What <strong>improper fraction</strong> do the shaded parts show?", "options": ["<span class='frac'><sup>11</sup><sub>8</sub></span>", "<span class='frac'><sup>3</sup><sub>8</sub></span>", "<span class='frac'><sup>13</sup><sub>8</sub></span>", "<span class='frac'><sup>11</sup><sub>16</sub></span>"], "answer": "<span class='frac'><sup>11</sup><sub>8</sub></span>", "why": "8 eighths + 3 eighths = <strong><span class='frac'><sup>11</sup><sub>8</sub></span></strong>."},
+        {"prompt": "A number line is marked in fifths from 0 to 3. What improper fraction is at the same point as 1<span class='frac'><sup>4</sup><sub>5</sub></span>?", "options": ["<span class='frac'><sup>9</sup><sub>5</sub></span>", "<span class='frac'><sup>14</sup><sub>5</sub></span>", "<span class='frac'><sup>6</sup><sub>5</sub></span>", "<span class='frac'><sup>4</sup><sub>5</sub></span>"], "answer": "<span class='frac'><sup>9</sup><sub>5</sub></span>", "why": "1 = <span class='frac'><sup>5</sup><sub>5</sub></span>, so 1<span class='frac'><sup>4</sup><sub>5</sub></span> = <span class='frac'><sup>5</sup><sub>5</sub></span> + <span class='frac'><sup>4</sup><sub>5</sub></span> = <strong><span class='frac'><sup>9</sup><sub>5</sub></span></strong>."},
+        {"prompt": "A number line is marked in fifths from 0 to 3. What mixed number is at the same point as <span class='frac'><sup>12</sup><sub>5</sub></span>?", "options": ["2<span class='frac'><sup>2</sup><sub>5</sub></span>", "1<span class='frac'><sup>2</sup><sub>5</sub></span>", "2<span class='frac'><sup>1</sup><sub>5</sub></span>", "3<span class='frac'><sup>2</sup><sub>5</sub></span>"], "answer": "2<span class='frac'><sup>2</sup><sub>5</sub></span>", "why": "12 ÷ 5 = 2 R 2, so <span class='frac'><sup>12</sup><sub>5</sub></span> = <strong>2<span class='frac'><sup>2</sup><sub>5</sub></span></strong>."},
+        {"prompt": "<span class='frac'><sup>5</sup><sub>12</sub></span> + <span class='frac'><sup>4</sup><sub>12</sub></span> = ? <em>(simplest form)</em>", "options": ["<span class='frac'><sup>3</sup><sub>4</sub></span>", "<span class='frac'><sup>9</sup><sub>24</sub></span>", "<span class='frac'><sup>1</sup><sub>12</sub></span>", "<span class='frac'><sup>2</sup><sub>3</sub></span>"], "answer": "<span class='frac'><sup>3</sup><sub>4</sub></span>", "why": "Add the numerators, keep the denominator: <span class='frac'><sup>9</sup><sub>12</sub></span>. Simplify (÷3) = <strong><span class='frac'><sup>3</sup><sub>4</sub></span></strong>."},
+        {"prompt": "<span class='frac'><sup>9</sup><sub>10</sub></span> − <span class='frac'><sup>3</sup><sub>10</sub></span> = ? <em>(simplest form)</em>", "options": ["<span class='frac'><sup>3</sup><sub>5</sub></span>", "<span class='frac'><sup>2</sup><sub>5</sub></span>", "<span class='frac'><sup>1</sup><sub>2</sub></span>", "<span class='frac'><sup>12</sup><sub>10</sub></span>"], "answer": "<span class='frac'><sup>3</sup><sub>5</sub></span>", "why": "Subtract the numerators: <span class='frac'><sup>6</sup><sub>10</sub></span>. Simplify (÷2) = <strong><span class='frac'><sup>3</sup><sub>5</sub></span></strong>."},
+        {"prompt": "<span class='frac'><sup>4</sup><sub>8</sub></span> + <span class='frac'><sup>1</sup><sub>8</sub></span> = ? <em>(simplest form)</em>", "options": ["<span class='frac'><sup>5</sup><sub>8</sub></span>", "<span class='frac'><sup>5</sup><sub>16</sub></span>", "<span class='frac'><sup>3</sup><sub>8</sub></span>", "<span class='frac'><sup>1</sup><sub>2</sub></span>"], "answer": "<span class='frac'><sup>5</sup><sub>8</sub></span>", "why": "4 eighths + 1 eighth = <strong><span class='frac'><sup>5</sup><sub>8</sub></span></strong>."},
+        {"prompt": "<span class='frac'><sup>6</sup><sub>12</sub></span> − <span class='frac'><sup>5</sup><sub>12</sub></span> = ? <em>(simplest form)</em>", "options": ["<span class='frac'><sup>1</sup><sub>12</sub></span>", "<span class='frac'><sup>1</sup><sub>24</sub></span>", "<span class='frac'><sup>11</sup><sub>12</sub></span>", "<span class='frac'><sup>1</sup><sub>6</sub></span>"], "answer": "<span class='frac'><sup>1</sup><sub>12</sub></span>", "why": "6 twelfths − 5 twelfths = <strong><span class='frac'><sup>1</sup><sub>12</sub></span></strong>."},
+        {"prompt": "<span class='frac'><sup>3</sup><sub>8</sub></span> + <span class='frac'><sup>7</sup><sub>8</sub></span> = ? <em>(simplest form)</em>", "options": ["1<span class='frac'><sup>1</sup><sub>4</sub></span>", "1<span class='frac'><sup>3</sup><sub>8</sub></span>", "1<span class='frac'><sup>1</sup><sub>8</sub></span>", "<span class='frac'><sup>10</sup><sub>16</sub></span>"], "answer": "1<span class='frac'><sup>1</sup><sub>4</sub></span>", "why": "<span class='frac'><sup>3</sup><sub>8</sub></span> + <span class='frac'><sup>7</sup><sub>8</sub></span> = <span class='frac'><sup>10</sup><sub>8</sub></span> = 1<span class='frac'><sup>2</sup><sub>8</sub></span>. Simplify = <strong>1<span class='frac'><sup>1</sup><sub>4</sub></span></strong>."},
+        {"prompt": "2<span class='frac'><sup>3</sup><sub>5</sub></span> + 1<span class='frac'><sup>1</sup><sub>5</sub></span> = ? <em>(simplest form)</em>", "options": ["3<span class='frac'><sup>4</sup><sub>5</sub></span>", "4<span class='frac'><sup>4</sup><sub>5</sub></span>", "3<span class='frac'><sup>2</sup><sub>5</sub></span>", "3<span class='frac'><sup>3</sup><sub>5</sub></span>"], "answer": "3<span class='frac'><sup>4</sup><sub>5</sub></span>", "why": "Add the wholes: 2 + 1 = 3. Add the fractions: <span class='frac'><sup>3</sup><sub>5</sub></span> + <span class='frac'><sup>1</sup><sub>5</sub></span> = <span class='frac'><sup>4</sup><sub>5</sub></span>. So 3 + <span class='frac'><sup>4</sup><sub>5</sub></span> = <strong>3<span class='frac'><sup>4</sup><sub>5</sub></span></strong>."},
+        {"prompt": "2<span class='frac'><sup>3</sup><sub>6</sub></span> + 1<span class='frac'><sup>5</sup><sub>6</sub></span> = ? <em>(simplest form)</em>", "options": ["4<span class='frac'><sup>1</sup><sub>3</sub></span>", "3<span class='frac'><sup>1</sup><sub>3</sub></span>", "4<span class='frac'><sup>2</sup><sub>3</sub></span>", "3<span class='frac'><sup>8</sup><sub>12</sub></span>"], "answer": "4<span class='frac'><sup>1</sup><sub>3</sub></span>", "why": "Wholes: 2 + 1 = 3. Fractions: <span class='frac'><sup>3</sup><sub>6</sub></span> + <span class='frac'><sup>5</sup><sub>6</sub></span> = <span class='frac'><sup>8</sup><sub>6</sub></span> = 1<span class='frac'><sup>2</sup><sub>6</sub></span>. 3 + 1<span class='frac'><sup>2</sup><sub>6</sub></span> = 4<span class='frac'><sup>2</sup><sub>6</sub></span>, simplified = <strong>4<span class='frac'><sup>1</sup><sub>3</sub></span></strong>."},
+        {"prompt": "6<span class='frac'><sup>2</sup><sub>5</sub></span> − 4<span class='frac'><sup>4</sup><sub>5</sub></span> = ? <em>(simplest form)</em>", "options": ["1<span class='frac'><sup>3</sup><sub>5</sub></span>", "2<span class='frac'><sup>2</sup><sub>5</sub></span>", "2<span class='frac'><sup>3</sup><sub>5</sub></span>", "1<span class='frac'><sup>2</sup><sub>5</sub></span>"], "answer": "1<span class='frac'><sup>3</sup><sub>5</sub></span>", "why": "<span class='frac'><sup>2</sup><sub>5</sub></span> is less than <span class='frac'><sup>4</sup><sub>5</sub></span>, so rename: 6<span class='frac'><sup>2</sup><sub>5</sub></span> = 5<span class='frac'><sup>7</sup><sub>5</sub></span>. Then 5<span class='frac'><sup>7</sup><sub>5</sub></span> − 4<span class='frac'><sup>4</sup><sub>5</sub></span> = 1 + <span class='frac'><sup>3</sup><sub>5</sub></span> = <strong>1<span class='frac'><sup>3</sup><sub>5</sub></span></strong>."},
+        {"prompt": "5 − 2<span class='frac'><sup>1</sup><sub>4</sub></span> = ? <em>(simplest form)</em>", "options": ["2<span class='frac'><sup>3</sup><sub>4</sub></span>", "3<span class='frac'><sup>1</sup><sub>4</sub></span>", "3<span class='frac'><sup>3</sup><sub>4</sub></span>", "2<span class='frac'><sup>1</sup><sub>4</sub></span>"], "answer": "2<span class='frac'><sup>3</sup><sub>4</sub></span>", "why": "Rename 5 as 4<span class='frac'><sup>4</sup><sub>4</sub></span>. Then 4<span class='frac'><sup>4</sup><sub>4</sub></span> − 2<span class='frac'><sup>1</sup><sub>4</sub></span> = 2 + <span class='frac'><sup>3</sup><sub>4</sub></span> = <strong>2<span class='frac'><sup>3</sup><sub>4</sub></span></strong>."},
+        {"prompt": "6 − 2<span class='frac'><sup>3</sup><sub>4</sub></span> = ? <em>(simplest form)</em>", "options": ["3<span class='frac'><sup>1</sup><sub>4</sub></span>", "4<span class='frac'><sup>1</sup><sub>4</sub></span>", "3<span class='frac'><sup>3</sup><sub>4</sub></span>", "4<span class='frac'><sup>3</sup><sub>4</sub></span>"], "answer": "3<span class='frac'><sup>1</sup><sub>4</sub></span>", "why": "6 − 2 = 4 = 3<span class='frac'><sup>4</sup><sub>4</sub></span>. Then 3<span class='frac'><sup>4</sup><sub>4</sub></span> − <span class='frac'><sup>3</sup><sub>4</sub></span> = 3 + <span class='frac'><sup>1</sup><sub>4</sub></span> = <strong>3<span class='frac'><sup>1</sup><sub>4</sub></span></strong>."},
+        {"prompt": "3<span class='frac'><sup>1</sup><sub>8</sub></span> + 2<span class='frac'><sup>5</sup><sub>8</sub></span> = ? <em>(simplest form)</em>", "options": ["5<span class='frac'><sup>3</sup><sub>4</sub></span>", "5<span class='frac'><sup>6</sup><sub>16</sub></span>", "6<span class='frac'><sup>3</sup><sub>4</sub></span>", "5<span class='frac'><sup>1</sup><sub>2</sub></span>"], "answer": "5<span class='frac'><sup>3</sup><sub>4</sub></span>", "why": "Wholes: 3 + 2 = 5. Fractions: <span class='frac'><sup>1</sup><sub>8</sub></span> + <span class='frac'><sup>5</sup><sub>8</sub></span> = <span class='frac'><sup>6</sup><sub>8</sub></span> = <span class='frac'><sup>3</sup><sub>4</sub></span>. So 5 + <span class='frac'><sup>3</sup><sub>4</sub></span> = <strong>5<span class='frac'><sup>3</sup><sub>4</sub></span></strong>."},
+        {"prompt": "4<span class='frac'><sup>1</sup><sub>6</sub></span> − 1<span class='frac'><sup>5</sup><sub>6</sub></span> = ? <em>(simplest form)</em>", "options": ["2<span class='frac'><sup>1</sup><sub>3</sub></span>", "3<span class='frac'><sup>2</sup><sub>3</sub></span>", "2<span class='frac'><sup>2</sup><sub>3</sub></span>", "3<span class='frac'><sup>1</sup><sub>3</sub></span>"], "answer": "2<span class='frac'><sup>1</sup><sub>3</sub></span>", "why": "Rename 4<span class='frac'><sup>1</sup><sub>6</sub></span> = 3<span class='frac'><sup>7</sup><sub>6</sub></span>. 3<span class='frac'><sup>7</sup><sub>6</sub></span> − 1<span class='frac'><sup>5</sup><sub>6</sub></span> = 2<span class='frac'><sup>2</sup><sub>6</sub></span>, simplified = <strong>2<span class='frac'><sup>1</sup><sub>3</sub></span></strong>."},
+        {"prompt": "3 × <span class='frac'><sup>2</sup><sub>5</sub></span> = ? <em>(simplest form)</em>", "options": ["1<span class='frac'><sup>1</sup><sub>5</sub></span>", "<span class='frac'><sup>6</sup><sub>15</sub></span>", "<span class='frac'><sup>5</sup><sub>5</sub></span>", "2<span class='frac'><sup>1</sup><sub>5</sub></span>"], "answer": "1<span class='frac'><sup>1</sup><sub>5</sub></span>", "why": "3 × <span class='frac'><sup>2</sup><sub>5</sub></span> = <span class='frac'><sup>3 × 2</sup><sub>5</sub></span> = <span class='frac'><sup>6</sup><sub>5</sub></span> = <strong>1<span class='frac'><sup>1</sup><sub>5</sub></span></strong>. (Think: <span class='frac'><sup>2</sup><sub>5</sub></span> = 2 × <span class='frac'><sup>1</sup><sub>5</sub></span>, so 3 × 2 × <span class='frac'><sup>1</sup><sub>5</sub></span> = 6 × <span class='frac'><sup>1</sup><sub>5</sub></span>.)"},
+        {"prompt": "6 × <span class='frac'><sup>1</sup><sub>8</sub></span> = ? <em>(simplest form)</em>", "options": ["<span class='frac'><sup>3</sup><sub>4</sub></span>", "<span class='frac'><sup>6</sup><sub>48</sub></span>", "<span class='frac'><sup>7</sup><sub>8</sub></span>", "1<span class='frac'><sup>3</sup><sub>4</sub></span>"], "answer": "<span class='frac'><sup>3</sup><sub>4</sub></span>", "why": "6 × <span class='frac'><sup>1</sup><sub>8</sub></span> = <span class='frac'><sup>6 × 1</sup><sub>8</sub></span> = <span class='frac'><sup>6</sup><sub>8</sub></span> = <strong><span class='frac'><sup>3</sup><sub>4</sub></span></strong>."},
+        {"prompt": "5 × <span class='frac'><sup>3</sup><sub>10</sub></span> = ? <em>(simplest form)</em>", "options": ["1<span class='frac'><sup>1</sup><sub>2</sub></span>", "<span class='frac'><sup>15</sup><sub>50</sub></span>", "1<span class='frac'><sup>3</sup><sub>10</sub></span>", "<span class='frac'><sup>8</sup><sub>10</sub></span>"], "answer": "1<span class='frac'><sup>1</sup><sub>2</sub></span>", "why": "5 × <span class='frac'><sup>3</sup><sub>10</sub></span> = <span class='frac'><sup>5 × 3</sup><sub>10</sub></span> = <span class='frac'><sup>15</sup><sub>10</sub></span> = <strong>1<span class='frac'><sup>1</sup><sub>2</sub></span></strong>."},
+        {"prompt": "7 × <span class='frac'><sup>2</sup><sub>3</sub></span> = ? <em>(simplest form)</em>", "options": ["4<span class='frac'><sup>2</sup><sub>3</sub></span>", "<span class='frac'><sup>14</sup><sub>21</sub></span>", "3<span class='frac'><sup>2</sup><sub>3</sub></span>", "<span class='frac'><sup>9</sup><sub>3</sub></span>"], "answer": "4<span class='frac'><sup>2</sup><sub>3</sub></span>", "why": "7 × <span class='frac'><sup>2</sup><sub>3</sub></span> = <span class='frac'><sup>7 × 2</sup><sub>3</sub></span> = <span class='frac'><sup>14</sup><sub>3</sub></span> = <strong>4<span class='frac'><sup>2</sup><sub>3</sub></span></strong>."},
+        {"prompt": "4 × <span class='frac'><sup>3</sup><sub>4</sub></span> = ? <em>(simplest form)</em>", "options": ["3", "<span class='frac'><sup>12</sup><sub>16</sub></span>", "<span class='frac'><sup>7</sup><sub>4</sub></span>", "4"], "answer": "3", "why": "4 × <span class='frac'><sup>3</sup><sub>4</sub></span> = <span class='frac'><sup>4 × 3</sup><sub>4</sub></span> = <span class='frac'><sup>12</sup><sub>4</sub></span> = <strong>3</strong>."},
+        {"prompt": "8 × <span class='frac'><sup>2</sup><sub>5</sub></span> = ? <em>(simplest form)</em>", "options": ["3<span class='frac'><sup>1</sup><sub>5</sub></span>", "<span class='frac'><sup>16</sup><sub>40</sub></span>", "2<span class='frac'><sup>1</sup><sub>5</sub></span>", "3<span class='frac'><sup>2</sup><sub>5</sub></span>"], "answer": "3<span class='frac'><sup>1</sup><sub>5</sub></span>", "why": "8 × <span class='frac'><sup>2</sup><sub>5</sub></span> = <span class='frac'><sup>8 × 2</sup><sub>5</sub></span> = <span class='frac'><sup>16</sup><sub>5</sub></span> = <strong>3<span class='frac'><sup>1</sup><sub>5</sub></span></strong>."},
+        {"prompt": "Which expression is equivalent to 4 × <span class='frac'><sup>5</sup><sub>8</sub></span>?", "options": ["20 × <span class='frac'><sup>1</sup><sub>8</sub></span>", "9 × <span class='frac'><sup>1</sup><sub>8</sub></span>", "8 × <span class='frac'><sup>1</sup><sub>5</sub></span>", "32 × <span class='frac'><sup>1</sup><sub>5</sub></span>"], "answer": "20 × <span class='frac'><sup>1</sup><sub>8</sub></span>", "why": "<span class='frac'><sup>5</sup><sub>8</sub></span> = 5 × <span class='frac'><sup>1</sup><sub>8</sub></span>, so 4 × <span class='frac'><sup>5</sup><sub>8</sub></span> = 4 × 5 × <span class='frac'><sup>1</sup><sub>8</sub></span> = <strong>20 × <span class='frac'><sup>1</sup><sub>8</sub></span></strong>."},
+        {"prompt": "Which expression is equivalent to 3 × <span class='frac'><sup>4</sup><sub>5</sub></span>?", "options": ["12 × <span class='frac'><sup>1</sup><sub>5</sub></span>", "7 × <span class='frac'><sup>1</sup><sub>5</sub></span>", "15 × <span class='frac'><sup>1</sup><sub>4</sub></span>", "3 × <span class='frac'><sup>1</sup><sub>20</sub></span>"], "answer": "12 × <span class='frac'><sup>1</sup><sub>5</sub></span>", "why": "<span class='frac'><sup>4</sup><sub>5</sub></span> = 4 × <span class='frac'><sup>1</sup><sub>5</sub></span>, so 3 × 4 × <span class='frac'><sup>1</sup><sub>5</sub></span> = <strong>12 × <span class='frac'><sup>1</sup><sub>5</sub></span></strong>."},
+        {"prompt": "Which fraction is the same as 3 × <span class='frac'><sup>1</sup><sub>4</sub></span>?", "options": ["<span class='frac'><sup>3</sup><sub>4</sub></span>", "<span class='frac'><sup>1</sup><sub>12</sub></span>", "<span class='frac'><sup>3</sup><sub>12</sub></span>", "<span class='frac'><sup>4</sup><sub>3</sub></span>"], "answer": "<span class='frac'><sup>3</sup><sub>4</sub></span>", "why": "3 groups of one-fourth = <strong><span class='frac'><sup>3</sup><sub>4</sub></span></strong>."},
+        {"prompt": "A line plot shows the heights of fence posts in a garden shop: <span class='frac'><sup>1</sup><sub>2</sub></span> m — 4 posts, 1<span class='frac'><sup>1</sup><sub>4</sub></span> m — 2 posts, 1<span class='frac'><sup>3</sup><sub>4</sub></span> m — 3 posts, 2 m — 6 posts. How many posts does the shop have?", "options": ["15", "13", "4", "16"], "answer": "15", "why": "Add the number of posts: 4 + 2 + 3 + 6 = <strong>15</strong>."},
+        {"prompt": "A line plot shows the heights of fence posts in a garden shop: <span class='frac'><sup>1</sup><sub>2</sub></span> m — 4 posts, 1<span class='frac'><sup>1</sup><sub>4</sub></span> m — 2 posts, 1<span class='frac'><sup>3</sup><sub>4</sub></span> m — 3 posts, 2 m — 6 posts. What is the difference in height between the tallest and the shortest post?", "options": ["1<span class='frac'><sup>1</sup><sub>2</sub></span>", "2<span class='frac'><sup>1</sup><sub>2</sub></span>", "1<span class='frac'><sup>1</sup><sub>4</sub></span>", "<span class='frac'><sup>1</sup><sub>2</sub></span>"], "answer": "1<span class='frac'><sup>1</sup><sub>2</sub></span>", "why": "Tallest = 2 m, shortest = <span class='frac'><sup>1</sup><sub>2</sub></span> m. 2 − <span class='frac'><sup>1</sup><sub>2</sub></span> = <strong>1<span class='frac'><sup>1</sup><sub>2</sub></span> m</strong>."},
+        {"prompt": "A line plot shows the heights of fence posts in a garden shop: <span class='frac'><sup>1</sup><sub>2</sub></span> m — 4 posts, 1<span class='frac'><sup>1</sup><sub>4</sub></span> m — 2 posts, 1<span class='frac'><sup>3</sup><sub>4</sub></span> m — 3 posts, 2 m — 6 posts. What is the total height of the 3 posts that are 1<span class='frac'><sup>3</sup><sub>4</sub></span> m tall?", "options": ["5<span class='frac'><sup>1</sup><sub>4</sub></span>", "3<span class='frac'><sup>3</sup><sub>4</sub></span>", "4<span class='frac'><sup>3</sup><sub>4</sub></span>", "5<span class='frac'><sup>3</sup><sub>4</sub></span>"], "answer": "5<span class='frac'><sup>1</sup><sub>4</sub></span>", "why": "3 × 1<span class='frac'><sup>3</sup><sub>4</sub></span> = 3 × <span class='frac'><sup>7</sup><sub>4</sub></span> = <span class='frac'><sup>21</sup><sub>4</sub></span> = <strong>5<span class='frac'><sup>1</sup><sub>4</sub></span> m</strong>."},
+        {"prompt": "A line plot shows the heights of fence posts in a garden shop: <span class='frac'><sup>1</sup><sub>2</sub></span> m — 4 posts, 1<span class='frac'><sup>1</sup><sub>4</sub></span> m — 2 posts, 1<span class='frac'><sup>3</sup><sub>4</sub></span> m — 3 posts, 2 m — 6 posts. If the <span class='frac'><sup>1</sup><sub>2</sub></span>-meter posts are stacked one on top of the other, what is the total height?", "options": ["2 m", "<span class='frac'><sup>4</sup><sub>8</sub></span> m", "1<span class='frac'><sup>1</sup><sub>2</sub></span> m", "4 m"], "answer": "2 m", "why": "4 × <span class='frac'><sup>1</sup><sub>2</sub></span> = <span class='frac'><sup>4</sup><sub>2</sub></span> = <strong>2 m</strong>."},
+        {"prompt": "Jason had 2<span class='frac'><sup>3</sup><sub>5</sub></span> meters of ribbon. He bought another 1<span class='frac'><sup>4</sup><sub>5</sub></span> meters. What was the total length of ribbon?", "options": ["4<span class='frac'><sup>2</sup><sub>5</sub></span> m", "3<span class='frac'><sup>7</sup><sub>5</sub></span> m", "3<span class='frac'><sup>2</sup><sub>5</sub></span> m", "4<span class='frac'><sup>1</sup><sub>5</sub></span> m"], "answer": "4<span class='frac'><sup>2</sup><sub>5</sub></span> m", "why": "2<span class='frac'><sup>3</sup><sub>5</sub></span> + 1<span class='frac'><sup>4</sup><sub>5</sub></span> = 3<span class='frac'><sup>7</sup><sub>5</sub></span> = 3 + 1<span class='frac'><sup>2</sup><sub>5</sub></span> = <strong>4<span class='frac'><sup>2</sup><sub>5</sub></span> m</strong>.", "barModel": "<div class=\"bar-model\"><div class=\"bar-row\"><span class=\"bar-label\">Had</span><div class=\"bar-seg\" style=\"width:130px\">&nbsp;</div><div class=\"bar-seg\" style=\"width:90px\">bought</div></div><div class=\"bar-row\"><span class=\"bar-label\">Total</span><div class=\"bar-seg target\" style=\"width:220px\">? m</div></div></div><p class=\"bar-note\">Fill in each part with a length from the problem. Total = <span class=\"bar-blank-inline\">?</span></p>"},
+        {"prompt": "Mei has 6 bottles of juice. Each bottle holds <span class='frac'><sup>3</sup><sub>4</sub></span> liter. She pours them all into a jug and uses 2<span class='frac'><sup>1</sup><sub>4</sub></span> liters to make punch. How much juice is left?", "options": ["2<span class='frac'><sup>1</sup><sub>4</sub></span> L", "4<span class='frac'><sup>1</sup><sub>2</sub></span> L", "1<span class='frac'><sup>3</sup><sub>4</sub></span> L", "2<span class='frac'><sup>3</sup><sub>4</sub></span> L"], "answer": "2<span class='frac'><sup>1</sup><sub>4</sub></span> L", "why": "Total juice: 6 × <span class='frac'><sup>3</sup><sub>4</sub></span> = <span class='frac'><sup>18</sup><sub>4</sub></span> = 4<span class='frac'><sup>2</sup><sub>4</sub></span> = 4<span class='frac'><sup>1</sup><sub>2</sub></span> L. Left: 4<span class='frac'><sup>2</sup><sub>4</sub></span> − 2<span class='frac'><sup>1</sup><sub>4</sub></span> = <strong>2<span class='frac'><sup>1</sup><sub>4</sub></span> L</strong>.", "barModel": "<div class=\"bar-model\"><div class=\"bar-row\"><span class=\"bar-label\">Total (6 × ¾ L)</span><div class=\"bar-seg\" style=\"width:110px\">used</div><div class=\"bar-seg target\" style=\"width:110px\">left ?</div></div></div><p class=\"bar-note\">First find the total with multiplication, then subtract. Juice left = <span class=\"bar-blank-inline\">?</span></p>"},
+        {"prompt": "Mrs. Lin had some cherries. She sold 1<span class='frac'><sup>3</sup><sub>4</sub></span> kg and packed the rest equally into 6 bags. Each bag held <span class='frac'><sup>1</sup><sub>4</sub></span> kg. How many kilograms of cherries did she have at first?", "options": ["3<span class='frac'><sup>1</sup><sub>4</sub></span> kg", "2<span class='frac'><sup>1</sup><sub>4</sub></span> kg", "1<span class='frac'><sup>1</sup><sub>2</sub></span> kg", "3<span class='frac'><sup>3</sup><sub>4</sub></span> kg"], "answer": "3<span class='frac'><sup>1</sup><sub>4</sub></span> kg", "why": "Packed: 6 × <span class='frac'><sup>1</sup><sub>4</sub></span> = <span class='frac'><sup>6</sup><sub>4</sub></span> = 1<span class='frac'><sup>2</sup><sub>4</sub></span> kg. At first: 1<span class='frac'><sup>3</sup><sub>4</sub></span> + 1<span class='frac'><sup>2</sup><sub>4</sub></span> = 2<span class='frac'><sup>5</sup><sub>4</sub></span> = <strong>3<span class='frac'><sup>1</sup><sub>4</sub></span> kg</strong>.", "barModel": "<div class=\"bar-model\"><div class=\"bar-row\"><span class=\"bar-label\">At first ?</span><div class=\"bar-seg\" style=\"width:100px\">sold</div><div class=\"bar-seg\" style=\"width:120px\">6 bags</div></div></div><p class=\"bar-note\">Find the mass of the 6 bags, then add the part sold. At first = <span class=\"bar-blank-inline\">?</span></p>"},
+        {"prompt": "Ben divides his garden into 12 equal plots. He plants tomatoes in 5 plots and beans in 4 plots. Which expression shows the fraction of the garden he planted?", "options": ["<span class='frac'><sup>5</sup><sub>12</sub></span> + <span class='frac'><sup>4</sup><sub>12</sub></span>", "5 + 4", "<span class='frac'><sup>5</sup><sub>9</sub></span> + <span class='frac'><sup>4</sup><sub>9</sub></span>", "<span class='frac'><sup>12</sup><sub>5</sub></span> + <span class='frac'><sup>12</sup><sub>4</sub></span>"], "answer": "<span class='frac'><sup>5</sup><sub>12</sub></span> + <span class='frac'><sup>4</sup><sub>12</sub></span>", "why": "Each plot is <span class='frac'><sup>1</sup><sub>12</sub></span> of the garden. 5 plots = <span class='frac'><sup>5</sup><sub>12</sub></span>, 4 plots = <span class='frac'><sup>4</sup><sub>12</sub></span>. Total: <strong><span class='frac'><sup>5</sup><sub>12</sub></span> + <span class='frac'><sup>4</sup><sub>12</sub></span></strong> = <span class='frac'><sup>9</sup><sub>12</sub></span> = <span class='frac'><sup>3</sup><sub>4</sub></span>."},
+        {"prompt": "A pizza is cut into 12 equal slices. Amy eats <span class='frac'><sup>1</sup><sub>4</sub></span> of the pizza. How many slices does she eat?", "options": ["3", "4", "2", "6"], "answer": "3", "why": "<span class='frac'><sup>1</sup><sub>4</sub></span> = <span class='frac'><sup>3</sup><sub>12</sub></span>, so Amy eats <strong>3</strong> slices."},
+        {"prompt": "Lily walked <span class='frac'><sup>3</sup><sub>8</sub></span> mile in the morning and <span class='frac'><sup>4</sup><sub>8</sub></span> mile in the afternoon. How far did she walk in all?", "options": ["<span class='frac'><sup>7</sup><sub>8</sub></span> mile", "<span class='frac'><sup>7</sup><sub>16</sub></span> mile", "<span class='frac'><sup>1</sup><sub>8</sub></span> mile", "1 mile"], "answer": "<span class='frac'><sup>7</sup><sub>8</sub></span> mile", "why": "<span class='frac'><sup>3</sup><sub>8</sub></span> + <span class='frac'><sup>4</sup><sub>8</sub></span> = <strong><span class='frac'><sup>7</sup><sub>8</sub></span> mile</strong>. (Add the numerators; the denominator stays the same.)"},
+        {"prompt": "Tom pours <span class='frac'><sup>3</sup><sub>4</sub></span> liter of water into each of 5 vases. How much water does he use in all?", "options": ["3<span class='frac'><sup>3</sup><sub>4</sub></span> L", "<span class='frac'><sup>15</sup><sub>20</sub></span> L", "2<span class='frac'><sup>1</sup><sub>4</sub></span> L", "4<span class='frac'><sup>1</sup><sub>4</sub></span> L"], "answer": "3<span class='frac'><sup>3</sup><sub>4</sub></span> L", "why": "5 × <span class='frac'><sup>3</sup><sub>4</sub></span> = <span class='frac'><sup>15</sup><sub>4</sub></span> = <strong>3<span class='frac'><sup>3</sup><sub>4</sub></span> L</strong>."},
+        {"prompt": "Alex gives <span class='frac'><sup>1</sup><sub>2</sub></span> of a tart to Destiny and <span class='frac'><sup>2</sup><sub>5</sub></span> of the tart to Sean. Who gets more?", "options": ["Destiny, because <span class='frac'><sup>1</sup><sub>2</sub></span> = <span class='frac'><sup>5</sup><sub>10</sub></span> and <span class='frac'><sup>2</sup><sub>5</sub></span> = <span class='frac'><sup>4</sup><sub>10</sub></span>", "Sean, because 2 is greater than 1", "They get the same amount", "Sean, because <span class='frac'><sup>2</sup><sub>5</sub></span> = <span class='frac'><sup>6</sup><sub>10</sub></span>"], "answer": "Destiny, because <span class='frac'><sup>1</sup><sub>2</sub></span> = <span class='frac'><sup>5</sup><sub>10</sub></span> and <span class='frac'><sup>2</sup><sub>5</sub></span> = <span class='frac'><sup>4</sup><sub>10</sub></span>", "why": "Use a common denominator of 10: <span class='frac'><sup>5</sup><sub>10</sub></span> &gt; <span class='frac'><sup>4</sup><sub>10</sub></span>, so <strong><span class='frac'><sup>1</sup><sub>2</sub></span> &gt; <span class='frac'><sup>2</sup><sub>5</sub></span></strong> — Destiny gets more."},
       ],
     },
     // __MORE_CHAPTERS__
@@ -16046,6 +16149,166 @@
                   "text": "Incentives to encourage customers: coupons, a sale or low price, a free sample, eye-catching packaging, and a cool advertisement."
                 }
               ]
+            },
+            {
+              "title": "12. 🛒 Worksheet: Making and Influencing Choices",
+              "rule": "Imagine a family grocery shopping for the week. The parents have a set <strong>income</strong>, so they have a <strong>limited</strong> amount of money to spend. This is an example of <strong>scarcity</strong>. Because they cannot buy everything they want, they have to <strong>make choices</strong>. They decide to buy <strong>fruits and vegetables</strong> instead of <strong>extra snacks</strong> because they are healthier choices. The store also offers a <strong>10% discount</strong> on a certain brand of cereal as an <strong>incentive</strong>, which encourages the family to buy it. The family also sees <strong>advertising</strong> for different products around the store. Stores use advertising to <strong>promote</strong> products and <strong>persuade</strong> customers to buy them.",
+              "tip": "Three things affect the choices people make: <strong>income</strong>, <strong>incentives</strong>, and <strong>advertising</strong>. 💵 + 🏷️ + 📺",
+              "examples": [
+                {
+                  "label": "💵 Income",
+                  "text": "The money a family earns. A <strong>set</strong> income means the amount of money is fixed, so it is limited."
+                },
+                {
+                  "label": "💧 Scarcity",
+                  "text": "The family has only a limited amount of money, so they can't buy everything. <em>Scarcity = the amount of a resource is limited.</em>"
+                },
+                {
+                  "label": "⚖️ Opportunity cost",
+                  "text": "They chose fruits and vegetables, so the <strong>extra snacks</strong> are the opportunity cost: the value of the option they gave up."
+                },
+                {
+                  "label": "🏷️ Incentive",
+                  "text": "The 10% discount on cereal is a <strong>monetary</strong> incentive. It encourages the family to buy that brand."
+                },
+                {
+                  "label": "📺 Advertising",
+                  "text": "Ads around the store <strong>promote</strong> products and <strong>persuade</strong> (try to convince) customers to buy them."
+                },
+                {
+                  "label": "✅ Worksheet answers",
+                  "text": "1. The family has a limited amount of money. 2. The opportunity cost is the snacks. 3. A 10% discount on a certain brand of cereal. 4. Advertising promotes products and persuades customers to buy them. 5. Income, incentives, and advertising."
+                }
+              ]
+            },
+            {
+              "title": "13. 🔢 What Is 10% Off?",
+              "rule": "A <strong>discount</strong> is money taken off the usual price. <strong>10%</strong> means 10 out of every 100, or <strong>one-tenth</strong> of the price. To find 10% of a price, divide the price by 10.",
+              "tip": "10% off a $50 item: $50 ÷ 10 = $5 off, so you pay <strong>$45</strong>.",
+              "examples": [
+                {
+                  "label": "🥣 Cereal",
+                  "text": "Cereal costs $6.00. 10% off is $0.60, so it costs <strong>$5.40</strong>."
+                },
+                {
+                  "label": "🤔 Why it works",
+                  "text": "A lower price is a <strong>monetary incentive</strong>: people like saving money, so they are more likely to buy."
+                }
+              ]
+            },
+            {
+              "title": "14. 🏦 Worksheet: Banking and Saving",
+              "rule": "Banking connects three roles. A <strong>saver</strong> is someone who puts their extra cash into a bank to keep it safe. By saving their money instead of spending it right away, the saver gets a small reward from the bank called <strong>interest</strong> (extra money added to their account!). A <strong>bank</strong> is a safe place that helps <strong>manage money</strong> for the neighborhood. It keeps money safe for the saver and uses those <strong>pooled savings</strong> to offer <strong>loans</strong> to people who need extra cash. A <strong>borrower</strong> is someone who needs to buy something big right now, like a car, a house, or supplies for a business, but doesn't have enough cash saved up. The borrower gets a <strong>loan</strong> from the bank and promises to <strong>pay it back</strong>.",
+              "tip": "Saver 💰 → Bank 🏦 → Borrower 🚗. The borrower pays the loan back <strong>plus interest</strong>; the bank pays <strong>interest</strong> to the saver.",
+              "examples": [
+                {
+                  "label": "💰 Saver",
+                  "text": "Puts extra cash in the bank to keep it safe and earns <strong>interest</strong>."
+                },
+                {
+                  "label": "🏦 Bank",
+                  "text": "Keeps money safe and uses <strong>pooled savings</strong> (everyone's savings put together) to make <strong>loans</strong>."
+                },
+                {
+                  "label": "🚗 Borrower",
+                  "text": "Needs something big now (a car, a house, business supplies), gets a <strong>loan</strong>, and promises to pay it back."
+                },
+                {
+                  "label": "📄 Loan",
+                  "text": "Money a bank lends to a borrower, who must pay it back over time, usually with interest."
+                },
+                {
+                  "label": "🐷 Example",
+                  "text": "Mia saves $100 in the bank. Mr. Lin borrows money from the same bank to buy a delivery van for his bakery. Mia is the <strong>saver</strong>, Mr. Lin is the <strong>borrower</strong>, and the bank connects them."
+                }
+              ]
+            },
+            {
+              "title": "15. 🌟 Worksheet Word Wall",
+              "rule": "Tap a card to flip it! 🔄 These are the words and definitions from the Lesson 3 worksheets.",
+              "tip": "Opportunity cost = the value of the <strong>next best choice</strong> you give up when you make a decision.",
+              "vocab": [
+                {
+                  "emoji": "💧",
+                  "word": "scarcity",
+                  "pos": "noun",
+                  "def": "the amount of a resource is limited, such as time and money",
+                  "example": "The family has a limited amount of money for groceries. That is scarcity.",
+                  "trick": "SCARCE = not enough to go around."
+                },
+                {
+                  "emoji": "⚖️",
+                  "word": "opportunity cost",
+                  "pos": "noun",
+                  "def": "the value of the next best choice you give up when you make a decision",
+                  "example": "The family bought fruit instead of snacks, so the snacks were the opportunity cost.",
+                  "trick": "What did you GIVE UP? That's the cost!"
+                },
+                {
+                  "emoji": "🏷️",
+                  "word": "incentive",
+                  "pos": "noun",
+                  "def": "something that encourages a person to make a certain choice or take an action",
+                  "example": "A 10% discount on cereal is an incentive to buy it.",
+                  "trick": "An INcentive pulls you IN."
+                },
+                {
+                  "emoji": "📺",
+                  "word": "advertising",
+                  "pos": "noun",
+                  "def": "the use of public notices to bring attention to a product or service",
+                  "example": "Posters around the store are advertising.",
+                  "trick": "Ads ADD attention to a product."
+                },
+                {
+                  "emoji": "📣",
+                  "word": "promote",
+                  "pos": "verb",
+                  "def": "to help people know about and become interested in a product, service, or idea",
+                  "example": "Stores use ads to promote new snacks.",
+                  "trick": "PROmote = PROudly show it off!"
+                },
+                {
+                  "emoji": "🏦",
+                  "word": "interest",
+                  "pos": "noun",
+                  "def": "extra money that a bank pays a saver for keeping money in the bank",
+                  "example": "The bank added $1 of interest to Mia's account.",
+                  "trick": "Interest = a small reward for saving."
+                },
+                {
+                  "emoji": "💵",
+                  "word": "income",
+                  "pos": "noun",
+                  "def": "money people make from work or from property or businesses they own",
+                  "example": "The parents have a set income, so their money is limited.",
+                  "trick": "Income = money COMING IN."
+                },
+                {
+                  "emoji": "💰",
+                  "word": "saver",
+                  "pos": "noun",
+                  "def": "someone who puts their extra cash into a bank to keep it safe",
+                  "example": "A saver earns interest from the bank.",
+                  "trick": "A SAVER SAVES instead of spending right away."
+                },
+                {
+                  "emoji": "🚗",
+                  "word": "borrower",
+                  "pos": "noun",
+                  "def": "someone who gets a loan from the bank and promises to pay it back",
+                  "example": "A borrower takes a loan to buy a car.",
+                  "trick": "BORROW = take now, give back later."
+                },
+                {
+                  "emoji": "📄",
+                  "word": "loan",
+                  "pos": "noun",
+                  "def": "money that a bank lends to someone, who must pay it back",
+                  "example": "The bakery owner got a loan to buy a van.",
+                  "trick": "A loan must come back home to the bank."
+                }
+              ]
             }
           ],
           "quizBank": [
@@ -16972,6 +17235,390 @@
               ],
               "answer": "Give out coupons",
               "why": "Coupons are monetary incentives that encourage customers to buy."
+            },
+            {
+              "prompt": "Why does the family have to make choices about what to buy?",
+              "options": [
+                "The family has a limited amount of money",
+                "The store is closed",
+                "The family doesn't like shopping",
+                "The store has no food"
+              ],
+              "answer": "The family has a limited amount of money",
+              "why": "The parents have a set income, so they have a limited amount of money and can't buy everything.",
+              "ws": true
+            },
+            {
+              "prompt": "The parents have a set income, so they can only spend a limited amount. This is an example of ____.",
+              "options": [
+                "scarcity",
+                "advertising",
+                "interest",
+                "an incentive"
+              ],
+              "answer": "scarcity",
+              "why": "When the amount of a resource (like money) is limited, that is scarcity.",
+              "ws": true
+            },
+            {
+              "prompt": "The family buys fruits and vegetables instead of extra snacks. What is the opportunity cost?",
+              "options": [
+                "The extra snacks",
+                "The fruits",
+                "The vegetables",
+                "The cereal discount"
+              ],
+              "answer": "The extra snacks",
+              "why": "The opportunity cost is the value of the option they gave up: the snacks.",
+              "ws": true
+            },
+            {
+              "prompt": "Why did the parents choose fruits and vegetables instead of extra snacks?",
+              "options": [
+                "They are healthier choices",
+                "They were on sale for free",
+                "The store ran out of snacks",
+                "The kids asked for them"
+              ],
+              "answer": "They are healthier choices",
+              "why": "The parents chose fruits and vegetables because they are healthier.",
+              "ws": true
+            },
+            {
+              "prompt": "What incentive does the grocery store offer?",
+              "options": [
+                "A 10% discount on a certain brand of cereal",
+                "Free fruits and vegetables",
+                "Extra snacks for kids",
+                "Interest on savings"
+              ],
+              "answer": "A 10% discount on a certain brand of cereal",
+              "why": "The store offers a 10% discount on a certain brand of cereal to encourage the family to buy it.",
+              "ws": true
+            },
+            {
+              "prompt": "The 10% discount on cereal is what kind of incentive?",
+              "options": [
+                "Monetary",
+                "Nonmonetary",
+                "Negative",
+                "Not an incentive"
+              ],
+              "answer": "Monetary",
+              "why": "A discount is about money, so it is a monetary incentive.",
+              "ws": true
+            },
+            {
+              "prompt": "What is the purpose of advertising?",
+              "options": [
+                "To promote products and persuade customers to buy them",
+                "To give customers free money",
+                "To make prices go up",
+                "To keep money safe"
+              ],
+              "answer": "To promote products and persuade customers to buy them",
+              "why": "Stores use advertising to promote products and persuade customers to buy them.",
+              "ws": true
+            },
+            {
+              "prompt": "What affects the family's choices in filling their grocery cart?",
+              "options": [
+                "Income, incentives, and advertising",
+                "Only the weather",
+                "Only the store's size",
+                "Interest and loans"
+              ],
+              "answer": "Income, incentives, and advertising",
+              "why": "Income, incentives, and advertising can all affect the choices people make.",
+              "ws": true
+            },
+            {
+              "prompt": "In the worksheet story, what does \"persuade\" mean?",
+              "options": [
+                "To try to convince someone to do something",
+                "To save money in a bank",
+                "To pay back a loan",
+                "To make a product cheaper"
+              ],
+              "answer": "To try to convince someone to do something",
+              "why": "Ads persuade customers, which means they try to convince them to buy.",
+              "ws": true
+            },
+            {
+              "prompt": "What does it mean when a family has a \"set\" income?",
+              "options": [
+                "The amount of money they earn is fixed, so it is limited",
+                "They can spend as much as they want",
+                "They borrow money every week",
+                "They get money only from interest"
+              ],
+              "answer": "The amount of money they earn is fixed, so it is limited",
+              "why": "A set income is a fixed amount, so the family's money is limited.",
+              "ws": true
+            },
+            {
+              "prompt": "Cereal usually costs $6. With a 10% discount, how much does it cost?",
+              "options": [
+                "$5.40",
+                "$5.00",
+                "$6.60",
+                "$0.60"
+              ],
+              "answer": "$5.40",
+              "why": "10% of $6 is $0.60. $6.00 − $0.60 = $5.40.",
+              "ws": true
+            },
+            {
+              "prompt": "The family's groceries cost $40. If the whole cart were 10% off, how much money would they save?",
+              "options": [
+                "$4",
+                "$10",
+                "$40",
+                "$0.40"
+              ],
+              "answer": "$4",
+              "why": "10% means one-tenth. $40 ÷ 10 = $4.",
+              "ws": true
+            },
+            {
+              "prompt": "Which is the BEST example of an opportunity cost?",
+              "options": [
+                "You choose to buy a book, so you can't buy the toy you also wanted",
+                "You get a coupon in the mail",
+                "You put money in the bank",
+                "You see a poster for a new snack"
+              ],
+              "answer": "You choose to buy a book, so you can't buy the toy you also wanted",
+              "why": "Opportunity cost is the next best choice you give up when you make a decision.",
+              "ws": true
+            },
+            {
+              "prompt": "Who is someone who puts their extra cash into a bank to keep it safe?",
+              "options": [
+                "A saver",
+                "A borrower",
+                "An advertiser",
+                "A producer"
+              ],
+              "answer": "A saver",
+              "why": "A saver puts extra cash into the bank to keep it safe.",
+              "ws": true
+            },
+            {
+              "prompt": "What small reward does the bank give a saver?",
+              "options": [
+                "Interest",
+                "A loan",
+                "A coupon",
+                "A discount"
+              ],
+              "answer": "Interest",
+              "why": "The saver gets a small reward from the bank called interest: extra money added to their account.",
+              "ws": true
+            },
+            {
+              "prompt": "What is a bank?",
+              "options": [
+                "A safe place that helps manage money for the neighborhood",
+                "A store that sells groceries",
+                "A person who needs a loan",
+                "An ad on a billboard"
+              ],
+              "answer": "A safe place that helps manage money for the neighborhood",
+              "why": "A bank is a safe place that helps manage money for the neighborhood.",
+              "ws": true
+            },
+            {
+              "prompt": "What does the bank do with pooled savings?",
+              "options": [
+                "Offers loans to people who need extra cash",
+                "Gives it all away for free",
+                "Spends it on advertising",
+                "Throws it away"
+              ],
+              "answer": "Offers loans to people who need extra cash",
+              "why": "The bank keeps money safe and uses pooled savings to offer loans.",
+              "ws": true
+            },
+            {
+              "prompt": "What does \"pooled savings\" mean?",
+              "options": [
+                "Everyone's savings put together in the bank",
+                "Money kept at the swimming pool",
+                "Money one person spends",
+                "A fine for a late book"
+              ],
+              "answer": "Everyone's savings put together in the bank",
+              "why": "Pooled savings are all the savers' money gathered together, which the bank can lend out.",
+              "ws": true
+            },
+            {
+              "prompt": "Who is a borrower?",
+              "options": [
+                "Someone who gets a loan from the bank and promises to pay it back",
+                "Someone who keeps extra cash in the bank",
+                "Someone who makes ads",
+                "Someone who runs the bank"
+              ],
+              "answer": "Someone who gets a loan from the bank and promises to pay it back",
+              "why": "A borrower gets a loan from the bank and promises to pay it back.",
+              "ws": true
+            },
+            {
+              "prompt": "Why might someone become a borrower?",
+              "options": [
+                "They need to buy something big now but don't have enough cash saved",
+                "They have too much money",
+                "They want to earn interest",
+                "They want to promote a product"
+              ],
+              "answer": "They need to buy something big now but don't have enough cash saved",
+              "why": "A borrower needs something big right now, like a car or a house, but hasn't saved enough cash.",
+              "ws": true
+            },
+            {
+              "prompt": "Which is an example of something a borrower might need a loan for?",
+              "options": [
+                "A house",
+                "A pencil",
+                "A bag of chips",
+                "A bus ticket"
+              ],
+              "answer": "A house",
+              "why": "Borrowers take loans for big things like a car, a house, or supplies for a business.",
+              "ws": true
+            },
+            {
+              "prompt": "Mr. Lin gets a loan to buy a delivery van for his bakery. Mr. Lin is a ____.",
+              "options": [
+                "borrower",
+                "saver",
+                "bank",
+                "advertiser"
+              ],
+              "answer": "borrower",
+              "why": "Mr. Lin gets a loan and must pay it back, so he is a borrower.",
+              "ws": true
+            },
+            {
+              "prompt": "Mia puts $100 into the bank and earns a little extra money each month. Mia is a ____.",
+              "options": [
+                "saver",
+                "borrower",
+                "bank",
+                "producer"
+              ],
+              "answer": "saver",
+              "why": "Mia saves her money in the bank and earns interest, so she is a saver.",
+              "ws": true
+            },
+            {
+              "prompt": "What must a borrower promise to do?",
+              "options": [
+                "Pay the loan back",
+                "Never visit the bank again",
+                "Give the bank a coupon",
+                "Spend the money on ads"
+              ],
+              "answer": "Pay the loan back",
+              "why": "A borrower gets a loan from the bank and promises to pay it back.",
+              "ws": true
+            },
+            {
+              "prompt": "Which order shows how money moves through a bank?",
+              "options": [
+                "Saver → Bank → Borrower",
+                "Borrower → Saver → Bank",
+                "Bank → Advertiser → Saver",
+                "Saver → Store → Borrower"
+              ],
+              "answer": "Saver → Bank → Borrower",
+              "why": "Savers put money in the bank, and the bank lends it to borrowers.",
+              "ws": true
+            },
+            {
+              "prompt": "Which word means \"the amount of a resource is limited, such as time and money\"?",
+              "options": [
+                "Scarcity",
+                "Incentive",
+                "Interest",
+                "Promote"
+              ],
+              "answer": "Scarcity",
+              "why": "Scarcity means the amount of a resource is limited, such as time and money.",
+              "ws": true
+            },
+            {
+              "prompt": "Which word means \"the value of the next best choice you give up when you make a decision\"?",
+              "options": [
+                "Opportunity cost",
+                "Advertising",
+                "Interest",
+                "Income"
+              ],
+              "answer": "Opportunity cost",
+              "why": "Opportunity cost is the value of the next best choice you give up.",
+              "ws": true
+            },
+            {
+              "prompt": "Which word means \"something that encourages a person to make a certain choice or take an action\"?",
+              "options": [
+                "Incentive",
+                "Scarcity",
+                "Loan",
+                "Saver"
+              ],
+              "answer": "Incentive",
+              "why": "An incentive encourages a person to make a certain choice or take an action.",
+              "ws": true
+            },
+            {
+              "prompt": "Which word means \"the use of public notices to bring attention to a product or service\"?",
+              "options": [
+                "Advertising",
+                "Interest",
+                "Scarcity",
+                "Borrowing"
+              ],
+              "answer": "Advertising",
+              "why": "Advertising is the use of public notices to bring attention to a product or service.",
+              "ws": true
+            },
+            {
+              "prompt": "Which word means \"to help people know about and become interested in a product, service, or idea\"?",
+              "options": [
+                "Promote",
+                "Prefer",
+                "Borrow",
+                "Save"
+              ],
+              "answer": "Promote",
+              "why": "To promote is to help people know about and become interested in a product, service, or idea.",
+              "ws": true
+            },
+            {
+              "prompt": "Which word means \"extra money that a bank pays a saver for keeping money in the bank\"?",
+              "options": [
+                "Interest",
+                "Income",
+                "Loan",
+                "Discount"
+              ],
+              "answer": "Interest",
+              "why": "Interest is extra money that a bank pays a saver for keeping money in the bank.",
+              "ws": true
+            },
+            {
+              "prompt": "Is time a resource that can be scarce?",
+              "options": [
+                "Yes, time and money can both be limited",
+                "No, only money can be scarce",
+                "No, only water can be scarce",
+                "No, nothing can be scarce"
+              ],
+              "answer": "Yes, time and money can both be limited",
+              "why": "Scarcity means a resource is limited, such as time and money.",
+              "ws": true
             }
           ]
         },
@@ -17291,6 +17938,185 @@
                 {
                   "label": "8. Division of labor at home",
                   "text": "My family splits up chores: one person cooks, another washes the dishes, and I take out the trash."
+                }
+              ]
+            },
+            {
+              "title": "14. 📱 Worksheet: How an iPhone Is Made",
+              "rule": "An iPhone is a great example of <strong>globalization</strong>. It is designed in one country, made with parts and materials from many countries, assembled in another country, and then sold <strong>globally</strong> (all around the world).",
+              "tip": "Design 🇺🇸 → Raw materials ⛏️ → Parts 🔩 → Assembly 🏭 → Sold worldwide 🌍",
+              "examples": [
+                {
+                  "label": "💡 Design and Innovation",
+                  "text": "<strong>United States:</strong> Apple, headquartered in <strong>California</strong>, designs the iPhone."
+                },
+                {
+                  "label": "⛏️ Raw Materials",
+                  "text": "Raw materials such as <strong>cobalt</strong> and <strong>lithium</strong> for <strong>batteries</strong> are mined in countries like the <strong>Democratic Republic of Congo</strong> and <strong>Chile</strong>."
+                },
+                {
+                  "label": "🔩 Component Manufacturing",
+                  "text": "Different parts, like <strong>microchips</strong>, <strong>screens</strong>, and <strong>cameras</strong>, are produced in countries like <strong>South Korea</strong>, <strong>Japan</strong>, and <strong>Taiwan</strong>."
+                },
+                {
+                  "label": "🏭 Assembly in Another Country",
+                  "text": "The parts are shipped to countries like <strong>China</strong> or <strong>India</strong>, where they are assembled into finished products."
+                },
+                {
+                  "label": "👷 Why China or India?",
+                  "text": "These countries have a <strong>large workforce</strong> (many workers), which means <strong>lower labor cost</strong>. Paying workers less helps keep the price of the phone lower."
+                },
+                {
+                  "label": "🔤 Component",
+                  "text": "A <strong>component</strong> is one part of a bigger thing. A screen is a component of a phone."
+                }
+              ]
+            },
+            {
+              "title": "15. 🌍 Worksheet: Globalization and Interdependence",
+              "rule": "<strong>Globalization</strong> is the spread of goods, services, and ideas between countries, turning the world into one <strong>giant market</strong>. It relies on <strong>international trade</strong> through <strong>imports</strong> (goods brought in from abroad) and <strong>exports</strong> (goods shipped to other nations). Today, globalization connects <strong>producers</strong> and <strong>consumers</strong> worldwide. For example, an iPhone is designed in the United States, made with parts from several countries, and assembled in another before being sold <strong>globally</strong>. This demonstrates <strong>interdependence</strong>: the idea that countries rely on one another to make and trade products.",
+              "tip": "Fill-in answers: giant market · international trade · imports · exports · producers · consumers · globally",
+              "examples": [
+                {
+                  "label": "✔️ Globalization",
+                  "text": "The spread of goods, ideas, and services across countries."
+                },
+                {
+                  "label": "✔️ Interdependence",
+                  "text": "Countries relying on each other to make goods and grow economies."
+                },
+                {
+                  "label": "🌐 International",
+                  "text": "Between two or more countries. <strong>International trade</strong> = trade between countries."
+                },
+                {
+                  "label": "🇹🇼 Taiwan connection",
+                  "text": "Taiwan makes many of the <strong>microchips</strong> used in phones and computers all over the world. These chips are an important Taiwan <strong>export</strong>!"
+                }
+              ]
+            },
+            {
+              "title": "16. 🚗 Worksheet: Specialization and Productivity",
+              "rule": "Car manufacturing relies on the <strong>division of labor</strong>, where building a car is split into separate tasks, like one team mounting engines while another paints the body. This allows for <strong>specialization</strong>, enabling workers to <strong>focus on a single job</strong> to become faster, highly skilled, and more innovative. Focusing on specific tasks increases overall <strong>productivity</strong>, allowing factories to build more cars in less time. Higher productivity <strong>lowers production costs</strong>, making cars <strong>affordable</strong> for consumers and boosting <strong>economic growth</strong>.",
+              "tip": "Division of labor → specialization → higher productivity → lower costs → affordable cars → economic growth 📈",
+              "examples": [
+                {
+                  "label": "✂️ Division of labor",
+                  "text": "Splitting a big job into separate tasks."
+                },
+                {
+                  "label": "🎯 Specialization",
+                  "text": "Each worker focuses on one task and gets really good at it."
+                },
+                {
+                  "label": "⚡ Productivity",
+                  "text": "More cars built in less time with the same workers."
+                },
+                {
+                  "label": "💲 Affordable",
+                  "text": "Cheap enough for people to be able to buy."
+                },
+                {
+                  "label": "✅ Fill-in answers",
+                  "text": "division of labor · specialization · productivity · affordable"
+                }
+              ]
+            },
+            {
+              "title": "17. ⚖️ Worksheet: Benefits and Costs of Globalization",
+              "rule": "Globalization brings both <strong>benefits</strong> (good results) and <strong>costs</strong> (bad results).",
+              "tip": "Benefits for consumers: <strong>lower prices</strong> + <strong>more variety</strong>. Costs: <strong>jobs can move away</strong> + <strong>more pollution</strong>.",
+              "examples": [
+                {
+                  "label": "1. 👍 Two benefits for consumers",
+                  "text": "Lower prices and a greater variety of products to buy."
+                },
+                {
+                  "label": "2. 🧳 Why might some jobs move to another country?",
+                  "text": "Companies may move to other places where there are more resources, or where there is a large workforce and <strong>lower labor cost</strong>. This is called <strong>outsourcing</strong>."
+                },
+                {
+                  "label": "3. 🏭 How can globalization affect the environment?",
+                  "text": "Making more products and shipping them around the world can increase <strong>pollution</strong>."
+                }
+              ]
+            },
+            {
+              "title": "18. 🌟 Worksheet Word Wall",
+              "rule": "Tap a card to flip it! 🔄 These are the vocabulary words and definitions from the Lesson 4 worksheets.",
+              "tip": "IMport = goods come IN. EXport = goods EXit.",
+              "vocab": [
+                {
+                  "emoji": "📥",
+                  "word": "imports",
+                  "pos": "noun",
+                  "def": "goods that are brought in from another country to be sold there",
+                  "example": "Bananas brought into Taiwan from the Philippines are imports.",
+                  "trick": "IMport = coming IN."
+                },
+                {
+                  "emoji": "📤",
+                  "word": "exports",
+                  "pos": "noun",
+                  "def": "goods that are shipped to another country to be sold there",
+                  "example": "Microchips shipped from Taiwan to the United States are exports.",
+                  "trick": "EXport = EXit the country."
+                },
+                {
+                  "emoji": "🎯",
+                  "word": "specialization",
+                  "pos": "noun",
+                  "def": "the ability of a company, group, or person to focus on a single task",
+                  "example": "One worker only paints car bodies. That is specialization.",
+                  "trick": "SPECIAL-ize = be special at ONE thing."
+                },
+                {
+                  "emoji": "⚡",
+                  "word": "productivity",
+                  "pos": "noun",
+                  "def": "the amount a company can produce with a certain amount of labor",
+                  "example": "The factory built more cars in less time, so productivity went up.",
+                  "trick": "PRODUCTivity = how many PRODUCTS you make."
+                },
+                {
+                  "emoji": "👍",
+                  "word": "benefit",
+                  "pos": "noun",
+                  "def": "an advantage gained from something",
+                  "example": "Lower prices are a benefit of globalization.",
+                  "trick": "A BENEfit is something GOOD for you."
+                },
+                {
+                  "emoji": "🧳",
+                  "word": "outsourcing",
+                  "pos": "noun",
+                  "def": "the process of hiring people to work outside of a company",
+                  "example": "A company hires workers in another country to build its phones.",
+                  "trick": "OUT-sourcing = getting work done OUTSIDE."
+                },
+                {
+                  "emoji": "🌍",
+                  "word": "globalization",
+                  "pos": "noun",
+                  "def": "the spread of goods, ideas, and services across countries",
+                  "example": "An iPhone designed in the U.S. and built with parts from Asia shows globalization.",
+                  "trick": "GLOBAL = the whole globe."
+                },
+                {
+                  "emoji": "🤝",
+                  "word": "interdependence",
+                  "pos": "noun",
+                  "def": "countries relying on each other to make goods and grow economies",
+                  "example": "The U.S. needs Taiwan's chips, and Taiwan needs buyers in the U.S.",
+                  "trick": "INTER = between; DEPEND = rely on."
+                },
+                {
+                  "emoji": "✂️",
+                  "word": "division of labor",
+                  "pos": "noun",
+                  "def": "splitting a job into separate tasks done by different workers",
+                  "example": "One team mounts engines while another paints the body.",
+                  "trick": "DIVIDE the LABOR (work)."
                 }
               ]
             }
@@ -18153,6 +18979,522 @@
               ],
               "answer": "goes down",
               "why": "Consumers buy less of a good when its price goes up."
+            },
+            {
+              "prompt": "Which company designs the iPhone?",
+              "options": [
+                "Apple",
+                "Microsoft",
+                "Toyota",
+                "Samsung"
+              ],
+              "answer": "Apple",
+              "why": "Apple, headquartered in California, designs the iPhone.",
+              "ws": true
+            },
+            {
+              "prompt": "In which U.S. state is Apple headquartered?",
+              "options": [
+                "California",
+                "Texas",
+                "New York",
+                "Michigan"
+              ],
+              "answer": "California",
+              "why": "Apple is headquartered in California.",
+              "ws": true
+            },
+            {
+              "prompt": "Which step of making an iPhone happens in the United States?",
+              "options": [
+                "Design and innovation",
+                "Mining raw materials",
+                "Assembly",
+                "Making the microchips"
+              ],
+              "answer": "Design and innovation",
+              "why": "The iPhone is designed in the United States.",
+              "ws": true
+            },
+            {
+              "prompt": "Which raw materials are used to make iPhone batteries?",
+              "options": [
+                "Cobalt and lithium",
+                "Wood and cotton",
+                "Sand and salt",
+                "Corn and wheat"
+              ],
+              "answer": "Cobalt and lithium",
+              "why": "Raw materials such as cobalt and lithium are used for batteries.",
+              "ws": true
+            },
+            {
+              "prompt": "Where are cobalt and lithium for batteries mined?",
+              "options": [
+                "Democratic Republic of Congo and Chile",
+                "California and Texas",
+                "Japan and Taiwan",
+                "Canada and Mexico"
+              ],
+              "answer": "Democratic Republic of Congo and Chile",
+              "why": "These raw materials are mined in countries like the Democratic Republic of Congo and Chile.",
+              "ws": true
+            },
+            {
+              "prompt": "Which are examples of iPhone components (parts)?",
+              "options": [
+                "Microchips, screens, and cameras",
+                "Cobalt and lithium",
+                "Engines and tires",
+                "Coupons and ads"
+              ],
+              "answer": "Microchips, screens, and cameras",
+              "why": "Parts like microchips, screens, and cameras are produced in different countries.",
+              "ws": true
+            },
+            {
+              "prompt": "Smartphone parts like microchips, screens, and cameras are produced in South Korea, Japan, and ____.",
+              "options": [
+                "Taiwan",
+                "Chile",
+                "Canada",
+                "Brazil"
+              ],
+              "answer": "Taiwan",
+              "why": "Components are produced in countries like South Korea, Japan, and Taiwan.",
+              "ws": true
+            },
+            {
+              "prompt": "Where are iPhone parts shipped to be assembled into finished products?",
+              "options": [
+                "China or India",
+                "Chile or Congo",
+                "California or Texas",
+                "Japan or Korea"
+              ],
+              "answer": "China or India",
+              "why": "The parts are shipped to countries like China or India, where they are assembled.",
+              "ws": true
+            },
+            {
+              "prompt": "Why are many products assembled in countries like China or India?",
+              "options": [
+                "They have a large workforce, which means lower labor cost",
+                "They have no workers",
+                "Workers there are paid the most",
+                "They design all the phones"
+              ],
+              "answer": "They have a large workforce, which means lower labor cost",
+              "why": "A large-scale workforce leads to lower labor cost.",
+              "ws": true
+            },
+            {
+              "prompt": "What does \"assemble\" mean?",
+              "options": [
+                "To put parts together to make a finished product",
+                "To dig materials out of the ground",
+                "To design a new idea",
+                "To sell something to another country"
+              ],
+              "answer": "To put parts together to make a finished product",
+              "why": "Assembly is putting the parts together into a finished product.",
+              "ws": true
+            },
+            {
+              "prompt": "What is a component?",
+              "options": [
+                "One part of a bigger thing",
+                "A finished product",
+                "A kind of money",
+                "A country that buys goods"
+              ],
+              "answer": "One part of a bigger thing",
+              "why": "A component is one part of something bigger, like a screen in a phone.",
+              "ws": true
+            },
+            {
+              "prompt": "Why is the iPhone a good example of globalization?",
+              "options": [
+                "It is designed, made, and assembled in different countries and sold globally",
+                "It is only made and sold in California",
+                "It is made from one material",
+                "It is only sold in Taiwan"
+              ],
+              "answer": "It is designed, made, and assembled in different countries and sold globally",
+              "why": "An iPhone is designed in the U.S., made with parts from several countries, assembled in another, and sold globally.",
+              "ws": true
+            },
+            {
+              "prompt": "Put the steps of making an iPhone in order.",
+              "options": [
+                "Design → Raw materials → Components → Assembly → Sold globally",
+                "Assembly → Design → Sold → Components",
+                "Sold globally → Design → Assembly",
+                "Components → Sold globally → Design"
+              ],
+              "answer": "Design → Raw materials → Components → Assembly → Sold globally",
+              "why": "The phone is designed, materials are mined, parts are made, then it is assembled and sold worldwide.",
+              "ws": true
+            },
+            {
+              "prompt": "Globalization turns the world into one ____.",
+              "options": [
+                "giant market",
+                "small village",
+                "single country",
+                "closed store"
+              ],
+              "answer": "giant market",
+              "why": "Globalization turns the world into one giant market.",
+              "ws": true
+            },
+            {
+              "prompt": "Globalization relies on ____.",
+              "options": [
+                "international trade",
+                "bartering only",
+                "staying in one country",
+                "saving money in a bank"
+              ],
+              "answer": "international trade",
+              "why": "Globalization relies on international trade through imports and exports.",
+              "ws": true
+            },
+            {
+              "prompt": "What does \"international\" mean?",
+              "options": [
+                "Between two or more countries",
+                "Inside one town",
+                "Only in the United States",
+                "Inside one company"
+              ],
+              "answer": "Between two or more countries",
+              "why": "International trade is trade between countries.",
+              "ws": true
+            },
+            {
+              "prompt": "Goods brought in from abroad are called ____.",
+              "options": [
+                "imports",
+                "exports",
+                "loans",
+                "components"
+              ],
+              "answer": "imports",
+              "why": "Imports are goods brought in from abroad.",
+              "ws": true
+            },
+            {
+              "prompt": "Goods shipped to other nations are called ____.",
+              "options": [
+                "exports",
+                "imports",
+                "incentives",
+                "raw materials"
+              ],
+              "answer": "exports",
+              "why": "Exports are goods shipped to other nations.",
+              "ws": true
+            },
+            {
+              "prompt": "Today, globalization connects ____ and ____ worldwide.",
+              "options": [
+                "producers; consumers",
+                "banks; savers",
+                "teachers; students",
+                "farmers; animals"
+              ],
+              "answer": "producers; consumers",
+              "why": "Globalization connects producers and consumers worldwide.",
+              "ws": true
+            },
+            {
+              "prompt": "What does \"sold globally\" mean?",
+              "options": [
+                "Sold all around the world",
+                "Sold only in one store",
+                "Given away for free",
+                "Sold only in the country where it was made"
+              ],
+              "answer": "Sold all around the world",
+              "why": "Globally means around the whole world (the globe).",
+              "ws": true
+            },
+            {
+              "prompt": "What is interdependence?",
+              "options": [
+                "Countries relying on each other to make goods and grow economies",
+                "A country making everything by itself",
+                "Saving money in a bank",
+                "A rise in prices"
+              ],
+              "answer": "Countries relying on each other to make goods and grow economies",
+              "why": "Interdependence means countries rely on one another to make and trade products.",
+              "ws": true
+            },
+            {
+              "prompt": "What is globalization?",
+              "options": [
+                "The spread of goods, ideas, and services across countries",
+                "Making everything in one factory",
+                "Buying only local products",
+                "Splitting a job into tasks"
+              ],
+              "answer": "The spread of goods, ideas, and services across countries",
+              "why": "Globalization is the spread of goods, ideas, and services across countries.",
+              "ws": true
+            },
+            {
+              "prompt": "The United States buys microchips from Taiwan, and Taiwan sells phones and chips to the United States. This shows ____.",
+              "options": [
+                "interdependence",
+                "scarcity",
+                "bartering",
+                "inflation"
+              ],
+              "answer": "interdependence",
+              "why": "The two places rely on each other to make and trade products.",
+              "ws": true
+            },
+            {
+              "prompt": "Car manufacturing relies on the ____, where building a car is split into separate tasks.",
+              "options": [
+                "division of labor",
+                "opportunity cost",
+                "free enterprise",
+                "interest"
+              ],
+              "answer": "division of labor",
+              "why": "Splitting car building into separate tasks is the division of labor.",
+              "ws": true
+            },
+            {
+              "prompt": "One team mounts engines while another team paints the body. This is an example of ____.",
+              "options": [
+                "division of labor",
+                "outsourcing",
+                "inflation",
+                "advertising"
+              ],
+              "answer": "division of labor",
+              "why": "The job of building a car is split into separate tasks.",
+              "ws": true
+            },
+            {
+              "prompt": "The division of labor allows for ____, so workers can focus on a single job.",
+              "options": [
+                "specialization",
+                "scarcity",
+                "bartering",
+                "pollution"
+              ],
+              "answer": "specialization",
+              "why": "Division of labor allows for specialization.",
+              "ws": true
+            },
+            {
+              "prompt": "When workers focus on a single job, they become ____.",
+              "options": [
+                "faster, highly skilled, and more innovative",
+                "slower and less skilled",
+                "bored and lazy",
+                "unable to work"
+              ],
+              "answer": "faster, highly skilled, and more innovative",
+              "why": "Specialization lets workers become faster, highly skilled, and more innovative.",
+              "ws": true
+            },
+            {
+              "prompt": "Focusing on specific tasks increases overall ____.",
+              "options": [
+                "productivity",
+                "prices",
+                "pollution",
+                "scarcity"
+              ],
+              "answer": "productivity",
+              "why": "Focusing on specific tasks increases productivity, so factories build more cars in less time.",
+              "ws": true
+            },
+            {
+              "prompt": "Higher productivity lowers production costs, making cars ____ for consumers.",
+              "options": [
+                "affordable",
+                "more expensive",
+                "harder to find",
+                "illegal"
+              ],
+              "answer": "affordable",
+              "why": "Lower production costs make cars affordable for consumers.",
+              "ws": true
+            },
+            {
+              "prompt": "What does \"affordable\" mean?",
+              "options": [
+                "Cheap enough for people to buy",
+                "Too expensive to buy",
+                "Made in another country",
+                "Broken"
+              ],
+              "answer": "Cheap enough for people to buy",
+              "why": "Something affordable has a price people are able to pay.",
+              "ws": true
+            },
+            {
+              "prompt": "Which shows the correct chain of effects?",
+              "options": [
+                "Division of labor → specialization → higher productivity → lower costs",
+                "Lower costs → pollution → division of labor",
+                "Specialization → scarcity → higher prices",
+                "Productivity → fewer cars → higher costs"
+              ],
+              "answer": "Division of labor → specialization → higher productivity → lower costs",
+              "why": "Each step leads to the next and ends with lower costs and economic growth.",
+              "ws": true
+            },
+            {
+              "prompt": "Besides making cars affordable, what else does higher productivity boost?",
+              "options": [
+                "Economic growth",
+                "Pollution only",
+                "Scarcity",
+                "Prices"
+              ],
+              "answer": "Economic growth",
+              "why": "Higher productivity makes cars affordable and boosts economic growth.",
+              "ws": true
+            },
+            {
+              "prompt": "What are two benefits of globalization for consumers?",
+              "options": [
+                "Lower prices and a greater variety of products",
+                "Higher prices and fewer products",
+                "More pollution and fewer jobs",
+                "Longer shipping times"
+              ],
+              "answer": "Lower prices and a greater variety of products",
+              "why": "Consumers get lower prices and more variety of products to buy.",
+              "ws": true
+            },
+            {
+              "prompt": "Why might some jobs move to another country?",
+              "options": [
+                "Companies move to places with more resources or lower labor cost",
+                "Workers want to be paid more",
+                "Other countries have no workers",
+                "Companies want higher costs"
+              ],
+              "answer": "Companies move to places with more resources or lower labor cost",
+              "why": "Companies may move work to places with more resources or a large workforce and lower labor cost.",
+              "ws": true
+            },
+            {
+              "prompt": "How can globalization affect the environment?",
+              "options": [
+                "Making more products and shipping them can increase pollution",
+                "It always makes the air cleaner",
+                "It stops all factories",
+                "It has no effect"
+              ],
+              "answer": "Making more products and shipping them can increase pollution",
+              "why": "Making and shipping more products can increase pollution.",
+              "ws": true
+            },
+            {
+              "prompt": "Which is a COST of globalization?",
+              "options": [
+                "More pollution from shipping goods around the world",
+                "Lower prices",
+                "More products to choose from",
+                "Faster communication"
+              ],
+              "answer": "More pollution from shipping goods around the world",
+              "why": "Pollution is a cost (a bad result) of globalization.",
+              "ws": true
+            },
+            {
+              "prompt": "Which is a BENEFIT of globalization?",
+              "options": [
+                "A greater variety of products to buy",
+                "Jobs moving away",
+                "More pollution",
+                "Higher prices"
+              ],
+              "answer": "A greater variety of products to buy",
+              "why": "More variety is a benefit for consumers.",
+              "ws": true
+            },
+            {
+              "prompt": "Which word means \"goods that are brought in from another country to be sold there\"?",
+              "options": [
+                "Imports",
+                "Exports",
+                "Outsourcing",
+                "Benefit"
+              ],
+              "answer": "Imports",
+              "why": "Imports are goods brought in from another country to be sold there.",
+              "ws": true
+            },
+            {
+              "prompt": "Which word means \"goods that are shipped to another country to be sold there\"?",
+              "options": [
+                "Exports",
+                "Imports",
+                "Productivity",
+                "Specialization"
+              ],
+              "answer": "Exports",
+              "why": "Exports are goods shipped to another country to be sold there.",
+              "ws": true
+            },
+            {
+              "prompt": "Which word means \"the ability of a company, group, or person to focus on a single task\"?",
+              "options": [
+                "Specialization",
+                "Productivity",
+                "Outsourcing",
+                "Globalization"
+              ],
+              "answer": "Specialization",
+              "why": "Specialization is the ability to focus on a single task.",
+              "ws": true
+            },
+            {
+              "prompt": "Which word means \"the amount a company can produce with a certain amount of labor\"?",
+              "options": [
+                "Productivity",
+                "Specialization",
+                "Benefit",
+                "Imports"
+              ],
+              "answer": "Productivity",
+              "why": "Productivity is the amount a company can produce with a certain amount of labor.",
+              "ws": true
+            },
+            {
+              "prompt": "Which word means \"an advantage gained from something\"?",
+              "options": [
+                "Benefit",
+                "Cost",
+                "Export",
+                "Task"
+              ],
+              "answer": "Benefit",
+              "why": "A benefit is an advantage gained from something.",
+              "ws": true
+            },
+            {
+              "prompt": "Which word means \"the process of hiring people to work outside of a company\"?",
+              "options": [
+                "Outsourcing",
+                "Specialization",
+                "Interdependence",
+                "Importing"
+              ],
+              "answer": "Outsourcing",
+              "why": "Outsourcing is hiring people to work outside of a company.",
+              "ws": true
             }
           ]
         }
@@ -18180,7 +19522,7 @@
   const subjects = [
     { id: "vocab", icon: "📖", name: "Vocabulary Workshop", status: "Units 1–18 ready", enabled: true },
     { id: "reading", icon: "📚", name: "Reading", status: "Stories 1–6 · 7 Skills", enabled: true },
-    { id: "math", icon: "🔢", name: "Math", status: "Chapters 1–2 ready", enabled: true },
+    { id: "math", icon: "🔢", name: "Math", status: "Chapters 1–3 ready", enabled: true },
     { id: "grammar", icon: "✏️", name: "ENG Grammar", status: "Units 1–2 ready", enabled: true },
     { id: "social", icon: "🌍", name: "Social Studies", status: "Chapters 1 & 4 ready", enabled: true },
     { id: "science", icon: "🔬", name: "Science", status: "Topics 1–2 ready", enabled: true },
@@ -23404,7 +24746,7 @@
 
   function renderChapterLesson() {
     const ch = M();
-    document.getElementById("chapterLessonIntro").innerHTML = "<strong>" + (ch.lessonName || "Lesson") + "</strong> — read each card, then try the practice questions below.";
+    document.getElementById("chapterLessonIntro").innerHTML = "<strong>" + (ch.lessonName || "Lesson") + "</strong> — read each card, then " + ((ch.quizBank || []).some(q => q.mult) ? "try the practice questions below." : "test yourself in the Quiz tab.");
     document.getElementById("chapterLessonCards").innerHTML = (ch.lessons || []).map(l => `
       <div class="lesson-card">
         <h4>${l.title}</h4>
@@ -23425,6 +24767,10 @@
 
   function renderChapterLessonPractice() {
     const qs = M().quizBank.filter(q => q.mult);
+    const showPractice = qs.length > 0; // chapters with no lesson-practice questions show the lesson only
+    document.getElementById("chapterLessonPracticeControls").style.display = showPractice ? "" : "none";
+    document.getElementById("chapterLessonPracticeBlock").style.display = showPractice ? "" : "none";
+    if (!showPractice) { document.getElementById("chapterLessonQuizQs").innerHTML = ""; return; }
     document.getElementById("chapterLessonQuizTitle").textContent = (M().lessonName || "Lesson") + " — Practice (" + Math.min(qs.length, 15) + " questions)";
     renderMCQ("chapterLessonQuizQs", "chapterLessonQuiz", shuffle(qs).slice(0, 15));
   }
@@ -24066,6 +25412,14 @@
 
   // Combined print for picker sections: split the question count evenly across the ticked items,
   // print each item's questions under its own heading with continuous numbering.
+  // Printed multiple-choice layout: question on its own line, each choice on its own line below it.
+  function printOpts(opts) {
+    return `<ol class="pq-opts">${opts.map((o, j) => `<li><span class="pq-letter">${LETTERS[j]}.</span><span>${o}</span></li>`).join("")}</ol>`;
+  }
+  function printQ(n, prompt, extra, optsHtml) {
+    return `<div class="pq"><div class="pq-stem"><span class="pq-num">${n}.</span><span>${prompt}</span></div>${extra || ""}${optsHtml}</div>`;
+  }
+
   function printPickedWorksheet(section, withKey) {
     const items = printPickSelected().filter(it => it.bank.length);
     if (!items.length) { alert("Tick at least one item (with questions) to print."); return; }
@@ -24093,9 +25447,9 @@
       const start = num;
       const qs = set.map(q => {
         num++;
-        const opts = q.opts.map((o, j) => `${LETTERS[j]}. ${o}`).join("&nbsp;&nbsp;&nbsp;&nbsp;");
+        const opts = printOpts(q.opts);
         const bm = q.barModel ? `<p style="margin:6px 0 4px;font-style:italic">Sketch a bar model to solve, then fill in the blanks:</p>${q.barModel}` : "";
-        return `<div class="pq">${num}. ${q.prompt}${bm}<br>${opts}</div>`;
+        return printQ(num, q.prompt, bm, opts);
       }).join("");
       const sub = items.length > 1 ? `<h3>${fullName(it)}</h3>` : "";
       qParts.push(sub + qs);
@@ -24808,9 +26162,9 @@
         keyParts.push(`<h3>${title}</h3><p style="line-height:1.8">` +
           set.map((q, i) => `${i+1}. ${LETTERS[q.correctIdx]} — ${q.answer}`).join("<br>") + `</p>`);
         const qs = set.map((q, i) => {
-          const opts = q.opts.map((o, j) => `${LETTERS[j]}. ${o}`).join("&nbsp;&nbsp;&nbsp;&nbsp;");
+          const opts = printOpts(q.opts);
           const bm = q.barModel ? `<p style="margin:6px 0 4px;font-style:italic">Sketch a bar model to solve, then fill in the blanks:</p>${q.barModel}` : "";
-          return `<div class="pq">${i+1}. ${q.prompt}${bm}<br>${opts}</div>`;
+          return printQ(i+1, q.prompt, bm, opts);
         }).join("");
         return `<div${ti > 0 ? ' class="key-page"' : ''}><h2>${sectionName} ${unitName} — ${title}</h2>${qs}</div>`;
       }).join("");
@@ -24849,11 +26203,11 @@
     });
 
     const qs = set.map((q, i) => {
-      const opts = q.opts.map((o, j) => `${LETTERS[j]}. ${o}`).join("&nbsp;&nbsp;&nbsp;&nbsp;");
+      const opts = printOpts(q.opts);
       const barModelHtml = q.barModel
         ? `<p style="margin:6px 0 4px;font-style:italic">Sketch a bar model to solve, then fill in the blanks:</p>${q.barModel}`
         : "";
-      return `<div class="pq">${i+1}. ${q.prompt}${barModelHtml}<br>${opts}</div>`;
+      return printQ(i+1, q.prompt, barModelHtml, opts);
     }).join("");
     const keyHtml = `<h3>Answers</h3><p style="line-height:1.8">` +
       set.map((q, i) => `${i+1}. ${LETTERS[q.correctIdx]} — ${q.answer}`).join("<br>") + `</p>`;
