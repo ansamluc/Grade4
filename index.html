@@ -351,6 +351,7 @@
           <option value="vocabreview">Vocabulary Workshop — Review (Units 1–4)</option>
           <option value="reading">Reading</option>
           <option value="readingreview">Reading — Review (Stories 1–5)</option>
+          <option value="readingskills">Reading — Skills (Similes and Metaphors)</option>
           <option value="math">Math</option>
           <option value="mathreview">Math — Overall Quiz (Chapters 1 &amp; 2)</option>
           <option value="grammar">ENG Grammar</option>
@@ -563,6 +564,33 @@
     <div class="practice-block">
       <h3 id="readingReviewTitle">Stories 1–5 — Review Quiz</h3>
       <div id="readingReviewQs"></div>
+    </div>
+  </section>
+
+  <!-- READING: SKILL LESSON SCREEN (lesson plan + quiz + worksheets) -->
+  <section class="screen" id="screen-skilllesson">
+    <div class="tabs">
+      <button class="tab-btn active" data-skl-tab="lesson" onclick="showSkillTab('lesson')">Lesson Plan</button>
+      <button class="tab-btn" data-skl-tab="quiz" onclick="showSkillTab('quiz')">Quiz</button>
+      <button class="tab-btn" data-skl-tab="files" onclick="showSkillTab('files')">Worksheets</button>
+    </div>
+    <div id="skl-lesson" class="skl-tab">
+      <div class="lesson-card" id="skillObjectives"></div>
+      <div id="skillLessonCards"></div>
+    </div>
+    <div id="skl-quiz" class="skl-tab" style="display:none">
+      <div class="set-controls">
+        <span class="score-pill" id="skillQuiz-score"></span>
+        <button class="print-btn" onclick="renderSkillQuiz()">🔄 New set</button>
+      </div>
+      <div class="practice-block">
+        <h3 id="skillQuizTitle">Quiz</h3>
+        <div id="skillQuizQs"></div>
+      </div>
+    </div>
+    <div id="skl-files" class="skl-tab" style="display:none">
+      <p class="intro">Download or print the slides and worksheet, then write your answers on the worksheet. ✏️</p>
+      <div id="skillLessonFiles"></div>
     </div>
   </section>
 
@@ -10836,6 +10864,7 @@
       ]
     },
     unit2b: {
+      "icon": "2",
       "name": "Unit 2 (Lessons 6–7): Possessive Nouns",
       "lessons": [
         {
@@ -11848,6 +11877,1858 @@
           ],
           "answer": "men's",
           "why": "Plural of man is men, which doesn't end in -s → men's."
+        }
+      ]
+    },
+    unit3: {
+      "name": "Unit 3: Verbs",
+      "icon": "3",
+      "lessons": [
+        {
+          "title": "1. ⚡ Lesson 1: Action Verbs",
+          "rule": "Every sentence has a subject and a predicate. The main word in the predicate is the <strong>verb</strong>. A verb is a word that can show action. When a verb tells what people or things <strong>do</strong>, it is called an <strong>action verb</strong>.",
+          "tip": "Ask: &ldquo;What is the subject DOING?&rdquo; That doing-word is the action verb! 🏃",
+          "examples": [
+            {
+              "label": "🧍 Subject + ⚡ Verb",
+              "text": "Rita and Eric <strong>dig</strong> slowly and carefully."
+            },
+            {
+              "label": "🧍 Subject + ⚡ Verb",
+              "text": "The students <strong>helped</strong> the scientists."
+            },
+            {
+              "label": "📖 More",
+              "text": "Rita <strong>uncovered</strong> some pottery. · Winds <strong>blow</strong> across the mesas."
+            }
+          ]
+        },
+        {
+          "title": "2. 🤝 Lesson 2: Main Verbs and Helping Verbs",
+          "rule": "A verb may be more than one word. The <strong>main verb</strong> is the most important verb &mdash; it shows the action. The <strong>helping verb</strong> comes <em>before</em> the main verb.<br><strong>Common helping verbs:</strong> am, is, are, was, were, will, has, have, had.",
+          "tip": "The main verb is usually the LAST verb in the group. The helping verb is the little word right in front of it. 🤝",
+          "examples": [
+            {
+              "label": "📖 Example",
+              "text": "Alberto <strong>is</strong> (helping) <strong>training</strong> (main) for a marathon."
+            },
+            {
+              "label": "📖 Example",
+              "text": "He <strong>has</strong> (helping) <strong>run</strong> (main) five miles each day."
+            },
+            {
+              "label": "📖 Example",
+              "text": "His coach <strong>will</strong> (helping) <strong>help</strong> (main) him next week."
+            }
+          ]
+        },
+        {
+          "title": "3. ⏰ Lesson 3: Present, Past, and Future",
+          "rule": "A verb tells <em>when</em> something happens. The <strong>tense</strong> of a verb tells whether something happens in the present, in the past, or in the future.<br>• <strong>Present tense</strong> shows action happening <em>now</em>.<br>• <strong>Past tense</strong> shows action that already happened. Many past tense verbs end with <em>-ed</em>.<br>• <strong>Future tense</strong> shows action that <em>will</em> happen. It uses the helping verb <strong>will</strong>.",
+          "tip": "Clue words help! <em>now, today</em> → present · <em>yesterday, last night, long ago</em> → past · <em>tomorrow, tonight, someday</em> → future 🕰️",
+          "examples": [
+            {
+              "label": "🟢 Present",
+              "text": "Bats <strong>hunt</strong> at night. · Now the bat <strong>rests</strong>."
+            },
+            {
+              "label": "🔵 Past",
+              "text": "It <strong>hunted</strong> last night. · The bats <strong>rested</strong>."
+            },
+            {
+              "label": "🟣 Future",
+              "text": "They <strong>will hunt</strong> tonight. · The bat <strong>will rest</strong>."
+            }
+          ]
+        },
+        {
+          "title": "4. ✏️ Lesson 5: Spelling the Present Tense",
+          "rule": "With a singular subject (one person or thing, or <em>he, she, it</em>), a present tense verb gets an ending:<br>1. <strong>Most verbs:</strong> add <em>-s</em> (sing → sings, stay → stays).<br>2. <strong>Verbs ending in s, x, z, ch, or sh:</strong> add <em>-es</em> (pitch → pitches, buzz → buzzes).<br>3. <strong>Verbs ending in a consonant + y:</strong> change the <em>y</em> to <em>i</em> and add <em>-es</em> (study → studies, fly → flies).",
+          "tip": "A plural subject gets NO ending: <em>The players <strong>toss</strong> the ball.</em> But <em>Nicole <strong>tosses</strong> the ball.</em> And vowel + y just adds -s: play → plays, enjoy → enjoys. 🎾",
+          "examples": [
+            {
+              "label": "➕ -s",
+              "text": "Corey <strong>sings</strong>. · He <strong>stays</strong>."
+            },
+            {
+              "label": "➕ -es",
+              "text": "She <strong>pitches</strong>. · A bee <strong>buzzes</strong>."
+            },
+            {
+              "label": "y → i + es",
+              "text": "Marisa <strong>studies</strong>. · The bird <strong>flies</strong>."
+            }
+          ]
+        },
+        {
+          "title": "5. 📜 Lesson 6: Spelling the Past Tense",
+          "rule": "The past tense is usually formed by adding <em>-ed</em>.<br>1. <strong>Most verbs:</strong> add <em>-ed</em> (play → played, call → called).<br>2. <strong>Verbs ending with e:</strong> drop the <em>e</em> and add <em>-ed</em> (graze → grazed, rope → roped).<br>3. <strong>Verbs ending with a single vowel and a consonant:</strong> double the consonant and add <em>-ed</em> (stop → stopped, tug → tugged).<br>4. <strong>Verbs ending with a consonant + y:</strong> change the <em>y</em> to <em>i</em> and add <em>-ed</em> (carry → carried, hurry → hurried).",
+          "tip": "Careful! <em>hop → hopped</em> (jumped) but <em>hope → hoped</em>. One letter changes the whole meaning! 🐇",
+          "examples": [
+            {
+              "label": "➕ -ed",
+              "text": "We <strong>played</strong>. · Dad <strong>called</strong> us."
+            },
+            {
+              "label": "drop e",
+              "text": "The cattle <strong>grazed</strong>. · He <strong>roped</strong> a calf."
+            },
+            {
+              "label": "double",
+              "text": "The horse <strong>stopped</strong>. · I <strong>tugged</strong> the rope."
+            },
+            {
+              "label": "y → i + ed",
+              "text": "Men <strong>carried</strong> ropes. · They <strong>hurried</strong> out."
+            }
+          ]
+        },
+        {
+          "title": "6. 🧩 Lesson 7: The Past with Helping Verbs",
+          "rule": "Another way to show something already happened: use the helping verb <strong>has</strong>, <strong>have</strong>, or <strong>had</strong> with the past form of the verb. The helping verb must agree with the subject:<br>1. <strong>Singular subjects:</strong> use <em>has</em>.<br>2. <strong>Plural subjects and I or you:</strong> use <em>have</em>.<br>3. <strong>Singular or plural subjects:</strong> <em>had</em> works with both!",
+          "tip": "One → <strong>has</strong> · More than one, I, you → <strong>have</strong> · Anyone → <strong>had</strong> 🎪",
+          "examples": [
+            {
+              "label": "has",
+              "text": "Jillian <strong>has joined</strong> a circus. · She <strong>has traveled</strong> all over."
+            },
+            {
+              "label": "have",
+              "text": "Horses <strong>have learned</strong> tricks. · You <strong>have dropped</strong> your ticket."
+            },
+            {
+              "label": "had",
+              "text": "Bears <strong>had danced</strong>. · A clown <strong>had hurried</strong> into the ring."
+            }
+          ]
+        },
+        {
+          "title": "7. 🌀 Lesson 8: Irregular Verbs",
+          "rule": "Verbs that do <strong>not</strong> add <em>-ed</em> to show past action are called <strong>irregular verbs</strong>. You must remember their spellings!<br><em>I <strong>eat</strong> now. I <strong>ate</strong> earlier. I <strong>have eaten</strong> already.</em>",
+          "tip": "Use the middle form (began, ate, took) ALONE. Use the last form (begun, eaten, taken) only after <strong>has, have, or had</strong>. ✅ <em>The sea gull <strong>has taken</strong> it!</em> ❌ <em>has took</em>",
+          "examples": [
+            {
+              "label": "begin",
+              "text": "began · (has) begun"
+            },
+            {
+              "label": "break",
+              "text": "broke · (has) broken"
+            },
+            {
+              "label": "bring",
+              "text": "brought · (has) brought"
+            },
+            {
+              "label": "come",
+              "text": "came · (has) come"
+            },
+            {
+              "label": "drive",
+              "text": "drove · (has) driven"
+            },
+            {
+              "label": "eat",
+              "text": "ate · (has) eaten"
+            },
+            {
+              "label": "give",
+              "text": "gave · (has) given"
+            },
+            {
+              "label": "grow",
+              "text": "grew · (has) grown"
+            },
+            {
+              "label": "know",
+              "text": "knew · (has) known"
+            },
+            {
+              "label": "make",
+              "text": "made · (has) made"
+            },
+            {
+              "label": "say",
+              "text": "said · (has) said"
+            },
+            {
+              "label": "sing",
+              "text": "sang · (has) sung"
+            },
+            {
+              "label": "take",
+              "text": "took · (has) taken"
+            },
+            {
+              "label": "tell",
+              "text": "told · (has) told"
+            },
+            {
+              "label": "throw",
+              "text": "threw · (has) thrown"
+            },
+            {
+              "label": "wear",
+              "text": "wore · (has) worn"
+            }
+          ]
+        },
+        {
+          "title": "8. 🌟 Lesson 9: The Special Verb <em>be</em>",
+          "rule": "The verb <strong>be</strong> has special forms for different subjects. It does <strong>not</strong> show action &mdash; it tells what someone or something <em>is</em> or <em>is like</em>.<br>• <strong>I</strong> → am / was<br>• <strong>you</strong> → are / were<br>• <strong>he, she, it, one person or thing</strong> → is / was<br>• <strong>we, they, more than one</strong> → are / were",
+          "tip": "Only <strong>I</strong> gets <em>am</em>. <strong>was</strong> = one (and I), <strong>were</strong> = more than one (and you). 😎",
+          "examples": [
+            {
+              "label": "Present",
+              "text": "I <strong>am</strong> a reporter. · You <strong>are</strong> a photographer."
+            },
+            {
+              "label": "Past",
+              "text": "That story <strong>was</strong> long. · Those cartoons <strong>were</strong> funny."
+            }
+          ]
+        },
+        {
+          "title": "9. ✂️ Lesson 10: Contractions with <em>not</em>",
+          "rule": "You can join a verb with the word <em>not</em>. The shortened word is called a <strong>contraction</strong>. An <strong>apostrophe</strong> ( ' ) takes the place of the letter <em>o</em> in <em>not</em>.<br><em>Tim <strong>is not</strong> ready yet. → Tim <strong>isn't</strong> ready yet.</em>",
+          "tip": "The apostrophe goes exactly where the <em>o</em> was: did n<strong>'</strong>t ✅ not di<strong>'</strong>dnt ❌. Two special ones: <strong>cannot → can't</strong> and <strong>will not → won't</strong>! ⚠️",
+          "examples": [
+            {
+              "label": "is / are / was / were not",
+              "text": "isn't · aren't · wasn't · weren't"
+            },
+            {
+              "label": "do / does / did not",
+              "text": "don't · doesn't · didn't"
+            },
+            {
+              "label": "has / have / had not",
+              "text": "hasn't · haven't · hadn't"
+            },
+            {
+              "label": "could / should / would not",
+              "text": "couldn't · shouldn't · wouldn't"
+            },
+            {
+              "label": "special",
+              "text": "cannot → can't · will not → won't"
+            }
+          ]
+        }
+      ],
+      "quizBank": [
+        {
+          "prompt": "What is the <strong>action verb</strong>?<br>&ldquo;Rita cleaned the pieces of pottery.&rdquo;",
+          "options": [
+            "cleaned",
+            "Rita",
+            "pieces",
+            "pottery"
+          ],
+          "answer": "cleaned",
+          "why": "<strong>cleaned</strong> tells what the subject does, so it is the action verb."
+        },
+        {
+          "prompt": "What is the <strong>action verb</strong>?<br>&ldquo;Water fills the tub.&rdquo;",
+          "options": [
+            "fills",
+            "Water",
+            "tub",
+            "the"
+          ],
+          "answer": "fills",
+          "why": "<strong>fills</strong> tells what the subject does, so it is the action verb."
+        },
+        {
+          "prompt": "What is the <strong>action verb</strong>?<br>&ldquo;Eric pours dirt into the tub.&rdquo;",
+          "options": [
+            "pours",
+            "Eric",
+            "dirt",
+            "into"
+          ],
+          "answer": "pours",
+          "why": "<strong>pours</strong> tells what the subject does, so it is the action verb."
+        },
+        {
+          "prompt": "What is the <strong>action verb</strong>?<br>&ldquo;Light objects float in the water.&rdquo;",
+          "options": [
+            "float",
+            "Light",
+            "objects",
+            "water"
+          ],
+          "answer": "float",
+          "why": "<strong>float</strong> tells what the subject does, so it is the action verb."
+        },
+        {
+          "prompt": "What is the <strong>action verb</strong>?<br>&ldquo;The students attach labels to the objects.&rdquo;",
+          "options": [
+            "attach",
+            "students",
+            "labels",
+            "objects"
+          ],
+          "answer": "attach",
+          "why": "<strong>attach</strong> tells what the subject does, so it is the action verb."
+        },
+        {
+          "prompt": "What is the <strong>action verb</strong>?<br>&ldquo;Spanish explorers crossed these deserts long ago.&rdquo;",
+          "options": [
+            "crossed",
+            "explorers",
+            "deserts",
+            "long"
+          ],
+          "answer": "crossed",
+          "why": "<strong>crossed</strong> tells what the subject does, so it is the action verb."
+        },
+        {
+          "prompt": "What is the <strong>action verb</strong>?<br>&ldquo;They noticed tall, steep rocks with flat tops.&rdquo;",
+          "options": [
+            "noticed",
+            "tall",
+            "steep",
+            "rocks"
+          ],
+          "answer": "noticed",
+          "why": "<strong>noticed</strong> tells what the subject does, so it is the action verb."
+        },
+        {
+          "prompt": "What is the <strong>action verb</strong>?<br>&ldquo;They built homes on the flat tops of the mesas.&rdquo;",
+          "options": [
+            "built",
+            "homes",
+            "flat",
+            "mesas"
+          ],
+          "answer": "built",
+          "why": "<strong>built</strong> tells what the subject does, so it is the action verb."
+        },
+        {
+          "prompt": "What is the <strong>action verb</strong>?<br>&ldquo;The wind and water carve the rock.&rdquo;",
+          "options": [
+            "carve",
+            "wind",
+            "water",
+            "rock"
+          ],
+          "answer": "carve",
+          "why": "<strong>carve</strong> tells what the subject does, so it is the action verb."
+        },
+        {
+          "prompt": "What is the <strong>action verb</strong>?<br>&ldquo;Flowers open only at night.&rdquo;",
+          "options": [
+            "open",
+            "Flowers",
+            "only",
+            "night"
+          ],
+          "answer": "open",
+          "why": "<strong>open</strong> tells what the subject does, so it is the action verb."
+        },
+        {
+          "prompt": "What is the <strong>action verb</strong>?<br>&ldquo;Lizards and pack rats make their homes there.&rdquo;",
+          "options": [
+            "make",
+            "Lizards",
+            "rats",
+            "homes"
+          ],
+          "answer": "make",
+          "why": "<strong>make</strong> tells what the subject does, so it is the action verb."
+        },
+        {
+          "prompt": "Which word is an <strong>action verb</strong>?",
+          "options": [
+            "jump",
+            "happy",
+            "table",
+            "blue"
+          ],
+          "answer": "jump",
+          "why": "<strong>Jump</strong> shows action. Happy and blue describe; table is a noun."
+        },
+        {
+          "prompt": "A verb that tells what people or things <em>do</em> is called…",
+          "options": [
+            "an action verb",
+            "a helping verb",
+            "a contraction",
+            "a subject"
+          ],
+          "answer": "an action verb",
+          "why": "When a verb tells what people or things do, it is an <strong>action verb</strong>."
+        },
+        {
+          "prompt": "What is the <strong>helping verb</strong>?<br>&ldquo;Sara was racing in a wheelchair race.&rdquo;",
+          "options": [
+            "was",
+            "racing",
+            "Sara",
+            "race"
+          ],
+          "answer": "was",
+          "why": "<strong>was</strong> comes before the main verb and helps it, so it is the helping verb."
+        },
+        {
+          "prompt": "What is the <strong>main verb</strong>?<br>&ldquo;She had joined the Wheelchair Athlete Club.&rdquo;",
+          "options": [
+            "joined",
+            "had",
+            "She",
+            "Club"
+          ],
+          "answer": "joined",
+          "why": "<strong>joined</strong> is the most important verb — it shows the action. The helping verb comes before it."
+        },
+        {
+          "prompt": "What is the <strong>helping verb</strong>?<br>&ldquo;The racers were using special racing wheelchairs.&rdquo;",
+          "options": [
+            "were",
+            "using",
+            "racers",
+            "special"
+          ],
+          "answer": "were",
+          "why": "<strong>were</strong> comes before the main verb and helps it, so it is the helping verb."
+        },
+        {
+          "prompt": "What is the <strong>main verb</strong>?<br>&ldquo;They are training several times a week.&rdquo;",
+          "options": [
+            "training",
+            "are",
+            "They",
+            "week"
+          ],
+          "answer": "training",
+          "why": "<strong>training</strong> is the most important verb — it shows the action. The helping verb comes before it."
+        },
+        {
+          "prompt": "What is the <strong>helping verb</strong>?<br>&ldquo;Sara has raced for several years.&rdquo;",
+          "options": [
+            "has",
+            "raced",
+            "Sara",
+            "years"
+          ],
+          "answer": "has",
+          "why": "<strong>has</strong> comes before the main verb and helps it, so it is the helping verb."
+        },
+        {
+          "prompt": "What is the <strong>helping verb</strong>?<br>&ldquo;She will race many more times.&rdquo;",
+          "options": [
+            "will",
+            "race",
+            "many",
+            "times"
+          ],
+          "answer": "will",
+          "why": "<strong>will</strong> comes before the main verb and helps it, so it is the helping verb."
+        },
+        {
+          "prompt": "What is the <strong>main verb</strong>?<br>&ldquo;The Junior Olympics were started in 1967.&rdquo;",
+          "options": [
+            "started",
+            "were",
+            "Olympics",
+            "Junior"
+          ],
+          "answer": "started",
+          "why": "<strong>started</strong> is the most important verb — it shows the action. The helping verb comes before it."
+        },
+        {
+          "prompt": "What is the <strong>helping verb</strong>?<br>&ldquo;Each young athlete was dreaming of a gold medal.&rdquo;",
+          "options": [
+            "was",
+            "dreaming",
+            "athlete",
+            "gold"
+          ],
+          "answer": "was",
+          "why": "<strong>was</strong> comes before the main verb and helps it, so it is the helping verb."
+        },
+        {
+          "prompt": "What is the <strong>main verb</strong>?<br>&ldquo;All of the competitors had won other contests.&rdquo;",
+          "options": [
+            "won",
+            "had",
+            "competitors",
+            "contests"
+          ],
+          "answer": "won",
+          "why": "<strong>won</strong> is the most important verb — it shows the action. The helping verb comes before it."
+        },
+        {
+          "prompt": "What is the <strong>main verb</strong>?<br>&ldquo;The athletes will remember the games all their lives.&rdquo;",
+          "options": [
+            "remember",
+            "will",
+            "athletes",
+            "games"
+          ],
+          "answer": "remember",
+          "why": "<strong>remember</strong> is the most important verb — it shows the action. The helping verb comes before it."
+        },
+        {
+          "prompt": "What is the <strong>helping verb</strong>?<br>&ldquo;The suspense is growing.&rdquo;",
+          "options": [
+            "is",
+            "growing",
+            "suspense",
+            "The"
+          ],
+          "answer": "is",
+          "why": "<strong>is</strong> comes before the main verb and helps it, so it is the helping verb."
+        },
+        {
+          "prompt": "What is the <strong>main verb</strong>?<br>&ldquo;The fans are holding their breath.&rdquo;",
+          "options": [
+            "holding",
+            "are",
+            "fans",
+            "breath"
+          ],
+          "answer": "holding",
+          "why": "<strong>holding</strong> is the most important verb — it shows the action. The helping verb comes before it."
+        },
+        {
+          "prompt": "Where does the <strong>helping verb</strong> go?",
+          "options": [
+            "before the main verb",
+            "after the main verb",
+            "at the end of the sentence",
+            "before the subject"
+          ],
+          "answer": "before the main verb",
+          "why": "The helping verb comes <strong>before</strong> the main verb: <em>He <strong>has</strong> run.</em>"
+        },
+        {
+          "prompt": "Which word is <strong>NOT</strong> a helping verb?",
+          "options": [
+            "run",
+            "am",
+            "has",
+            "will"
+          ],
+          "answer": "run",
+          "why": "<em>am, has, will</em> are helping verbs. <strong>run</strong> is a main verb."
+        },
+        {
+          "prompt": "What is the <strong>tense</strong> of the verb?<br>&ldquo;Michael likes many kinds of animals.&rdquo;",
+          "options": [
+            "Present",
+            "Past",
+            "Future"
+          ],
+          "answer": "Present",
+          "why": "<strong>likes</strong> shows action happening now."
+        },
+        {
+          "prompt": "What is the <strong>tense</strong> of the verb?<br>&ldquo;I finished a book about birds yesterday.&rdquo;",
+          "options": [
+            "Past",
+            "Present",
+            "Future"
+          ],
+          "answer": "Past",
+          "why": "<strong>finished</strong> ends with -ed and happened yesterday."
+        },
+        {
+          "prompt": "What is the <strong>tense</strong> of the verb?<br>&ldquo;We will go to the library tomorrow.&rdquo;",
+          "options": [
+            "Future",
+            "Present",
+            "Past"
+          ],
+          "answer": "Future",
+          "why": "<strong>will go</strong> uses the helping verb will."
+        },
+        {
+          "prompt": "What is the <strong>tense</strong> of the verb?<br>&ldquo;Most bats will eat insects.&rdquo;",
+          "options": [
+            "Future",
+            "Present",
+            "Past"
+          ],
+          "answer": "Future",
+          "why": "<strong>will eat</strong> uses will, so it is future tense."
+        },
+        {
+          "prompt": "What is the <strong>tense</strong> of the verb?<br>&ldquo;A flying bat makes sounds.&rdquo;",
+          "options": [
+            "Present",
+            "Past",
+            "Future"
+          ],
+          "answer": "Present",
+          "why": "<strong>makes</strong> shows action happening now."
+        },
+        {
+          "prompt": "What is the <strong>tense</strong> of the verb?<br>&ldquo;One scientist studied bats.&rdquo;",
+          "options": [
+            "Past",
+            "Present",
+            "Future"
+          ],
+          "answer": "Past",
+          "why": "<strong>studied</strong> ends with -ed — it already happened."
+        },
+        {
+          "prompt": "What is the <strong>tense</strong> of the verb?<br>&ldquo;Then he trained some of them.&rdquo;",
+          "options": [
+            "Past",
+            "Present",
+            "Future"
+          ],
+          "answer": "Past",
+          "why": "<strong>trained</strong> ends with -ed — it already happened."
+        },
+        {
+          "prompt": "What is the <strong>tense</strong> of the verb?<br>&ldquo;Someday he will write a book about them.&rdquo;",
+          "options": [
+            "Future",
+            "Present",
+            "Past"
+          ],
+          "answer": "Future",
+          "why": "<strong>will write</strong> uses will."
+        },
+        {
+          "prompt": "What is the <strong>tense</strong> of the verb?<br>&ldquo;The sounds send echoes to the bat’s ears.&rdquo;",
+          "options": [
+            "Present",
+            "Past",
+            "Future"
+          ],
+          "answer": "Present",
+          "why": "<strong>send</strong> shows action happening now."
+        },
+        {
+          "prompt": "What is the <strong>tense</strong> of the verb?<br>&ldquo;For years insects spoiled my flowers.&rdquo;",
+          "options": [
+            "Past",
+            "Present",
+            "Future"
+          ],
+          "answer": "Past",
+          "why": "<strong>spoiled</strong> ends with -ed — it already happened."
+        },
+        {
+          "prompt": "What is the <strong>tense</strong> of the verb?<br>&ldquo;Now I grow flowers with no trouble.&rdquo;",
+          "options": [
+            "Present",
+            "Past",
+            "Future"
+          ],
+          "answer": "Present",
+          "why": "<strong>grow</strong> happens now."
+        },
+        {
+          "prompt": "What is the <strong>tense</strong> of the verb?<br>&ldquo;You will thank your friends the bats.&rdquo;",
+          "options": [
+            "Future",
+            "Present",
+            "Past"
+          ],
+          "answer": "Future",
+          "why": "<strong>will thank</strong> uses will."
+        },
+        {
+          "prompt": "Verbs in the <strong>future tense</strong> use which helping verb?",
+          "options": [
+            "will",
+            "has",
+            "was",
+            "did"
+          ],
+          "answer": "will",
+          "why": "The future tense uses <strong>will</strong>: <em>They will hunt tonight.</em>"
+        },
+        {
+          "prompt": "Many verbs in the <strong>past tense</strong> end with…",
+          "options": [
+            "-ed",
+            "-ing",
+            "-s",
+            "-ly"
+          ],
+          "answer": "-ed",
+          "why": "Many past tense verbs end with <strong>-ed</strong>: hunted, rested."
+        },
+        {
+          "prompt": "Change to the <strong>future tense</strong>: &ldquo;The bat rests.&rdquo;",
+          "options": [
+            "The bat will rest.",
+            "The bat rested.",
+            "The bat resting.",
+            "The bat will rested."
+          ],
+          "answer": "The bat will rest.",
+          "why": "Future tense = <strong>will</strong> + the verb: <em>will rest</em>."
+        },
+        {
+          "prompt": "Choose the correct present tense verb (play):<br>&ldquo;Ben ______ tennis at the park.&rdquo;",
+          "options": [
+            "plays",
+            "plaies",
+            "playes",
+            "play"
+          ],
+          "answer": "plays",
+          "why": "<em>play</em> ends with vowel + y, so just add -s."
+        },
+        {
+          "prompt": "Choose the correct present tense verb (watch):<br>&ldquo;His friend Lin often ______ him.&rdquo;",
+          "options": [
+            "watches",
+            "watchs",
+            "watch",
+            "watchies"
+          ],
+          "answer": "watches",
+          "why": "Verbs ending in <em>ch</em> add -es."
+        },
+        {
+          "prompt": "Choose the correct present tense verb (miss):<br>&ldquo;Sometimes Ben ______ the ball.&rdquo;",
+          "options": [
+            "misses",
+            "missies",
+            "miss",
+            "missess"
+          ],
+          "answer": "misses",
+          "why": "Verbs ending in <em>s</em> add -es."
+        },
+        {
+          "prompt": "Choose the correct present tense verb (study):<br>&ldquo;Lin ______ his strokes carefully.&rdquo;",
+          "options": [
+            "studies",
+            "studys",
+            "studyes",
+            "study"
+          ],
+          "answer": "studies",
+          "why": "Consonant + y: change y to i and add -es."
+        },
+        {
+          "prompt": "Choose the correct present tense verb (fix):<br>&ldquo;Ben ______ his mistakes.&rdquo;",
+          "options": [
+            "fixes",
+            "fixs",
+            "fixies",
+            "fix"
+          ],
+          "answer": "fixes",
+          "why": "Verbs ending in <em>x</em> add -es."
+        },
+        {
+          "prompt": "Choose the correct present tense verb (enjoy):<br>&ldquo;Ben ______ tennis.&rdquo;",
+          "options": [
+            "enjoys",
+            "enjoies",
+            "enjoyes",
+            "enjoy"
+          ],
+          "answer": "enjoys",
+          "why": "<em>enjoy</em> ends with vowel + y, so just add -s."
+        },
+        {
+          "prompt": "Choose the correct present tense verb (hurry):<br>&ldquo;Every afternoon Nicole ______ to the field.&rdquo;",
+          "options": [
+            "hurries",
+            "hurrys",
+            "hurry",
+            "hurryes"
+          ],
+          "answer": "hurries",
+          "why": "Consonant + y: change y to i and add -es."
+        },
+        {
+          "prompt": "Choose the correct present tense verb (fly):<br>&ldquo;The ball ______ high over her head.&rdquo;",
+          "options": [
+            "flies",
+            "flys",
+            "fly",
+            "flyes"
+          ],
+          "answer": "flies",
+          "why": "Consonant + y: change y to i and add -es."
+        },
+        {
+          "prompt": "Choose the correct present tense verb (teach):<br>&ldquo;The coach ______ them some new plays.&rdquo;",
+          "options": [
+            "teaches",
+            "teachs",
+            "teach",
+            "teachies"
+          ],
+          "answer": "teaches",
+          "why": "Verbs ending in <em>ch</em> add -es."
+        },
+        {
+          "prompt": "Choose the correct present tense verb (toss):<br>&ldquo;Then the players ______ the ball around.&rdquo;",
+          "options": [
+            "toss",
+            "tosses",
+            "tosss",
+            "tossies"
+          ],
+          "answer": "toss",
+          "why": "<em>players</em> is plural, so the verb gets <strong>no</strong> ending."
+        },
+        {
+          "prompt": "Choose the correct present tense verb (arrive):<br>&ldquo;Some more players ______ at the field.&rdquo;",
+          "options": [
+            "arrive",
+            "arrives",
+            "arrivs",
+            "arrivies"
+          ],
+          "answer": "arrive",
+          "why": "<em>players</em> is plural, so the verb gets <strong>no</strong> ending."
+        },
+        {
+          "prompt": "Choose the correct present tense verb (dress):<br>&ldquo;First, she ______ in the locker room.&rdquo;",
+          "options": [
+            "dresses",
+            "dress",
+            "dresss",
+            "dressies"
+          ],
+          "answer": "dresses",
+          "why": "Verbs ending in <em>s</em> add -es."
+        },
+        {
+          "prompt": "Choose the correct present tense verb (buzz):<br>&ldquo;A bee ______ around the flowers.&rdquo;",
+          "options": [
+            "buzzes",
+            "buzzs",
+            "buzz",
+            "buzzies"
+          ],
+          "answer": "buzzes",
+          "why": "Verbs ending in <em>z</em> add -es."
+        },
+        {
+          "prompt": "Which word is spelled correctly?",
+          "options": [
+            "pitches",
+            "pitchs",
+            "buzzies",
+            "copys"
+          ],
+          "answer": "pitches",
+          "why": "pitch → <strong>pitches</strong> (add -es). The others should be buzzes and copies."
+        },
+        {
+          "prompt": "Verbs that end with <em>s, x, z, ch,</em> or <em>sh</em> add ______ in the present tense with a singular subject.",
+          "options": [
+            "-es",
+            "-s",
+            "-ies",
+            "-ed"
+          ],
+          "answer": "-es",
+          "why": "Add <strong>-es</strong>: pitches, buzzes, fixes."
+        },
+        {
+          "prompt": "What is the <strong>past tense</strong> of <strong>splash</strong>?",
+          "options": [
+            "splashed",
+            "splashd",
+            "splashied",
+            "splasht"
+          ],
+          "answer": "splashed",
+          "why": "Most verbs: add -ed."
+        },
+        {
+          "prompt": "What is the <strong>past tense</strong> of <strong>bake</strong>?",
+          "options": [
+            "baked",
+            "bakeed",
+            "bakd",
+            "bakked"
+          ],
+          "answer": "baked",
+          "why": "Ends with e: drop the e and add -ed."
+        },
+        {
+          "prompt": "What is the <strong>past tense</strong> of <strong>fry</strong>?",
+          "options": [
+            "fried",
+            "fryed",
+            "fryied",
+            "frid"
+          ],
+          "answer": "fried",
+          "why": "Consonant + y: change y to i and add -ed."
+        },
+        {
+          "prompt": "What is the <strong>past tense</strong> of <strong>drop</strong>?",
+          "options": [
+            "dropped",
+            "droped",
+            "dropd",
+            "droppd"
+          ],
+          "answer": "dropped",
+          "why": "Single vowel + consonant: double the consonant and add -ed."
+        },
+        {
+          "prompt": "What is the <strong>past tense</strong> of <strong>study</strong>?",
+          "options": [
+            "studied",
+            "studyed",
+            "studid",
+            "studyied"
+          ],
+          "answer": "studied",
+          "why": "Consonant + y: change y to i and add -ed."
+        },
+        {
+          "prompt": "What is the <strong>past tense</strong> of <strong>slip</strong>?",
+          "options": [
+            "slipped",
+            "sliped",
+            "slipd",
+            "slippied"
+          ],
+          "answer": "slipped",
+          "why": "Single vowel + consonant: double the p and add -ed."
+        },
+        {
+          "prompt": "What is the <strong>past tense</strong> of <strong>worry</strong>?",
+          "options": [
+            "worried",
+            "worryed",
+            "worred",
+            "worrid"
+          ],
+          "answer": "worried",
+          "why": "Consonant + y: change y to i and add -ed."
+        },
+        {
+          "prompt": "What is the <strong>past tense</strong> of <strong>hop</strong>?",
+          "options": [
+            "hopped",
+            "hoped",
+            "hopd",
+            "hopt"
+          ],
+          "answer": "hopped",
+          "why": "Double the p! (<em>hoped</em> is the past of <em>hope</em>.)"
+        },
+        {
+          "prompt": "What is the <strong>past tense</strong> of <strong>spray</strong>?",
+          "options": [
+            "sprayed",
+            "spraied",
+            "sprayd",
+            "spried"
+          ],
+          "answer": "sprayed",
+          "why": "Vowel + y keeps the y — just add -ed."
+        },
+        {
+          "prompt": "What is the <strong>past tense</strong> of <strong>save</strong>?",
+          "options": [
+            "saved",
+            "saveed",
+            "savd",
+            "savved"
+          ],
+          "answer": "saved",
+          "why": "Ends with e: drop the e and add -ed."
+        },
+        {
+          "prompt": "What is the <strong>past tense</strong> of <strong>trip</strong>?",
+          "options": [
+            "tripped",
+            "triped",
+            "tripd",
+            "tript"
+          ],
+          "answer": "tripped",
+          "why": "Single vowel + consonant: double the p and add -ed."
+        },
+        {
+          "prompt": "Use the past tense of <strong>plan</strong>:<br>&ldquo;The whole family ______ the summer drive.&rdquo;",
+          "options": [
+            "planned",
+            "planed",
+            "pland",
+            "plannd"
+          ],
+          "answer": "planned",
+          "why": "Single vowel + consonant: double the n and add -ed."
+        },
+        {
+          "prompt": "Use the past tense of <strong>stop</strong>:<br>&ldquo;At night they ______ at a water hole.&rdquo;",
+          "options": [
+            "stopped",
+            "stoped",
+            "stopd",
+            "stoppied"
+          ],
+          "answer": "stopped",
+          "why": "Single vowel + consonant: double the p and add -ed."
+        },
+        {
+          "prompt": "Use the past tense of <strong>carry</strong>:<br>&ldquo;Luis ______ buckets of water.&rdquo;",
+          "options": [
+            "carried",
+            "carryed",
+            "caried",
+            "carred"
+          ],
+          "answer": "carried",
+          "why": "Consonant + y: change y to i and add -ed."
+        },
+        {
+          "prompt": "Use the past tense of <strong>move</strong>:<br>&ldquo;They ______ the cattle to new pastures.&rdquo;",
+          "options": [
+            "moved",
+            "moveed",
+            "movd",
+            "movved"
+          ],
+          "answer": "moved",
+          "why": "Ends with e: drop the e and add -ed."
+        },
+        {
+          "prompt": "Use the past tense of <strong>dry</strong>:<br>&ldquo;Cristina ______ them.&rdquo;",
+          "options": [
+            "dried",
+            "dryed",
+            "dryied",
+            "dred"
+          ],
+          "answer": "dried",
+          "why": "Consonant + y: change y to i and add -ed."
+        },
+        {
+          "prompt": "Which past tense verb is spelled correctly?",
+          "options": [
+            "clapped",
+            "claped",
+            "startted",
+            "troted"
+          ],
+          "answer": "clapped",
+          "why": "clap → <strong>clapped</strong>. The others should be started and trotted."
+        },
+        {
+          "prompt": "For a verb ending with a single vowel and a consonant (like <em>stop</em>), you…",
+          "options": [
+            "double the consonant and add -ed",
+            "drop the last letter and add -ed",
+            "change the consonant to i and add -ed",
+            "just add -d"
+          ],
+          "answer": "double the consonant and add -ed",
+          "why": "stop → sto<strong>pp</strong>ed."
+        },
+        {
+          "prompt": "Choose the correct helping verb:<br>&ldquo;Jillian ______ joined a circus.&rdquo;",
+          "options": [
+            "has",
+            "have",
+            "are",
+            "am"
+          ],
+          "answer": "has",
+          "why": "<em>Jillian</em> is singular, so use <strong>has</strong>."
+        },
+        {
+          "prompt": "Choose the correct helping verb:<br>&ldquo;Horses ______ learned tricks.&rdquo;",
+          "options": [
+            "have",
+            "has",
+            "is",
+            "was"
+          ],
+          "answer": "have",
+          "why": "<em>Horses</em> is plural, so use <strong>have</strong>."
+        },
+        {
+          "prompt": "Choose the correct helping verb:<br>&ldquo;You ______ dropped your ticket.&rdquo;",
+          "options": [
+            "have",
+            "has",
+            "is",
+            "was"
+          ],
+          "answer": "have",
+          "why": "With <em>you</em>, use <strong>have</strong>."
+        },
+        {
+          "prompt": "Choose the correct helping verb:<br>&ldquo;The acrobats ______ sailed through the air.&rdquo;",
+          "options": [
+            "have",
+            "has",
+            "is",
+            "am"
+          ],
+          "answer": "have",
+          "why": "<em>acrobats</em> is plural, so use <strong>have</strong>."
+        },
+        {
+          "prompt": "Choose the correct helping verb:<br>&ldquo;One clown ______ balanced a chair on his nose.&rdquo;",
+          "options": [
+            "has",
+            "have",
+            "are",
+            "were"
+          ],
+          "answer": "has",
+          "why": "<em>One clown</em> is singular, so use <strong>has</strong>."
+        },
+        {
+          "prompt": "Choose the correct helping verb:<br>&ldquo;A monkey ______ carried off the ringmaster’s hat.&rdquo;",
+          "options": [
+            "has",
+            "have",
+            "are",
+            "were"
+          ],
+          "answer": "has",
+          "why": "<em>A monkey</em> is singular, so use <strong>has</strong>."
+        },
+        {
+          "prompt": "Choose the correct helping verb:<br>&ldquo;The lions ______ settled down at last.&rdquo;",
+          "options": [
+            "have",
+            "has",
+            "is",
+            "was"
+          ],
+          "answer": "have",
+          "why": "<em>lions</em> is plural, so use <strong>have</strong>."
+        },
+        {
+          "prompt": "Choose the correct helping verb:<br>&ldquo;The show ______ ended much too fast.&rdquo;",
+          "options": [
+            "has",
+            "have",
+            "are",
+            "were"
+          ],
+          "answer": "has",
+          "why": "<em>The show</em> is singular, so use <strong>has</strong>."
+        },
+        {
+          "prompt": "Choose the correct helping verb:<br>&ldquo;I ______ enjoyed the circus.&rdquo;",
+          "options": [
+            "have",
+            "has",
+            "is",
+            "am"
+          ],
+          "answer": "have",
+          "why": "With <em>I</em>, use <strong>have</strong>."
+        },
+        {
+          "prompt": "Which helping verb can be used with <strong>both</strong> singular and plural subjects?",
+          "options": [
+            "had",
+            "has",
+            "have",
+            "am"
+          ],
+          "answer": "had",
+          "why": "<strong>had</strong> works with any subject: <em>Bears had danced. A clown had hurried.</em>"
+        },
+        {
+          "prompt": "&ldquo;We have watched the circus with Aunt Millie.&rdquo; What are the helping verb and main verb?",
+          "options": [
+            "helping: have · main: watched",
+            "helping: watched · main: have",
+            "helping: We · main: watched",
+            "helping: have · main: circus"
+          ],
+          "answer": "helping: have · main: watched",
+          "why": "<strong>have</strong> helps; <strong>watched</strong> shows the action."
+        },
+        {
+          "prompt": "&ldquo;Ray has hurried to the circus grounds.&rdquo; What is the main verb?",
+          "options": [
+            "hurried",
+            "has",
+            "Ray",
+            "grounds"
+          ],
+          "answer": "hurried",
+          "why": "<strong>hurried</strong> is the past form that shows the action; <em>has</em> is the helping verb."
+        },
+        {
+          "prompt": "What is the <strong>past tense</strong> of the irregular verb <strong>begin</strong>?",
+          "options": [
+            "began",
+            "begun",
+            "beginned",
+            "begined"
+          ],
+          "answer": "began",
+          "why": "begin → <strong>began</strong>. Irregular verbs do not add -ed."
+        },
+        {
+          "prompt": "What is the <strong>past tense</strong> of the irregular verb <strong>bring</strong>?",
+          "options": [
+            "brought",
+            "bringed",
+            "brang",
+            "brung"
+          ],
+          "answer": "brought",
+          "why": "bring → <strong>brought</strong>. Irregular verbs do not add -ed."
+        },
+        {
+          "prompt": "What is the <strong>past tense</strong> of the irregular verb <strong>throw</strong>?",
+          "options": [
+            "threw",
+            "throwed",
+            "thrown",
+            "threwed"
+          ],
+          "answer": "threw",
+          "why": "throw → <strong>threw</strong>. Irregular verbs do not add -ed."
+        },
+        {
+          "prompt": "What is the <strong>past tense</strong> of the irregular verb <strong>wear</strong>?",
+          "options": [
+            "wore",
+            "weared",
+            "worn",
+            "wored"
+          ],
+          "answer": "wore",
+          "why": "wear → <strong>wore</strong>. Irregular verbs do not add -ed."
+        },
+        {
+          "prompt": "What is the <strong>past tense</strong> of the irregular verb <strong>know</strong>?",
+          "options": [
+            "knew",
+            "knowed",
+            "known",
+            "knewed"
+          ],
+          "answer": "knew",
+          "why": "know → <strong>knew</strong>. Irregular verbs do not add -ed."
+        },
+        {
+          "prompt": "What is the <strong>past tense</strong> of the irregular verb <strong>sing</strong>?",
+          "options": [
+            "sang",
+            "sung",
+            "singed",
+            "sanged"
+          ],
+          "answer": "sang",
+          "why": "sing → <strong>sang</strong>. Irregular verbs do not add -ed."
+        },
+        {
+          "prompt": "What is the <strong>past tense</strong> of the irregular verb <strong>tell</strong>?",
+          "options": [
+            "told",
+            "telled",
+            "tolded",
+            "tell"
+          ],
+          "answer": "told",
+          "why": "tell → <strong>told</strong>. Irregular verbs do not add -ed."
+        },
+        {
+          "prompt": "What is the <strong>past tense</strong> of the irregular verb <strong>grow</strong>?",
+          "options": [
+            "grew",
+            "growed",
+            "grown",
+            "grewn"
+          ],
+          "answer": "grew",
+          "why": "grow → <strong>grew</strong>. Irregular verbs do not add -ed."
+        },
+        {
+          "prompt": "What is the <strong>past tense</strong> of the irregular verb <strong>give</strong>?",
+          "options": [
+            "gave",
+            "gived",
+            "given",
+            "gaved"
+          ],
+          "answer": "gave",
+          "why": "give → <strong>gave</strong>. Irregular verbs do not add -ed."
+        },
+        {
+          "prompt": "What is the <strong>past tense</strong> of the irregular verb <strong>break</strong>?",
+          "options": [
+            "broke",
+            "breaked",
+            "broken",
+            "broked"
+          ],
+          "answer": "broke",
+          "why": "break → <strong>broke</strong>. Irregular verbs do not add -ed."
+        },
+        {
+          "prompt": "Complete the past with a helping verb: has / have / had ______ (eat)",
+          "options": [
+            "eaten",
+            "ate",
+            "eated",
+            "eat"
+          ],
+          "answer": "eaten",
+          "why": "(has, have, had) <strong>eaten</strong>."
+        },
+        {
+          "prompt": "Complete the past with a helping verb: has / have / had ______ (drive)",
+          "options": [
+            "driven",
+            "drove",
+            "drived",
+            "droven"
+          ],
+          "answer": "driven",
+          "why": "(has, have, had) <strong>driven</strong>."
+        },
+        {
+          "prompt": "Complete the past with a helping verb: has / have / had ______ (sing)",
+          "options": [
+            "sung",
+            "sang",
+            "singed",
+            "sunged"
+          ],
+          "answer": "sung",
+          "why": "(has, have, had) <strong>sung</strong>."
+        },
+        {
+          "prompt": "Complete the past with a helping verb: has / have / had ______ (make)",
+          "options": [
+            "made",
+            "maked",
+            "maden",
+            "make"
+          ],
+          "answer": "made",
+          "why": "(has, have, had) <strong>made</strong>."
+        },
+        {
+          "prompt": "Choose the correct form of <strong>take</strong>:<br>&ldquo;Mr. Williams had ______ Buster for a boat ride.&rdquo;",
+          "options": [
+            "taken",
+            "taked",
+            "took",
+            "takened"
+          ],
+          "answer": "taken",
+          "why": "After <em>had</em>, use <strong>taken</strong>."
+        },
+        {
+          "prompt": "Choose the correct form of <strong>take</strong>:<br>&ldquo;They had ______ many sailing trips together.&rdquo;",
+          "options": [
+            "taken",
+            "took",
+            "taked",
+            "takes"
+          ],
+          "answer": "taken",
+          "why": "After <em>had</em>, use <strong>taken</strong>."
+        },
+        {
+          "prompt": "Choose the correct form of <strong>tell</strong>:<br>&ldquo;Matthew ______ his friend Tyler to join them one day.&rdquo;",
+          "options": [
+            "told",
+            "telled",
+            "tolded",
+            "telld"
+          ],
+          "answer": "told",
+          "why": "No helping verb, so use the past form <strong>told</strong>."
+        },
+        {
+          "prompt": "Choose the correct form of <strong>drive</strong>:<br>&ldquo;Tyler’s father ______ him to the boat.&rdquo;",
+          "options": [
+            "drove",
+            "drived",
+            "driven",
+            "droved"
+          ],
+          "answer": "drove",
+          "why": "No helping verb, so use the past form <strong>drove</strong>."
+        },
+        {
+          "prompt": "Choose the correct form of <strong>say</strong>:<br>&ldquo;Tyler ______ good-bye to his father.&rdquo;",
+          "options": [
+            "said",
+            "sayed",
+            "sayd",
+            "saids"
+          ],
+          "answer": "said",
+          "why": "say → <strong>said</strong>."
+        },
+        {
+          "prompt": "Choose the correct form of <strong>know</strong>:<br>&ldquo;Matthew’s uncle ______ how to handle the boat.&rdquo;",
+          "options": [
+            "knew",
+            "knowed",
+            "known",
+            "knewed"
+          ],
+          "answer": "knew",
+          "why": "No helping verb, so use the past form <strong>knew</strong>."
+        },
+        {
+          "prompt": "Choose the correct form of <strong>come</strong>:<br>&ldquo;The boat had ______ to a pleasant island.&rdquo;",
+          "options": [
+            "come",
+            "came",
+            "comed",
+            "comen"
+          ],
+          "answer": "come",
+          "why": "After <em>had</em>, use <strong>come</strong> (come, came, has come)."
+        },
+        {
+          "prompt": "Choose the correct form of <strong>eat</strong>:<br>&ldquo;Everyone ______ a big lunch on the island.&rdquo;",
+          "options": [
+            "ate",
+            "eated",
+            "eaten",
+            "eat"
+          ],
+          "answer": "ate",
+          "why": "No helping verb, so use the past form <strong>ate</strong>."
+        },
+        {
+          "prompt": "Choose the correct form of <strong>begin</strong>:<br>&ldquo;The trip had ______ calmly.&rdquo;",
+          "options": [
+            "begun",
+            "began",
+            "begined",
+            "beginned"
+          ],
+          "answer": "begun",
+          "why": "After <em>had</em>, use <strong>begun</strong>."
+        },
+        {
+          "prompt": "Choose the correct form of <strong>grow</strong>:<br>&ldquo;Suddenly, the weather ______ worse.&rdquo;",
+          "options": [
+            "grew",
+            "grown",
+            "growed",
+            "grewed"
+          ],
+          "answer": "grew",
+          "why": "No helping verb, so use <strong>grew</strong>."
+        },
+        {
+          "prompt": "Choose the correct form of <strong>break</strong>:<br>&ldquo;Huge waves ______ over the small boat.&rdquo;",
+          "options": [
+            "broke",
+            "broked",
+            "broken",
+            "breaked"
+          ],
+          "answer": "broke",
+          "why": "No helping verb, so use <strong>broke</strong>."
+        },
+        {
+          "prompt": "Choose the correct form of <strong>wear</strong>:<br>&ldquo;Fortunately, he had ______ a life jacket.&rdquo;",
+          "options": [
+            "worn",
+            "wore",
+            "weared",
+            "worned"
+          ],
+          "answer": "worn",
+          "why": "After <em>had</em>, use <strong>worn</strong>."
+        },
+        {
+          "prompt": "Choose the correct form of <strong>throw</strong>:<br>&ldquo;Buster ______ Mr. Williams a rope.&rdquo;",
+          "options": [
+            "threw",
+            "thrown",
+            "throwed",
+            "threwed"
+          ],
+          "answer": "threw",
+          "why": "No helping verb, so use <strong>threw</strong>."
+        },
+        {
+          "prompt": "Choose the correct form of <strong>take</strong>:<br>&ldquo;Someone has eaten my lunch! The sea gull has ______ it!&rdquo;",
+          "options": [
+            "taken",
+            "took",
+            "taked",
+            "takes"
+          ],
+          "answer": "taken",
+          "why": "After <em>has</em>, use <strong>taken</strong>, not took."
+        },
+        {
+          "prompt": "<strong>Irregular verbs</strong> are verbs that…",
+          "options": [
+            "do not add -ed to show past action",
+            "always add -ed",
+            "only show future action",
+            "are always helping verbs"
+          ],
+          "answer": "do not add -ed to show past action",
+          "why": "Irregular verbs do <strong>not</strong> add -ed — you must remember their spellings."
+        },
+        {
+          "prompt": "Which verb correctly completes the sentence?<br>&ldquo;I (was, were) a cartoon writer last year.&rdquo;",
+          "options": [
+            "was",
+            "were"
+          ],
+          "answer": "was",
+          "why": "With <strong>I</strong>, the past form is <strong>was</strong>."
+        },
+        {
+          "prompt": "Which verb correctly completes the sentence?<br>&ldquo;Kayla (is, are) good at drawing.&rdquo;",
+          "options": [
+            "is",
+            "are"
+          ],
+          "answer": "is",
+          "why": "<em>Kayla</em> is one person, so use <strong>is</strong>."
+        },
+        {
+          "prompt": "Which verb correctly completes the sentence?<br>&ldquo;We (is, are) a great team!&rdquo;",
+          "options": [
+            "are",
+            "is"
+          ],
+          "answer": "are",
+          "why": "With <strong>we</strong>, use <strong>are</strong>."
+        },
+        {
+          "prompt": "Which verb correctly completes the sentence?<br>&ldquo;Two cartoons (was, were) about the cafeteria food.&rdquo;",
+          "options": [
+            "were",
+            "was"
+          ],
+          "answer": "were",
+          "why": "<em>Two cartoons</em> is plural, so use <strong>were</strong>."
+        },
+        {
+          "prompt": "Which verb correctly completes the sentence?<br>&ldquo;The food (is, are) pretty bad!&rdquo;",
+          "options": [
+            "is",
+            "are"
+          ],
+          "answer": "is",
+          "why": "<em>The food</em> is singular, so use <strong>is</strong>."
+        },
+        {
+          "prompt": "Which verb correctly completes the sentence?<br>&ldquo;Rigsy and Chuckles (is, are) glad they forgot their lunches.&rdquo;",
+          "options": [
+            "are",
+            "is"
+          ],
+          "answer": "are",
+          "why": "Two subjects = plural, so use <strong>are</strong>."
+        },
+        {
+          "prompt": "Choose the correct form of <em>be</em>:<br>&ldquo;We ______ so afraid,&rdquo; Mrs. Allen said. (past)",
+          "options": [
+            "were",
+            "was",
+            "is",
+            "am"
+          ],
+          "answer": "were",
+          "why": "With <strong>we</strong>, the past form is <strong>were</strong>."
+        },
+        {
+          "prompt": "Choose the correct form of <em>be</em>:<br>&ldquo;The smoke ______ so thick and black.&rdquo; (past)",
+          "options": [
+            "was",
+            "were",
+            "are",
+            "am"
+          ],
+          "answer": "was",
+          "why": "<em>The smoke</em> is singular: <strong>was</strong>."
+        },
+        {
+          "prompt": "Choose the correct form of <em>be</em>:<br>&ldquo;The firefighters ______ there for us in minutes.&rdquo; (past)",
+          "options": [
+            "were",
+            "was",
+            "is",
+            "am"
+          ],
+          "answer": "were",
+          "why": "<em>firefighters</em> is plural: <strong>were</strong>."
+        },
+        {
+          "prompt": "Choose the correct form of <em>be</em>:<br>&ldquo;They ______ heroes.&rdquo; (present)",
+          "options": [
+            "are",
+            "is",
+            "am",
+            "was"
+          ],
+          "answer": "are",
+          "why": "With <strong>they</strong>, use <strong>are</strong>."
+        },
+        {
+          "prompt": "Choose the correct form of <em>be</em>:<br>&ldquo;I ______ very grateful.&rdquo; (present)",
+          "options": [
+            "am",
+            "is",
+            "are",
+            "were"
+          ],
+          "answer": "am",
+          "why": "Only <strong>I</strong> uses <strong>am</strong>."
+        },
+        {
+          "prompt": "Choose the correct form of <em>be</em>:<br>&ldquo;You ______ lucky this time,&rdquo; he warned. (past)",
+          "options": [
+            "were",
+            "was",
+            "is",
+            "am"
+          ],
+          "answer": "were",
+          "why": "With <strong>you</strong>, the past form is <strong>were</strong>."
+        },
+        {
+          "prompt": "Choose the correct form of <em>be</em>:<br>&ldquo;Mrs. Allen ______ at home with her husband.&rdquo; (past)",
+          "options": [
+            "was",
+            "were",
+            "are",
+            "am"
+          ],
+          "answer": "was",
+          "why": "<em>Mrs. Allen</em> is one person: <strong>was</strong>."
+        },
+        {
+          "prompt": "&ldquo;I was happy with your last story.&rdquo; What is the tense of the verb?",
+          "options": [
+            "Past",
+            "Present",
+            "Future"
+          ],
+          "answer": "Past",
+          "why": "<strong>was</strong> is a past form of be."
+        },
+        {
+          "prompt": "&ldquo;The paper is ready for the printers.&rdquo; What is the tense of the verb?",
+          "options": [
+            "Present",
+            "Past",
+            "Future"
+          ],
+          "answer": "Present",
+          "why": "<strong>is</strong> is a present form of be."
+        },
+        {
+          "prompt": "The verb <em>be</em> does not show action. It tells…",
+          "options": [
+            "what someone or something is or is like",
+            "what someone does",
+            "when something will happen",
+            "how to spell a verb"
+          ],
+          "answer": "what someone or something is or is like",
+          "why": "<em>be</em> tells what someone or something <strong>is</strong> or <strong>is like</strong>."
+        },
+        {
+          "prompt": "What is the contraction for <strong>do not</strong>?",
+          "options": [
+            "don't",
+            "dont",
+            "do'nt",
+            "doesn't"
+          ],
+          "answer": "don't",
+          "why": "do not → <strong>don't</strong>. The apostrophe takes the place of the <em>o</em> in not."
+        },
+        {
+          "prompt": "What is the contraction for <strong>could not</strong>?",
+          "options": [
+            "couldn't",
+            "could'nt",
+            "couldnt",
+            "can't"
+          ],
+          "answer": "couldn't",
+          "why": "could not → <strong>couldn't</strong>. The apostrophe takes the place of the <em>o</em> in not."
+        },
+        {
+          "prompt": "What is the contraction for <strong>were not</strong>?",
+          "options": [
+            "weren't",
+            "were'nt",
+            "wern't",
+            "wasn't"
+          ],
+          "answer": "weren't",
+          "why": "were not → <strong>weren't</strong>. The apostrophe takes the place of the <em>o</em> in not."
+        },
+        {
+          "prompt": "What is the contraction for <strong>have not</strong>?",
+          "options": [
+            "haven't",
+            "have'nt",
+            "havent",
+            "hasn't"
+          ],
+          "answer": "haven't",
+          "why": "have not → <strong>haven't</strong>. The apostrophe takes the place of the <em>o</em> in not."
+        },
+        {
+          "prompt": "What is the contraction for <strong>will not</strong>?",
+          "options": [
+            "won't",
+            "willn't",
+            "will'nt",
+            "wont"
+          ],
+          "answer": "won't",
+          "why": "will not → <strong>won't</strong>. The apostrophe takes the place of the <em>o</em> in not."
+        },
+        {
+          "prompt": "What is the contraction for <strong>has not</strong>?",
+          "options": [
+            "hasn't",
+            "has'nt",
+            "hasnt",
+            "haven't"
+          ],
+          "answer": "hasn't",
+          "why": "has not → <strong>hasn't</strong>. The apostrophe takes the place of the <em>o</em> in not."
+        },
+        {
+          "prompt": "What is the contraction for <strong>should not</strong>?",
+          "options": [
+            "shouldn't",
+            "should'nt",
+            "shouldnt",
+            "shoudn't"
+          ],
+          "answer": "shouldn't",
+          "why": "should not → <strong>shouldn't</strong>. The apostrophe takes the place of the <em>o</em> in not."
+        },
+        {
+          "prompt": "What is the contraction for <strong>cannot</strong>?",
+          "options": [
+            "can't",
+            "cann't",
+            "ca'nt",
+            "cant"
+          ],
+          "answer": "can't",
+          "why": "cannot → <strong>can't</strong>. The apostrophe takes the place of the <em>o</em> in not."
+        },
+        {
+          "prompt": "What is the contraction for <strong>is not</strong>?",
+          "options": [
+            "isn't",
+            "is'nt",
+            "isnt",
+            "aren't"
+          ],
+          "answer": "isn't",
+          "why": "is not → <strong>isn't</strong>. The apostrophe takes the place of the <em>o</em> in not."
+        },
+        {
+          "prompt": "What is the contraction for <strong>did not</strong>?",
+          "options": [
+            "didn't",
+            "did'nt",
+            "didnt",
+            "don't"
+          ],
+          "answer": "didn't",
+          "why": "did not → <strong>didn't</strong>. The apostrophe takes the place of the <em>o</em> in not."
+        },
+        {
+          "prompt": "What is the contraction for <strong>had not</strong>?",
+          "options": [
+            "hadn't",
+            "had'nt",
+            "hadnt",
+            "hasn't"
+          ],
+          "answer": "hadn't",
+          "why": "had not → <strong>hadn't</strong>. The apostrophe takes the place of the <em>o</em> in not."
+        },
+        {
+          "prompt": "What is the contraction for <strong>are not</strong>?",
+          "options": [
+            "aren't",
+            "are'nt",
+            "arent",
+            "isn't"
+          ],
+          "answer": "aren't",
+          "why": "are not → <strong>aren't</strong>. The apostrophe takes the place of the <em>o</em> in not."
+        },
+        {
+          "prompt": "What is the contraction for <strong>was not</strong>?",
+          "options": [
+            "wasn't",
+            "was'nt",
+            "wasnt",
+            "weren't"
+          ],
+          "answer": "wasn't",
+          "why": "was not → <strong>wasn't</strong>. The apostrophe takes the place of the <em>o</em> in not."
+        },
+        {
+          "prompt": "In a contraction with <em>not</em>, the apostrophe takes the place of…",
+          "options": [
+            "the letter o",
+            "the letter n",
+            "the letter t",
+            "the whole word not"
+          ],
+          "answer": "the letter o",
+          "why": "is n<strong>o</strong>t → isn<strong>'</strong>t: the apostrophe replaces the <strong>o</strong>."
+        },
+        {
+          "prompt": "Which contraction is spelled correctly?",
+          "options": [
+            "doesn't",
+            "does'nt",
+            "doesnt",
+            "dosen't"
+          ],
+          "answer": "doesn't",
+          "why": "does not → <strong>doesn't</strong>."
+        },
+        {
+          "prompt": "Fix the contraction: &ldquo;My best friend did'nt call me.&rdquo;",
+          "options": [
+            "didn't",
+            "didnt",
+            "di'dnt",
+            "did'not"
+          ],
+          "answer": "didn't",
+          "why": "did not → <strong>didn't</strong>: the apostrophe replaces the o."
+        },
+        {
+          "prompt": "Fix the contraction: &ldquo;I cann't find my shoes.&rdquo;",
+          "options": [
+            "can't",
+            "cant",
+            "cann't",
+            "ca'nt"
+          ],
+          "answer": "can't",
+          "why": "cannot → <strong>can't</strong> (one n)."
         }
       ]
     },
@@ -19514,6 +21395,183 @@
     themes:   { name: "Themes", icon: "💡", files: ["G4-1 Theme quiz 1.pdf", "G4-1 Theme quiz 2.pdf"] },
     purpose:  { name: "Author's Purpose", icon: "✍️", files: ["G4-1 Author's Purpose quiz 1.pdf", "G4-1 Author's Purpose quiz 2.pdf"] },
     cause:    { name: "Cause and Effect", icon: "🔗", files: ["G4-1 Cause and Effect quiz 1.pdf", "G4-1 Cause and Effect quiz 2.pdf"] },
+    similes:  {
+      name: "Similes and Metaphors", icon: "🦁",
+      fileDir: "G4-1 final",
+      files: ["G4-1 Reading Simlies and Metaphors ppt.pdf", "G4-1 Reading Similes and Metaphors WS.pdf"],
+      fileLabels: ["Similes and Metaphors — Slides", "Similes and Metaphors — Worksheet (L10 Figurative Language)"],
+      objectives: [
+        "Explain what figurative language is and name three kinds: idioms, similes and metaphors.",
+        "Tell the difference between a simile (uses <em>like</em> or <em>as</em>) and a metaphor (no <em>like</em> or <em>as</em>, usually a be verb).",
+        "Find the two unlike things being compared in a sentence.",
+        "Complete common similes and explain what a simile or metaphor really means.",
+        "Turn a plain sentence into a simile, and a simile into a metaphor."
+      ],
+      lesson: [
+        { title: "Step 1 · What is figurative language?",
+          rule: "<strong>Figurative language</strong> is using words to make interesting comparisons, so readers think about things in a new way. We describe something by comparing it to something else.",
+          tip: "In this unit we study three kinds: <strong>idioms</strong>, <strong>similes</strong> and <strong>metaphors</strong>. (Onomatopoeia — words like <em>Bzzz!</em> or <em>Oink!</em> — is also figurative language, but it is <strong>not</strong> on this exam.)",
+          examples: [
+            { label: "Idiom", text: "It’s raining cats and dogs. · I’m all ears. · She let the cat out of the bag." },
+            { label: "Simile", text: "This room is <strong>as</strong> hot <strong>as</strong> an oven." },
+            { label: "Metaphor", text: "This room <strong>is</strong> an oven." }
+          ] },
+        { title: "Step 2 · Warm-up: parts of speech",
+          rule: "To spot comparisons, first find the parts of speech. <strong>Nouns</strong> are people, places or things. <strong>Verbs</strong> are action words. <strong>Adjectives</strong> describe nouns.",
+          tip: "A comparison usually links <strong>two nouns</strong>. Find them first!",
+          examples: [
+            { label: "Not a comparison", text: "Charles (noun) is a kind (adj.) person (noun). — This only describes Charles. Nothing is compared." },
+            { label: "A comparison", text: "Charles (noun) is as kind (adj.) as an angel (noun). — Charles is compared to an angel." }
+          ] },
+        { title: "Step 3 · Similes",
+          rule: "A <strong>simile</strong> is a comparison between <strong>two unlike things</strong> using the words <strong>like</strong> or <strong>as</strong>.",
+          tip: "Two simile patterns to remember: <strong>as + adjective + as + noun</strong> (as kind as an angel) and <strong>verb + like + noun</strong> (runs like the wind).",
+          examples: [
+            { label: "as … as", text: "Charles is <strong>as</strong> kind <strong>as</strong> an angel." },
+            { label: "like", text: "Sally runs <strong>like</strong> the wind. — Sally’s running is compared to the speed of the wind. It means she runs really fast." },
+            { label: "More", text: "Rachel’s hands felt as cold as ice. · Her heart is like gold. · He was as brave as a lion." }
+          ] },
+        { title: "Step 4 · Metaphors",
+          rule: "A <strong>metaphor</strong> is a comparison between two unlike things that does <strong>NOT</strong> use <em>like</em> or <em>as</em>. It says that <strong>something is something else</strong>. Metaphors usually use a <strong>be verb</strong>: <em>is, am, are, was, were</em> (or <em>will be</em>).",
+          tip: "A metaphor is a <strong>direct</strong> comparison. It doesn’t say one thing is <em>like</em> another — it says it <em>is</em> the other thing.",
+          examples: [
+            { label: "is", text: "Charles <strong>is</strong> a kind angel." },
+            { label: "am", text: "I <strong>am</strong> a fierce lion. — I am strong and tough, like a lion." },
+            { label: "was / is", text: "The classroom <strong>was</strong> a zoo. · Time <strong>is</strong> money." }
+          ] },
+        { title: "Step 5 · Why do writers use them?",
+          rule: "Similes and metaphors <strong>create strong pictures in the reader’s mind</strong> and <strong>keep readers interested</strong>. A picture is worth a thousand words!",
+          tip: "Compare: “The man was sad.” vs. “The man was as sad as a little boy who had just dropped his ice cream cone.” Which one can you <em>see</em>?",
+          examples: [] },
+        { title: "Step 6 · Simile ➜ Metaphor",
+          rule: "To change a simile into a metaphor, <strong>take out <em>like</em> or <em>as</em></strong> and use a be verb to say one thing <em>is</em> the other.",
+          tip: "Do not include <em>like</em> or <em>as</em> in a metaphor.",
+          examples: [
+            { label: "Simile", text: "Susan ran as fast as a cheetah." },
+            { label: "Metaphor", text: "Susan is a cheetah." },
+            { label: "Simile", text: "The room was as hot as an oven. ➜ <strong>Metaphor:</strong> The room was an oven." }
+          ] },
+        { title: "Step 7 · Find what is being compared",
+          rule: "Ask: <strong>Which two things are being compared?</strong> Look for the noun before and the noun after <em>like</em>, <em>as … as</em>, or the be verb.",
+          tip: "Sometimes the comparison is about a <em>part</em> of something — the lion’s <strong>roar</strong>, Beth’s <strong>hair</strong>, Andrew’s room’s <strong>smell</strong>.",
+          examples: [
+            { label: "Example", text: "The sparkling water glistened like sequins. ➜ <strong>water</strong> to <strong>sequins</strong>" },
+            { label: "Example", text: "The students charged up the stairs like a herd of elephants. ➜ <strong>students</strong> to <strong>a herd of elephants</strong>" },
+            { label: "Example", text: "The lion’s roar was as loud and frightening as thunder. ➜ <strong>roar</strong> to <strong>thunder</strong>" },
+            { label: "Example", text: "The newborn rabbit’s fur was as white as snow. ➜ <strong>fur</strong> to <strong>snow</strong>" }
+          ] },
+        { title: "Step 8 · Common similes to know",
+          rule: "These everyday similes come up often. Learn what each one means.",
+          tip: "",
+          examples: [
+            { label: "as clean as a whistle", text: "very clean" },
+            { label: "as white as a ghost", text: "very pale (often from fear)" },
+            { label: "as smooth as silk", text: "very smooth and soft" },
+            { label: "as tough as leather", text: "very hard to chew or cut" },
+            { label: "as slow(ly) as molasses", text: "very slow" },
+            { label: "as cold as ice · as brave as a lion · as fast as a cheetah", text: "very cold · very brave · very fast" }
+          ] },
+        { title: "Step 9 · Common metaphors to know",
+          rule: "Think about what each metaphor <strong>really means</strong>.",
+          tip: "",
+          examples: [
+            { label: "She was a prisoner in her own home.", text: "She was stuck at home and couldn’t go anywhere." },
+            { label: "Peter is a shining star in our classroom.", text: "Peter does better than anyone else." },
+            { label: "The news was music to Gracey’s ears.", text: "Gracey was glad to hear it." },
+            { label: "Scott was blue for months.", text: "Scott was sad for a long time." },
+            { label: "Life is a rollercoaster.", text: "Life has happy times and sad times (ups and downs)." },
+            { label: "America is a melting pot.", text: "People of many different races and cultures live together." },
+            { label: "Time is money.", text: "Time is valuable — wasting time is bad." }
+          ] },
+        { title: "Step 10 · Build your own (Noun · Verb · Adjective chart)",
+          rule: "Look at a picture. List <strong>nouns</strong>, <strong>verbs</strong> and <strong>adjectives</strong> that describe it. Then use them to write a simile or a metaphor.",
+          tip: "Use a strong adjective, then compare to something that is famous for that quality.",
+          examples: [
+            { label: "Picture: a baby", text: "Nouns: baby, child, puppy · Verbs: cries, eats, sleeps · Adj.: cute, adorable, loud" },
+            { label: "Simile", text: "Her baby is as adorable as a puppy." },
+            { label: "Metaphor", text: "Her baby is a little puppy." },
+            { label: "Try it", text: "A sunset · a teacher · a man · a beach in summer — write one simile and one metaphor for each!" }
+          ] },
+        { title: "Step 11 · Watch out for tricks!",
+          rule: "Not every sentence with <em>like</em>, <em>as</em> or <em>is</em> is figurative language.",
+          tip: "Ask yourself: Are <strong>two unlike things</strong> being compared? If not, it’s neither a simile nor a metaphor.",
+          examples: [
+            { label: "Neither", text: "I <em>like</em> noodles. — Here <em>like</em> means “enjoy.” Nothing is compared." },
+            { label: "Neither", text: "Charles is a kind person. — Charles <em>is</em> a person, so nothing unlike is compared." },
+            { label: "Simile", text: "The puppy slept like a log." },
+            { label: "Metaphor", text: "The stars were diamonds in the night sky." }
+          ] },
+        { title: "Step 12 · Quick review",
+          rule: "<strong>Simile</strong> = a comparison between two unlike things using <strong>like</strong> or <strong>as</strong>.<br><strong>Metaphor</strong> = a comparison between two unlike things <strong>without</strong> like or as; usually uses a be verb (<em>is, am, are, was, were</em>). Something <strong>is</strong> something else.",
+          tip: "Now try the <strong>Quiz</strong> tab, then do the worksheet in the <strong>Worksheets</strong> tab.",
+          examples: [] }
+      ],
+      quizBank: (() => {
+        const kind = (s, a, why) => ({ prompt: `Is this a <em>simile</em>, a <em>metaphor</em>, or <em>neither</em>?<br>“${s}”`, options: ["Simile", "Metaphor", "Neither"], answer: a, why });
+        return [
+          kind("The baby’s cheeks were as soft as a peach.", "Simile", "It compares cheeks to a peach using <strong>as … as</strong>, so it is a simile."),
+          kind("My brother is a couch potato on weekends.", "Metaphor", "It says the brother <strong>is</strong> a couch potato — no <em>like</em> or <em>as</em> — so it is a metaphor."),
+          kind("The classroom was a zoo after recess.", "Metaphor", "The classroom <strong>was</strong> a zoo: a direct comparison with a be verb, so it is a metaphor."),
+          kind("Sally runs like the wind.", "Simile", "Sally’s running is compared to the wind using <strong>like</strong>, so it is a simile."),
+          kind("I like to eat noodles for lunch.", "Neither", "Here <em>like</em> means “enjoy.” Nothing is being compared, so it is neither."),
+          kind("Charles is a kind person.", "Neither", "This only describes Charles. He is not compared to an unlike thing, so it is neither."),
+          kind("Her voice was music to my ears.", "Metaphor", "Her voice <strong>was</strong> music — a direct comparison without like or as, so it is a metaphor."),
+          kind("The lake was a mirror in the morning light.", "Metaphor", "The lake <strong>was</strong> a mirror — no like or as, so it is a metaphor."),
+          kind("Grandpa’s hands felt as rough as sandpaper.", "Simile", "Hands are compared to sandpaper using <strong>as … as</strong>, so it is a simile."),
+          kind("The thunder roared like a lion.", "Simile", "Thunder is compared to a lion using <strong>like</strong>, so it is a simile."),
+          kind("Our dog is three years old.", "Neither", "This is just a fact about the dog. Nothing is compared, so it is neither."),
+          kind("The stars were diamonds in the night sky.", "Metaphor", "The stars <strong>were</strong> diamonds — a direct comparison, so it is a metaphor."),
+          kind("Rachel’s hands felt as cold as ice.", "Simile", "Hands are compared to ice using <strong>as … as</strong>, so it is a simile."),
+          kind("Time is money.", "Metaphor", "Time <strong>is</strong> money — something is something else, so it is a metaphor."),
+          kind("The puppy slept like a log.", "Simile", "The puppy’s sleeping is compared to a log using <strong>like</strong>, so it is a simile."),
+
+          { prompt: "What two things are being compared?<br>“The sparkling water of the lake glistened like sequins.”", options: ["the water and sequins", "the lake and the sun", "sequins and a dress", "the water and the sky"], answer: "the water and sequins", why: "The sparkling <strong>water</strong> is compared to <strong>sequins</strong> using <em>like</em>." },
+          { prompt: "What two things are being compared?<br>“The students charged up the stairs like a herd of elephants.”", options: ["the students and a herd of elephants", "the stairs and elephants", "the students and the stairs", "the school and a zoo"], answer: "the students and a herd of elephants", why: "The <strong>students</strong> are compared to <strong>a herd of elephants</strong> — loud and heavy on the stairs." },
+          { prompt: "What two things are being compared?<br>“The beach’s white sand felt as hot as a skillet.”", options: ["the sand and a skillet", "the beach and the sun", "the sand and the ocean", "a skillet and a stove"], answer: "the sand and a skillet", why: "The hot <strong>sand</strong> is compared to <strong>a skillet</strong> (a frying pan) using <em>as … as</em>." },
+          { prompt: "What two things are being compared?<br>“The lion’s roar was as loud and frightening as thunder.”", options: ["the lion’s roar and thunder", "the lion and a storm", "the lion and a cat", "thunder and lightning"], answer: "the lion’s roar and thunder", why: "The lion’s <strong>roar</strong> is compared to <strong>thunder</strong> — both are loud and frightening." },
+          { prompt: "What two things are being compared?<br>“As soon as they arrived at the park, the children scattered like ants.”", options: ["the children and ants", "the park and an anthill", "the children and the park", "ants and bees"], answer: "the children and ants", why: "The <strong>children</strong> are compared to <strong>ants</strong> running off in every direction." },
+          { prompt: "What two things are being compared?<br>“Beth has brown eyes and hair as dark as the midnight sky.”", options: ["Beth’s hair and the midnight sky", "Beth and the moon", "Beth’s eyes and the stars", "the night and the day"], answer: "Beth’s hair and the midnight sky", why: "Beth’s dark <strong>hair</strong> is compared to <strong>the midnight sky</strong> using <em>as … as</em>." },
+          { prompt: "What two things are being compared?<br>“Andrew’s room smelled like the inside of an old lunch box.”", options: ["the smell of Andrew’s room and an old lunch box", "Andrew and his lunch", "Andrew’s room and a kitchen", "a lunch box and a backpack"], answer: "the smell of Andrew’s room and an old lunch box", why: "The <strong>smell</strong> of the room is compared to <strong>the inside of an old lunch box</strong>." },
+          { prompt: "What two things are being compared?<br>“Peter is a shining star in our classroom.”", options: ["Peter and a shining star", "the classroom and the sky", "Peter and his teacher", "a star and the sun"], answer: "Peter and a shining star", why: "This metaphor says <strong>Peter</strong> is <strong>a shining star</strong> — he does better than anyone else." },
+          { prompt: "What two things are being compared?<br>“Life is a rollercoaster.”", options: ["life and a rollercoaster", "a park and a rollercoaster", "life and a game", "a ride and a car"], answer: "life and a rollercoaster", why: "<strong>Life</strong> is compared to <strong>a rollercoaster</strong> — it has ups and downs." },
+
+          { prompt: "Complete the common simile:<br>“Dad keeps his toolbox as clean as a ________.”", options: ["whistle", "ghost", "silk", "molasses"], answer: "whistle", why: "<strong>As clean as a whistle</strong> means very clean." },
+          { prompt: "Complete the common simile:<br>“While watching the scary movie, Ken’s face was as white as a ________.”", options: ["ghost", "whistle", "leather", "molasses"], answer: "ghost", why: "<strong>As white as a ghost</strong> means very pale, often from fear." },
+          { prompt: "Complete the common simile:<br>“The little girl’s hair is as smooth as ________.”", options: ["silk", "leather", "a ghost", "molasses"], answer: "silk", why: "<strong>As smooth as silk</strong> means very smooth and soft." },
+          { prompt: "Complete the common simile:<br>“Mom’s pork roast was as tough as ________.”", options: ["leather", "silk", "a whistle", "a ghost"], answer: "leather", why: "<strong>As tough as leather</strong> means very hard to chew." },
+          { prompt: "Complete the common simile:<br>“The school day passed as slowly as ________.”", options: ["molasses", "silk", "a whistle", "leather"], answer: "molasses", why: "Molasses is a thick syrup that pours very slowly, so <strong>as slow as molasses</strong> means very slow." },
+          { prompt: "Which word best completes the simile?<br>“Grandpa’s old car is as slow as a ________.”", options: ["snail", "rocket", "cheetah", "jet"], answer: "snail", why: "A snail is famous for being slow. A rocket, cheetah and jet are all fast." },
+          { prompt: "Which word best completes the simile?<br>“Jeremy and Mike are as brave as ________.”", options: ["lions", "mice", "feathers", "clouds"], answer: "lions", why: "Lions are known for being brave and strong, so <strong>as brave as lions</strong> makes sense." },
+
+          { prompt: "What does this simile mean?<br>“Sally runs like the wind.”", options: ["Sally runs really fast.", "Sally runs on windy days.", "Sally is afraid of the wind.", "Sally runs very slowly."], answer: "Sally runs really fast.", why: "The wind moves quickly, so running like the wind means running very fast." },
+          { prompt: "What does this metaphor mean?<br>“I am a fierce lion.”", options: ["I am strong and tough.", "I live at the zoo.", "I have yellow hair.", "I am scared of lions."], answer: "I am strong and tough.", why: "A fierce lion is strong and tough. The speaker is saying they are strong and tough too." },
+          { prompt: "What does this metaphor mean?<br>“Scott was blue for months after his puppy died.”", options: ["Scott was sad for a long time.", "Scott’s face turned blue.", "Scott wore blue clothes.", "Scott was cold for months."], answer: "Scott was sad for a long time.", why: "In English, feeling <strong>blue</strong> means feeling sad." },
+          { prompt: "What does this metaphor mean?<br>“The information was music to Gracey’s ears.”", options: ["Gracey was glad to hear it.", "Gracey heard a song.", "Gracey’s ears hurt.", "The information was very loud."], answer: "Gracey was glad to hear it.", why: "Music is pleasant to hear, so news that is <strong>music to your ears</strong> is good news you are happy to hear." },
+          { prompt: "What does this metaphor mean?<br>“The classroom was a zoo.”", options: ["The classroom was noisy and wild.", "The class went to the zoo.", "There were animals in the classroom.", "The classroom was very quiet."], answer: "The classroom was noisy and wild.", why: "A zoo is full of loud, wild animals, so the classroom was loud and out of control." },
+          { prompt: "What does this metaphor mean?<br>“Time is money.”", options: ["Time is valuable, so wasting time is bad.", "You can buy time at a store.", "Clocks cost a lot of money.", "You get money every hour."], answer: "Time is valuable, so wasting time is bad.", why: "Money is valuable and shouldn’t be wasted — the metaphor says the same is true of time." },
+          { prompt: "What does this metaphor mean?<br>“America is a melting pot.”", options: ["People of many different races and cultures live together there.", "America is a very hot country.", "Americans cook a lot of soup.", "America is shaped like a pot."], answer: "People of many different races and cultures live together there.", why: "In a melting pot, many things are mixed together — like many different people living together in one country." },
+
+          { prompt: "Which sentence changes this simile into a <em>metaphor</em>?<br>“Susan ran as fast as a cheetah.”", options: ["Susan is a cheetah.", "Susan ran like a cheetah.", "Susan ran very fast.", "Susan likes cheetahs."], answer: "Susan is a cheetah.", why: "A metaphor takes out <em>like</em> and <em>as</em> and says Susan <strong>is</strong> a cheetah. “Ran like a cheetah” is still a simile." },
+          { prompt: "Which sentence rewrites this as a <em>metaphor</em>?<br>“She was stuck at home, unable to go anywhere.”", options: ["She was a prisoner in her own home.", "She was like a prisoner in her own home.", "She stayed at home all day.", "She was as bored as a prisoner."], answer: "She was a prisoner in her own home.", why: "Only this choice compares her to a prisoner <strong>without</strong> like or as. The <em>like</em> and <em>as … as</em> choices are similes." },
+          { prompt: "Which sentence improves “The man was sad.” with a <em>simile</em>?", options: ["The man was as sad as a little boy who had just dropped his ice cream cone.", "The man was very, very sad.", "The man was a sad man.", "The man felt sad today."], answer: "The man was as sad as a little boy who had just dropped his ice cream cone.", why: "This choice compares the man to a little boy using <strong>as … as</strong>, which creates a strong picture." },
+          { prompt: "Which sentence improves “Veronica was sleepy.” with a <em>simile</em>?", options: ["Veronica was as sleepy as a sloth.", "Veronica is a sloth.", "Veronica was very sleepy.", "Veronica went to sleep early."], answer: "Veronica was as sleepy as a sloth.", why: "It uses <strong>as … as</strong> to compare Veronica to a sloth. “Veronica is a sloth” is a metaphor, not a simile." },
+          { prompt: "Which sentence turns “Her baby is adorable.” into a <em>simile</em>?", options: ["Her baby is as adorable as a puppy.", "Her baby is a puppy.", "Her baby is very adorable.", "Her baby likes puppies."], answer: "Her baby is as adorable as a puppy.", why: "It compares the baby to a puppy using <strong>as … as</strong>." },
+          { prompt: "Which sentence turns “Our kitchen was messy.” into a <em>simile</em>?", options: ["Our kitchen was as messy as a pigsty.", "Our kitchen was a pigsty.", "Our kitchen was really messy.", "We cleaned our messy kitchen."], answer: "Our kitchen was as messy as a pigsty.", why: "It uses <strong>as … as</strong> to compare the kitchen to a pigsty. “Our kitchen was a pigsty” is a metaphor." },
+
+          { prompt: "A <strong>simile</strong> compares two unlike things using the words…", options: ["like or as", "is or are", "and or but", "a or the"], answer: "like or as", why: "Similes always use <strong>like</strong> or <strong>as</strong>." },
+          { prompt: "A <strong>metaphor</strong> compares two unlike things…", options: ["without using like or as", "using like or as", "using only adjectives", "using a sound word like Bzzz!"], answer: "without using like or as", why: "Metaphors do <strong>not</strong> use like or as — they say something <em>is</em> something else." },
+          { prompt: "Which words are usually used in metaphors?", options: ["be verbs: is, am, are, was, were", "like and as", "and, but, or", "Bzzz, Haha, Oink"], answer: "be verbs: is, am, are, was, were", why: "Metaphors usually use a <strong>be verb</strong> to say one thing is another." },
+          { prompt: "What is <strong>figurative language</strong>?", options: ["using words to make interesting comparisons so readers think of things in different ways", "words that are spelled the same but mean different things", "a list of spelling words", "writing that only tells facts"], answer: "using words to make interesting comparisons so readers think of things in different ways", why: "Figurative language describes something by comparing it to something else." },
+          { prompt: "Why do writers use similes and metaphors?", options: ["to create strong pictures in readers’ minds and keep them interested", "to make sentences shorter", "to list facts in order", "to show how words are spelled"], answer: "to create strong pictures in readers’ minds and keep them interested", why: "Similes and metaphors help readers <strong>picture</strong> the writing and stay engaged." },
+          { prompt: "Which sentence is an <strong>idiom</strong>?", options: ["It’s raining cats and dogs.", "The room is as hot as an oven.", "The room is an oven.", "The room is hot."], answer: "It’s raining cats and dogs.", why: "An idiom is a phrase whose meaning is different from its words. It means it is raining very hard." },
+          { prompt: "In “Charles is as kind as an angel,” what part of speech is <strong>kind</strong>?", options: ["adjective", "noun", "verb", "simile"], answer: "adjective", why: "<strong>Kind</strong> describes Charles (a noun), so it is an adjective." },
+          { prompt: "In “Sally runs like the wind,” which word is the <strong>verb</strong>?", options: ["runs", "Sally", "wind", "like"], answer: "runs", why: "<strong>Runs</strong> is the action word, so it is the verb. Sally and wind are nouns." },
+          { prompt: "“This room is as hot as an oven.” Which words tell you this is a <strong>simile</strong>?", options: ["as … as", "is", "room", "hot"], answer: "as … as", why: "The words <strong>as … as</strong> signal a simile." },
+          { prompt: "Which sentence is a <strong>metaphor</strong>?", options: ["The classroom was a zoo.", "The classroom was like a zoo.", "The classroom was as loud as a zoo.", "We visited the zoo with our class."], answer: "The classroom was a zoo.", why: "It compares the classroom to a zoo with <strong>was</strong> and no like or as. The others are similes or not a comparison." },
+          { prompt: "Which sentence is a <strong>simile</strong>?", options: ["He was as brave as a lion.", "He is a lion on the soccer field.", "He saw a lion at the zoo.", "He was very brave."], answer: "He was as brave as a lion.", why: "It compares him to a lion using <strong>as … as</strong>. “He is a lion” is a metaphor." }
+        ];
+      })(),
+    },
   };
 
   // =========================================================================
@@ -19521,9 +21579,9 @@
   // =========================================================================
   const subjects = [
     { id: "vocab", icon: "📖", name: "Vocabulary Workshop", status: "Units 1–18 ready", enabled: true },
-    { id: "reading", icon: "📚", name: "Reading", status: "Stories 1–6 · 7 Skills", enabled: true },
+    { id: "reading", icon: "📚", name: "Reading", status: "Stories 1–6 · 8 Skills", enabled: true },
     { id: "math", icon: "🔢", name: "Math", status: "Chapters 1–3 ready", enabled: true },
-    { id: "grammar", icon: "✏️", name: "ENG Grammar", status: "Units 1–2 ready", enabled: true },
+    { id: "grammar", icon: "✏️", name: "ENG Grammar", status: "Units 1–3 ready", enabled: true },
     { id: "social", icon: "🌍", name: "Social Studies", status: "Chapters 1 & 4 ready", enabled: true },
     { id: "science", icon: "🔬", name: "Science", status: "Topics 1–2 ready", enabled: true },
     { id: "guoyu", icon: "國", name: "國語", status: "Lessons 1–6 set up", enabled: true },
@@ -19549,7 +21607,7 @@
   function M() { return MATH_CHAPTERS[currentChapter]; }
 
   const grammarUnits = Object.keys(GRAMMAR_UNITS).map((id, i) => ({
-    id, icon: String(i + 1), name: GRAMMAR_UNITS[id].name,
+    id, icon: GRAMMAR_UNITS[id].icon || String(i + 1), name: GRAMMAR_UNITS[id].name,
     status: GRAMMAR_UNITS[id].quizBank.length ? GRAMMAR_UNITS[id].quizBank.length + " questions ready" : "Coming soon",
     enabled: true,
   }));
@@ -25255,9 +27313,50 @@
     document.getElementById("rdmain-" + tab).style.display = "block";
   }
 
+  function skillFileHtml(sk) {
+    const dir = sk.fileDir || "Quiz";
+    return sk.files.map((f, i) => {
+      const href = dir.split("/").map(encodeURIComponent).join("/") + "/" + encodeURIComponent(f);
+      const label = (sk.fileLabels && sk.fileLabels[i]) || f.replace(/^G4-1\s*/, "").replace(/\.pdf$/i, "");
+      return `<div class="worksheet-embed">
+        <h4>📄 ${label}</h4>
+        <a class="print-btn" href="${href}" download>⬇ Download</a>
+        <a class="print-btn" href="${href}" target="_blank">👀 Open / Print</a>
+      </div>`;
+    }).join("");
+  }
+
+  let currentSkill = null;
+  const SKILL_QUIZ_SIZE = 25;
+  const SK = () => READING_SKILLS[currentSkill];
+
+  function openSkillLesson(id) {
+    currentSkill = id;
+    const sk = SK();
+    document.getElementById("skillObjectives").innerHTML =
+      `<h4>🎯 Learning goals</h4><p>By the end of this lesson, I can:</p><ul>${sk.objectives.map(o => `<li>${o}</li>`).join("")}</ul>`;
+    document.getElementById("skillLessonCards").innerHTML = novelCardsHtml(sk.lesson);
+    document.getElementById("skillLessonFiles").innerHTML = skillFileHtml(sk);
+    showSkillTab("lesson");
+    showScreen("screen-skilllesson", "Reading Skills — " + sk.name);
+  }
+
+  function showSkillTab(tab) {
+    document.querySelectorAll("[data-skl-tab]").forEach(b => b.classList.toggle("active", b.dataset.sklTab === tab));
+    document.querySelectorAll(".skl-tab").forEach(el => el.style.display = "none");
+    document.getElementById("skl-" + tab).style.display = "block";
+    if (tab === "quiz") renderSkillQuiz();
+  }
+
+  function renderSkillQuiz() {
+    document.getElementById("skillQuizTitle").textContent = SK().name + " — Quiz (" + Math.min(SKILL_QUIZ_SIZE, SK().quizBank.length) + " questions, new set each time)";
+    renderMCQ("skillQuizQs", "skillQuiz", shuffle(SK().quizBank).slice(0, SKILL_QUIZ_SIZE));
+  }
+
   function openSkill(skill) {
     const sk = READING_SKILLS[skill.id];
     navStack.push({ id: "screen-reading", title: "Reading" });
+    if (sk.lesson) { openSkillLesson(skill.id); return; }
     document.getElementById("skillFiles").innerHTML = sk.files.map(f => {
       const href = "Quiz/" + encodeURIComponent(f);
       const label = f.replace(/^G4-1\s*/, "").replace(/\.pdf$/i, "");
@@ -25358,12 +27457,13 @@
 
   // ---- Multi-select picker (Reading / Math / Grammar / Social / Science / Novel) ----
   // Tick several stories / chapters / lessons to print one combined quiz.
-  const PRINT_PICK_LABELS = { reading: "Stories:", math: "Chapters:", grammar: "Units:", social: "Lessons:", science: "Lessons:", novel: "Novels:" };
-  const SECTION_NAMES = { reading: "Reading", math: "Math", grammar: "ENG Grammar", social: "Social Studies", science: "Science", novel: "Core Novel" };
+  const PRINT_PICK_LABELS = { readingskills: "Skills:", reading: "Stories:", math: "Chapters:", grammar: "Units:", social: "Lessons:", science: "Lessons:", novel: "Novels:" };
+  const SECTION_NAMES = { readingskills: "Reading Skills", reading: "Reading", math: "Math", grammar: "ENG Grammar", social: "Social Studies", science: "Science", novel: "Core Novel" };
 
   function printPickItems(sec) {
     const flat = (obj) => Object.keys(obj).map(id => ({ key: id, group: "", label: obj[id].name, bank: obj[id].quizBank || [] }));
     if (sec === "reading") return flat(STORIES);
+    if (sec === "readingskills") return flat(Object.fromEntries(Object.entries(READING_SKILLS).filter(([k, v]) => v.quizBank)));
     if (sec === "math") return flat(MATH_CHAPTERS);
     if (sec === "grammar") return flat(GRAMMAR_UNITS);
     if (sec === "novel") return flat(NOVELS);
@@ -25660,6 +27760,7 @@
       else if (setId === "guoyuUnitQuiz") sectionInfo = { unitName: GY().name, section: "國語" };
       else if (setId === "wenziQuiz") sectionInfo = { unitName: "文字大不同（第一課～第六課）", section: "國語" };
       else if (setId === "novelQuiz") sectionInfo = { unitName: NV().name, section: "Core Novel" };
+      else if (setId === "skillQuiz") sectionInfo = { unitName: "Skills — " + SK().name, section: "Reading" };
       else if (setId === "mathReview") sectionInfo = { unitName: "Overall Quiz: Chapters 1 & 2", section: "Math" };
       else if (setId === "scienceReview") sectionInfo = { unitName: "Overall Quiz: Topics 1 & 2", section: "Science" };
       else if (setId === "socialReview") sectionInfo = { unitName: "Overall Quiz: Chapters 1 & 4", section: "Social Studies" };
@@ -26297,7 +28398,7 @@
     status: "30-question mixed quiz", enabled: true }], openReadingReview);
   renderGrid("skillGrid", Object.keys(READING_SKILLS).map(id => ({
     id, icon: READING_SKILLS[id].icon, name: READING_SKILLS[id].name,
-    status: READING_SKILLS[id].files.length ? READING_SKILLS[id].files.length + " worksheet" + (READING_SKILLS[id].files.length > 1 ? "s" : "") : "Coming soon",
+    status: READING_SKILLS[id].lesson ? "Lesson · Quiz · Worksheets" : READING_SKILLS[id].files.length ? READING_SKILLS[id].files.length + " worksheet" + (READING_SKILLS[id].files.length > 1 ? "s" : "") : "Coming soon",
     enabled: true,
   })), openSkill);
   renderGrid("chapterGrid", chapters, openChapter);
