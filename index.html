@@ -191,6 +191,15 @@
   .opt-btn.wrong { background: #f7e3e3; border-color: #b04a4a; }
   .opt-btn:disabled { cursor: default; }
   .opt-btn .letter { font-weight: 700; color: var(--accent-blue); margin-right: 6px; }
+  .fix-para { font-size: 1.12rem; line-height: 2.5; }
+  .fix-word { font: inherit; color: inherit; background: none; border: 0; border-bottom: 2px dotted transparent; border-radius: 4px; padding: 1px 2px; margin: 0; cursor: pointer; }
+  .fix-word:hover, .fix-word:focus-visible { background: #f3e4d8; }
+  .fix-word.edited { background: #e6eef6; border-bottom-color: var(--accent-blue); }
+  .fix-word.ok { background: #e2f0e2; border-bottom-color: var(--accent-green); cursor: default; }
+  .fix-word.no { background: #f7e3e3; border-bottom-color: #b04a4a; }
+  .fix-word s { color: var(--muted); margin-right: 5px; font-weight: 400; }
+  .fix-word b { font-weight: 700; }
+  .fix-input { font: inherit; width: 8.5em; max-width: 60vw; padding: 1px 6px; border: 2px solid var(--primary); border-radius: 6px; line-height: 1.4; }
   .feedback { display: none; margin-top: 10px; padding: 10px 12px; border-radius: 8px; font-size: 0.88rem; line-height: 1.45; }
   .feedback.ok { display: block; background: #e2f0e2; border: 1px solid var(--accent-green); }
   .feedback.no { display: block; background: #f7e3e3; border: 1px solid #b04a4a; }
@@ -349,6 +358,7 @@
         <select id="printSection" onchange="updatePrintFields()">
           <option value="vocab">Vocabulary Workshop</option>
           <option value="vocabreview">Vocabulary Workshop — Review (Units 1–4)</option>
+          <option value="vocabreview2">Vocabulary Workshop — Mixed Review (Units 5–9)</option>
           <option value="reading">Reading</option>
           <option value="readingreview">Reading — Review (Stories 1–5)</option>
           <option value="readingskills">Reading — Skills (Similes and Metaphors)</option>
@@ -356,6 +366,7 @@
           <option value="mathreview">Math — Overall Quiz (Chapters 1 &amp; 2)</option>
           <option value="grammar">ENG Grammar</option>
           <option value="grammarreview">ENG Grammar — Mixed Review (Units 1–2)</option>
+          <option value="grammarreview2">ENG Grammar — Mixed Review (Unit 2 (Lessons 6–7) &amp; Unit 3)</option>
           <option value="social">Social Studies</option>
           <option value="socialreview">Social Studies — Overall Quiz (Chapters 1 &amp; 4)</option>
           <option value="science">Science</option>
@@ -425,6 +436,12 @@
         <label><input type="checkbox" id="rv-def" checked onchange="updatePrintCount()"> Word Meanings</label>
       </div>
       <div id="printReadingReviewTypesField" style="display:none"></div>
+      <div class="print-field" id="printFixField" style="display:none">
+        <span>Include:</span>
+        <label><input type="checkbox" id="gr2-para" checked> Fix the Paragraph</label>
+        <select id="gr2-which" aria-label="Which paragraph to print"></select>
+        <label><input type="checkbox" id="gr2-quiz" checked onchange="updatePrintFields()"> Mixed Review Quiz</label>
+      </div>
       <div class="print-field" id="printCountField" style="display:none">
         <span># of Questions:</span>
         <select id="printCount">
@@ -466,6 +483,20 @@
         <h3 id="reviewQuizTitle">Mixed Review</h3>
         <div id="vocabReviewQs"></div>
       </div>
+    </div>
+  </section>
+
+  <!-- VOCABULARY WORKSHOP: MIXED REVIEW (Units 5-9) -->
+  <section class="screen" id="screen-vocabreview2">
+    <p class="intro">30 questions mixed from Units 5–9: fill in the blank, synonyms, antonyms, and word meanings. Every visit gives a fresh random set.</p>
+    <div class="set-controls">
+      <span class="score-pill" id="vocabReview2-score"></span>
+      <button class="print-btn" onclick="startVocabReview2()">🔄 New set</button>
+      <button class="print-btn" onclick="printVocabReview2Shortcut()">🖨 Print a review worksheet</button>
+    </div>
+    <div class="practice-block">
+      <h3>Units 5–9 — Mixed Review Quiz</h3>
+      <div id="vocabReview2Qs"></div>
     </div>
   </section>
 
@@ -711,6 +742,34 @@
     <div class="practice-block">
       <h3>Units 1–2 — Mixed Review Quiz</h3>
       <div id="grammarReviewQs"></div>
+    </div>
+  </section>
+
+  <!-- ENG GRAMMAR: MIXED REVIEW QUIZ 2 (Unit 2 Lessons 6-7 + Unit 3) -->
+  <section class="screen" id="screen-grammarreview2">
+    <p class="intro">First fix the paragraph, then try the quiz: 30 questions mixed from Unit 2 (Lessons 6–7: Possessive Nouns) and Unit 3 (Verbs). Every visit gives a fresh random set.</p>
+    <div class="practice-block">
+      <h3>✏️ Part 1: Fix the Paragraph</h3>
+      <p class="intro">Every visit gives a new paragraph with <strong>10 mistakes</strong> in possessive nouns and verbs. Tap a word that is wrong and type it correctly. Then press <strong>Check my corrections</strong>.</p>
+      <h4 id="fixTitle" style="margin:14px 0 4px;font-size:1.1rem"></h4>
+      <div class="fix-para" id="fixPara"></div>
+      <div class="set-controls" style="margin-top:14px">
+        <span class="score-pill" id="fixScore"></span>
+        <button class="print-btn" onclick="checkFixPara()">✅ Check my corrections</button>
+        <button class="print-btn" onclick="showFixAnswers()">👀 Show answers</button>
+        <button class="print-btn" onclick="startFixPara()">↩️ Start over</button>
+        <button class="print-btn" onclick="newFixPara()">🔄 New paragraph</button>
+      </div>
+      <div id="fixFeedback" aria-live="polite"></div>
+    </div>
+    <div class="set-controls">
+      <span class="score-pill" id="grammarReview2-score"></span>
+      <button class="print-btn" onclick="startGrammarReview2()">🔄 New set</button>
+      <button class="print-btn" onclick="printGrammarReview2Shortcut()">🖨 Print a review worksheet</button>
+    </div>
+    <div class="practice-block">
+      <h3>📝 Part 2: Unit 2 (Lessons 6–7) &amp; Unit 3 — Mixed Review Quiz</h3>
+      <div id="grammarReview2Qs"></div>
     </div>
   </section>
 
@@ -32594,7 +32653,8 @@
     document.getElementById("printReadingReviewTypesField").style.display = sec === "readingreview" ? "flex" : "none";
     document.getElementById("printShengziField").style.display = sec === "shengzi" ? "flex" : "none";
     document.getElementById("printWenziField").style.display = sec === "wenzi" ? "flex" : "none";
-    document.getElementById("printCountField").style.display = sec === "shengzi" ? "none" : "flex";
+    document.getElementById("printCountField").style.display = sec === "shengzi" || (sec === "grammarreview2" && !document.getElementById("gr2-quiz").checked) ? "none" : "flex";
+    document.getElementById("printFixField").style.display = sec === "grammarreview2" ? "flex" : "none";
     updatePrintCount();
   }
 
@@ -32607,10 +32667,12 @@
       if (sec === "chengyu") return chengyuPrintBank(val("printChengyuRound"));
       if (sec === "vocab") return vocabPrintSelection().types.flatMap(t => t.bank);
       if (sec === "vocabreview") return reviewPrintSelection().types.flatMap(t => t.bank);
+      if (sec === "vocabreview2") return vocabReview2PrintSelection().types.flatMap(t => t.bank);
       if (sec === "mathreview") return mathReviewPrintSelection().types.flatMap(t => t.bank);
       if (sec === "sciencereview") return scienceReviewPrintSelection().types.flatMap(t => t.bank);
       if (sec === "socialreview") return socialReviewPrintSelection().types.flatMap(t => t.bank);
       if (sec === "grammarreview") return grammarReviewPrintSelection().types.flatMap(t => t.bank);
+      if (sec === "grammarreview2") return grammarReview2PrintSelection().types.flatMap(t => t.bank);
       if (sec === "readingreview") return readingReviewPrintSelection().types.flatMap(t => t.bank);
       if (sec === "wenzi") return val("printWenziRound") === "all" ? wenziAllQuestions() : WENZI[val("printWenziRound")];
     } catch (e) {}
@@ -32938,8 +33000,10 @@
       else if (setId === "scienceReview") sectionInfo = { unitName: "Overall Quiz: Topics 1 & 2", section: "Science" };
       else if (setId === "socialReview") sectionInfo = { unitName: "Overall Quiz: Chapters 1 & 4", section: "Social Studies" };
       else if (setId === "grammarReview") sectionInfo = { unitName: "Mixed Review: Units 1–2", section: "ENG Grammar" };
+      else if (setId === "grammarReview2") sectionInfo = { unitName: "Mixed Review: Unit 2 (Lessons 6–7) & Unit 3", section: "ENG Grammar" };
       else if (setId === "readingReview") sectionInfo = { unitName: "Review: Stories 1–5", section: "Reading" };
       else if (setId === "vocabReview") sectionInfo = { unitName: "Review: Units 1–4", section: "Vocabulary Workshop" };
+      else if (setId === "vocabReview2") sectionInfo = { unitName: "Mixed Review: Units 5–9", section: "Vocabulary Workshop" };
       else sectionInfo = { unitName: U().name };
       mcqInfo[key] = Object.assign(
         { letter: LETTERS[q.correctIdx], answer: q.answer, why: q.why, set: setId, prompt: q.prompt },
@@ -33190,6 +33254,90 @@
   }
 
   // =========================================================================
+  // VOCABULARY WORKSHOP: MIXED REVIEW (Units 5-9)
+  // =========================================================================
+  const VR2_UNITS = ["unit5", "unit6", "unit7", "unit8", "unit9"];
+  // Words close enough in meaning or use that both could fit one question,
+  // so they are never offered as choices together
+  const VR2_CONFUSABLE = [
+    "constant eternal", "constant survive", "constant slight", "constant tidy", "constant content", "slight tidy", "slight noble", "noble tidy",
+    "noble gallant", "noble worthy", "worthy sensible", "sensible alert", "humid lukewarm", "collide penetrate", "collide lash",
+    "epidemic disaster", "feeble weary", "accurate elementary", "establish pioneer", "establish oppose", "establish digest", "oppose pioneer", "oppose digest",
+    "reserve ration", "reserve provision", "ration provision", "nourish provision", "weary awkward", "weary lukewarm", "awkward lukewarm",
+    "awkward gallant", "gallant plentiful", "gallant scholar", "gallant volunteer", "scholar volunteer",
+    "convict enclose", "convict discipline", "convict dungeon", "enclose dungeon", "earnest uneasy",
+  ].map(p => p.split(" "));
+  const vr2Clash = (a, b) => VR2_CONFUSABLE.some(p => p.includes(a) && p.includes(b));
+  const vr2Others = (word, pool, n) => shuffle(pool.filter(w => w !== word && !vr2Clash(w, word))).slice(0, n);
+  const vr2Words = () => VR2_UNITS.flatMap(u => UNITS[u].words.map(w => ({ ...w, unitId: u, unitName: UNITS[u].name })));
+
+  // Each maker returns every question of one type for one word
+  const VR2_MAKERS = {
+    fill: w => {
+      const pool = UNITS[w.unitId].words.map(x => x.word);
+      return UNITS[w.unitId].fillBlank.filter(q => q.answer === w.word).map(q => {
+        const options = [w.word, ...vr2Others(w.word, pool, 2)];
+        return { prompt: q.text.replace("___", "<strong>______</strong>"), options, answer: w.word, why: autoWhy(w.unitId, { options, answer: w.word }) };
+      });
+    },
+    syn: w => vr2Pairs(w, true),
+    ant: w => vr2Pairs(w, false),
+    def: w => {
+      const all = vr2Words(), names = vr2Others(w.word, all.map(x => x.word), 3);
+      const others = names.map(n => all.find(x => x.word === n));
+      return [{
+        prompt: `Which word means <strong>&ldquo;${w.short}&rdquo;</strong>?`,
+        options: [w.word, ...names], answer: w.word,
+        why: `<strong>${w.word}</strong> (${w.unitName}) means ${w.short}. ` + others.map(o => `<em>${o.word}</em> means ${o.short}`).join("; ") + ".",
+      }, {
+        prompt: `What does <strong>${w.word}</strong> mean?`,
+        options: [w.short, ...others.map(o => o.short)], answer: w.short,
+        why: `<strong>${w.word}</strong> (${w.unitName}) means ${w.short}. Example: ${w.example}`,
+      }];
+    },
+  };
+  function vr2Pairs(w, isSyn) {
+    const sd = shortDefOf(w.unitId), pool = UNITS[w.unitId].words.map(x => x.word);
+    return (UNITS[w.unitId][isSyn ? "synPairs" : "antPairs"][w.word] || []).flatMap(phrase => {
+      const o = vr2Others(w.word, pool, 2);
+      return [isSyn ? genForwardSyn(w.unitId, w.word, phrase) : genForwardAnt(w.unitId, w.word, phrase), {
+        prompt: `Which vocabulary word ${isSyn ? "means the same as" : "is the <em>opposite</em> of"} <strong>&ldquo;${phrase}&rdquo;</strong>?`,
+        options: [w.word, ...o], answer: w.word,
+        why: `<strong>${w.word}</strong> means ${sd[w.word]}. <em>${o[0]}</em> means ${sd[o[0]]}, and <em>${o[1]}</em> means ${sd[o[1]]}, so they don't fit.`,
+      }];
+    });
+  }
+
+  // 30 questions: 6 different words from each unit, spread over the four question types
+  function buildVocabMixed2() {
+    const words = shuffle(VR2_UNITS.flatMap(u => shuffle(vr2Words().filter(w => w.unitId === u)).slice(0, REVIEW_SIZE / VR2_UNITS.length)));
+    const one = (type, w) => shuffle(VR2_MAKERS[type](w))[0];
+    const ant = words.filter(w => UNITS[w.unitId].antPairs[w.word]).slice(0, 7);
+    const rest = words.filter(w => !ant.includes(w));
+    return [...ant.map(w => one("ant", w)),
+      ...rest.map((w, i) => one(i < 8 ? "fill" : i < 16 ? "syn" : "def", w))];
+  }
+  function openVocabReview2() {
+    navStack.push({ id: "screen-vocab", title: "Vocabulary Workshop" });
+    startVocabReview2();
+    showScreen("screen-vocabreview2", "Vocabulary Workshop — Mixed Review: Units 5–9");
+  }
+  function startVocabReview2() {
+    renderMCQ("vocabReview2Qs", "vocabReview2", buildVocabMixed2());
+  }
+  // Print: every fill-in sentence, plus one synonym, antonym, and meaning question per word
+  function vocabReview2PrintSelection() {
+    const bank = vr2Words().flatMap(w => [...VR2_MAKERS.fill(w),
+      ...["syn", "ant", "def"].flatMap(t => shuffle(VR2_MAKERS[t](w)).slice(0, 1))]);
+    return { unitIds: VR2_UNITS, types: [{ title: "Mixed Review Quiz", bank }] };
+  }
+  function printVocabReview2Shortcut() {
+    openPrintScreen();
+    document.getElementById("printSection").value = "vocabreview2";
+    updatePrintFields();
+  }
+
+  // =========================================================================
   // READING: REVIEW QUIZ (Stories 1-5)
   // =========================================================================
   const RR_STORIES = ["story1", "story2", "story3", "story4", "story5"];
@@ -33268,6 +33416,200 @@
   function printGrammarReviewShortcut() {
     openPrintScreen();
     document.getElementById("printSection").value = "grammarreview";
+    updatePrintFields();
+  }
+
+  // =========================================================================
+  // ENG GRAMMAR: MIXED REVIEW QUIZ 2 (Unit 2 Lessons 6-7 + Unit 3)
+  // =========================================================================
+  // How many of the 30 questions come from each unit (Unit 3 has more lessons)
+  const GR2_MIX = { unit2b: 10, unit3: 20 };
+  function buildGrammarMixed2() {
+    return Object.keys(GR2_MIX).flatMap(id => shuffle(GRAMMAR_UNITS[id].quizBank).slice(0, GR2_MIX[id]));
+  }
+  function openGrammarReview2() {
+    navStack.push({ id: "screen-grammar", title: "ENG Grammar" });
+    newFixPara();
+    startGrammarReview2();
+    showScreen("screen-grammarreview2", "ENG Grammar — Mixed Review: Unit 2 (Lessons 6–7) & Unit 3");
+  }
+  function startGrammarReview2() {
+    renderMCQ("grammarReview2Qs", "grammarReview2", buildGrammarMixed2());
+  }
+  function grammarReview2PrintSelection() {
+    const ids = Object.keys(GR2_MIX);
+    return { unitIds: ids, types: [{ title: "Mixed Review Quiz", bank: ids.flatMap(id => GRAMMAR_UNITS[id].quizBank) }] };
+  }
+
+  // ---- Fix the Paragraph ----
+  // To add a story, copy one below. Each mistake is written {wrong|right|rule|detail}.
+  // Put a / between two accepted answers. The rules are listed in FIX_RULES.
+  const FIX_RULES = {
+    S: ["Unit 2 Lesson 6", d => `There is one owner: ${d}. For a singular noun, add 's.`],
+    P: ["Unit 2 Lesson 7", d => `There is more than one owner. The plural noun ${d} ends in s, so add only an apostrophe.`],
+    I: ["Unit 2 Lesson 7", d => `The word ${d} is already plural and does not end in s, so add 's.`],
+    B: ["Unit 3 Lesson 9", d => `The subject is “${d}”, so use were.`],
+    D: ["Unit 3 Lesson 6", d => `The verb ${d} ends with a single vowel and a consonant, so double the consonant and add -ed.`],
+    Y: ["Unit 3 Lesson 6", d => `The verb ${d} ends with a consonant + y, so change the y to i and add -ed.`],
+    E: ["Unit 3 Lesson 6", d => `The verb ${d} ends with e, so drop the e and add -ed.`],
+    N: ["Unit 3 Lesson 10", (d, right) => `The apostrophe takes the place of the o in not: ${d} → ${right}.`],
+    R: ["Unit 3 Lesson 8", (d, right) => `The verb ${d} is irregular. After the helping verb had, use ${right}.`],
+    H: ["Unit 3 Lesson 7", d => `The subject “${d}” is singular, so use has.`],
+    C: ["Unit 3 Lesson 5", d => `The verb ${d.split(",")[0]} ends with ${d.split(",")[1]}, so add -es.`],
+    Z: ["Unit 3 Lesson 5", d => `The verb ${d} ends with a consonant + y, so change the y to i and add -es.`],
+  };
+  const FIX_STORIES = [
+    { title: "The Pet Show", text: "Last Saturday, our school had a pet show. My friend {Amys|Amy's|S|Amy} puppy wore a tiny blue hat. The two {judge's|judges'|P|judges} table stood near the gate, and the {childrens'|children's|I|children} pets waited in a long line. All the dogs {was|were|B|all the dogs} very noisy! Suddenly, one nervous rabbit {hoped|hopped|D|hop} right over the fence. Its owner {hurryed|hurried|Y|hurry} after it, but he {did'nt|didn't|N|did not} catch it. Then we heard a loud crunch. A hungry goat had {ate|eaten|R|eat} the first-place ribbon! My sister {have|has/had|H|my sister} entered this show three times, and she always {brushs|brushes|C|brush,sh} her cat's fur first. This year her cat won, but there was no ribbon left to give!" },
+    { title: "The School Play", text: "Last Friday, our class put on a play about a lost dragon. Mrs. {Greens|Green's|S|Mrs. Green} voice was calm, but my hands were shaking. The three {actor's|actors'|P|actors} costumes hung behind the curtain, and the {womens'|women's|I|women} hats sat on a chair. The lights {was|were|B|the lights} very bright. I {steped|stepped|D|step} onto the stage and {tryed|tried|Y|try} to smile. At first, I {could'nt|couldn't|N|could not} remember my line! Then my friend Leo whispered it to me. By the end, the dragon had {sang|sung|R|sing} three silly songs. Leo {have|has/had|H|Leo} joined every play since first grade, and he always {teachs|teaches|C|teach,ch} me how to be brave." },
+    { title: "The Camping Trip", text: "Last summer, my family {planed|planned|D|plan} a camping trip in the mountains. We borrowed my uncle {Davids|David's|S|David} big green tent. My two {brother's|brothers'|P|brothers} backpacks {was|were|B|my two brothers' backpacks} so heavy that Dad {carryed|carried|Y|carry} them up the trail. On the first night, we {did'nt|didn't|N|did not} see any bears, but we found three {deers'|deer's|I|deer} tracks in the mud. By morning, a raccoon had {took|taken|R|take} our bread! My mother {have|has/had|H|my mother} packed extra food for every trip since then, and now she always {watchs|watches|C|watch,ch} the campsite carefully." },
+    { title: "The Big Game", text: "Yesterday, our team played its last baseball game. My cousin {Ninas|Nina's|S|Nina} glove was brand new. Both {coach's|coaches'|P|coaches} whistles blew, and the game started. In the first inning, the other team {scoreed|scored|E|score} two runs. We {was|were|B|we} worried, but we {were'nt|weren't|N|were not} ready to give up. Then Nina hit the ball over the {childrens|children's|I|children} heads in the front row! The fans {claped|clapped|D|clap} and shouted. By the last inning, Nina had {threw|thrown|R|throw} out three runners. Mr. Lin {have|has/had|H|Mr. Lin} helped us all year. He never gets angry when a player {misss|misses|C|miss,s} the ball." },
+    { title: "A Day at the Farm", text: "On Monday, we visited a farm near the river. First, we met a {cows|cow's|S|a cow} new calf. Its legs {was|were|B|its legs} long and thin. The five {pony's|ponies'|P|ponies} stalls smelled like fresh hay, and the {geeses'|geese's|I|geese} nests were full of eggs. A little lamb {triped|tripped|D|trip} over a bucket and {cryed|cried|Y|cry} for its mother. Luckily, the lamb {was'nt|wasn't|N|was not} hurt. By lunchtime, the farmer had {drove|driven|R|drive} us around the whole field. Mr. Wells {have|has/had|H|Mr. Wells} owned the farm for thirty years. Every morning, he {fixs|fixes|C|fix,x} the fences before breakfast." },
+    { title: "The Storm", text: "Last night, a big storm hit our town. My neighbor {Bens|Ben's|S|Ben} tree fell across the road. Two {family's|families'|P|families} cars {was|were|B|two families' cars} stuck behind it. Rain poured from the sky, and all the street lights {stoped|stopped|D|stop} working. I {could'nt|couldn't|N|could not} see anything! Some {mices'|mice's|I|mice} squeaks came from the attic, and my little sister {worryed|worried|Y|worry} all night. By midnight, the wind had {broke|broken|R|break} one of our windows. Dad {have|has/had|H|Dad} repaired it already. Now Mom {studys|studies|Z|study} the weather report every evening." },
+    { title: "The Space Museum", text: "Last week, our class went to the space museum. Our {guides|guide's|S|our guide} name was Ms. Rivera. She showed us two {astronaut's|astronauts'|P|astronauts} helmets in a glass case. Many {childrens'|children's|I|children} drawings of rockets {was|were|B|many children's drawings} on the wall. Then the room went dark, and we {grined|grinned|D|grin} at the stars above us. I {copyed|copied|Y|copy} the names of the planets into my notebook. Nobody wanted to leave, but we {had'nt|hadn't|N|had not} eaten lunch yet. By two o'clock, my friends had {grew|grown|R|grow} tired and hungry. Ms. Rivera {have|has/had|H|Ms. Rivera} worked at the museum for ten years. She still {wishs|wishes|C|wish,sh} she could fly to Mars!" },
+    { title: "Grandma's Birthday", text: "Yesterday was my grandma's birthday. Aunt {Roses|Rose's|S|Aunt Rose} kitchen was a mess! We {bakeed|baked|E|bake} a huge chocolate cake. My two {cousin's|cousins'|P|cousins} job was to add the strawberries. The strawberries {was|were|B|the strawberries} sweet and red. My little brother {sliped|slipped|D|slip} on some flour, but luckily he {did'nt|didn't|N|did not} drop the cake. Soon we heard the {womens'|women's|I|women} voices singing in the hall. Grandma had {wore|worn|R|wear} her best red dress. She {have|has/had|H|she} celebrated with us every year. She always {kisss|kisses|C|kiss,s} everyone before she cuts the cake." },
+    { title: "At the Beach", text: "Last July, we spent a day at the beach. My friend {Toms|Tom's|S|Tom} kite flew high above the waves. The three {lifeguard's|lifeguards'|P|lifeguards} chairs stood in a row. Tom and I {was|were|B|Tom and I} excited to swim, but the water {was'nt|wasn't|N|was not} warm. A crab {grabed|grabbed|D|grab} my sandal and {scurryed|scurried|Y|scurry} under a rock! We also counted many {fishermens'|fishermen's|I|fishermen} boats near the shore. By sunset, the tide had {came|come|R|come} in and washed away our sandcastle. My mother {have|has/had|H|my mother} saved a shell from every trip. She {polishs|polishes|C|polish,sh} each one and puts it on a shelf." },
+    { title: "The Missing Cat", text: "This morning, my {cats|cat's|S|my cat} food bowl was full, but the cat was missing! I looked behind my two {sister's|sisters'|P|sisters} desks. Some muddy footprints {was|were|B|some muddy footprints} on the floor. I {moveed|moved|E|move} the sofa, but I {could'nt|couldn't|N|could not} find her. Outside, two men were painting our fence. The {mens'|men's|I|men} ladder was next to a tree, and I {spoted|spotted|D|spot} my cat at the top! She had {began|begun|R|begin} to meow loudly. One painter climbed up and brought her down. My cat {have|has/had|H|my cat} climbed that tree many times, but she always {crys|cries|Z|cry} for help." },
+  ];
+  // Split each story into words and the spaces/punctuation between them
+  const FIX_SETS = FIX_STORIES.map(st => {
+    const errors = [];
+    const tokens = st.text.split(/(\{[^}]*\}|[A-Za-z][A-Za-z'-]*)/).filter(t => t !== "").map(t => {
+      if (t[0] !== "{") return { text: t, word: /^[A-Za-z]/.test(t), err: -1 };
+      const [wrong, right, rule, detail] = t.slice(1, -1).split("|");
+      const rights = right.split("/");
+      errors.push({ wrong, right: rights, skill: FIX_RULES[rule][0], why: FIX_RULES[rule][1](detail, rights[0]) });
+      return { text: wrong, word: true, err: errors.length - 1 };
+    });
+    return { title: st.title, tokens, errors };
+  });
+  let fixCur = 0, FIX_TOKENS = FIX_SETS[0].tokens, FIX_ERRORS = FIX_SETS[0].errors;
+  let fixState = null;
+  const fixClean = v => v.replace(/[\u2018\u2019\u02BC\u0060\u00B4]/g, "'").trim();
+  const fixEsc = v => v.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+  // Deal the stories like a deck of cards: no repeats until every story has been seen,
+  // even after the page is refreshed
+  let fixDeck = { left: [], last: -1 };
+  function newFixPara() {
+    try {
+      const d = JSON.parse(localStorage.getItem("g4hub-fixdeck"));
+      if (d && Array.isArray(d.left)) fixDeck = d;
+    } catch (e) {}
+    let left = fixDeck.left.filter(i => FIX_SETS[i]);
+    if (!left.length) {
+      left = shuffle(FIX_SETS.map((x, i) => i));
+      if (left[0] === fixDeck.last) left.push(left.shift());
+    }
+    fixCur = left.shift();
+    fixDeck = { left, last: fixCur };
+    try { localStorage.setItem("g4hub-fixdeck", JSON.stringify(fixDeck)); } catch (e) {}
+    FIX_TOKENS = FIX_SETS[fixCur].tokens;
+    FIX_ERRORS = FIX_SETS[fixCur].errors;
+    document.getElementById("fixTitle").textContent = FIX_SETS[fixCur].title;
+    startFixPara();
+  }
+
+  function startFixPara() {
+    fixState = { typed: {}, mark: {}, counted: {}, open: -1 };
+    document.getElementById("fixFeedback").innerHTML = "";
+    renderFixPara();
+  }
+  function renderFixPara() {
+    const st = fixState;
+    document.getElementById("fixPara").innerHTML = FIX_TOKENS.map((t, i) => {
+      // Keep punctuation on the same line as the word before it
+      if (!t.word) return t.text.replace(/^[^\s]+/, "");
+      const punct = ((FIX_TOKENS[i + 1] || { text: "" }).text.match(/^[^\sA-Za-z]+/) || [""])[0];
+      const keep = html => punct ? `<span style="white-space:nowrap">${html}${punct}</span>` : html;
+      if (st.open === i) return keep(`<input class="fix-input" id="fixInput" aria-label="Correct the word ${t.text}" value="${fixEsc(st.typed[i] || t.text)}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" onkeydown="if(event.key==='Enter')this.blur()" onblur="closeFixWord(${i}, this.value)">`);
+      const typed = st.typed[i], mark = st.mark[i];
+      return keep(`<button type="button" class="fix-word${mark ? " " + mark : typed ? " edited" : ""}" onclick="openFixWord(${i})">${typed ? `<s>${t.text}</s><b>${fixEsc(typed)}</b>` : t.text}</button>`);
+    }).join("");
+    const found = FIX_TOKENS.filter((t, i) => t.err >= 0 && st.mark[i] === "ok").length;
+    const edits = Object.keys(st.typed).length;
+    document.getElementById("fixScore").textContent = `Fixed: ${found}/${FIX_ERRORS.length} ✔  ·  Words changed: ${edits}`;
+  }
+  function openFixWord(i) {
+    if (fixState.mark[i] === "ok") return;
+    fixState.open = i;
+    renderFixPara();
+    const el = document.getElementById("fixInput");
+    el.focus();
+    el.setSelectionRange(el.value.length, el.value.length);
+  }
+  function closeFixWord(i, value) {
+    if (fixState.open !== i) return;
+    const v = fixClean(value);
+    fixState.open = -1;
+    if (!v || v === FIX_TOKENS[i].text) { delete fixState.typed[i]; delete fixState.mark[i]; }
+    else if (v !== fixState.typed[i]) { fixState.typed[i] = v; delete fixState.mark[i]; }
+    // Redraw after the tap that closed the box has landed on its button
+    setTimeout(() => { if (fixState.open === -1) renderFixPara(); }, 150);
+  }
+  function checkFixPara() {
+    const st = fixState, notes = [];
+    st.open = -1;
+    if (!Object.keys(st.typed).length) {
+      document.getElementById("fixFeedback").innerHTML = `<div class="feedback no">Tap a word in the paragraph and correct it first.</div>`;
+      renderFixPara();
+      return;
+    }
+    Object.keys(st.typed).map(Number).sort((a, b) => a - b).forEach(i => {
+      const t = FIX_TOKENS[i], typed = st.typed[i];
+      if (t.err < 0) {
+        st.mark[i] = "no";
+        notes.push(`<div class="feedback no">↩️ <strong>${t.text}</strong> was already correct. Tap it and change it back.</div>`);
+        return;
+      }
+      const e = FIX_ERRORS[t.err], ok = e.right.includes(typed);
+      st.mark[i] = ok ? "ok" : "no";
+      notes.push(ok
+        ? `<div class="feedback ok">✅ <strong>${e.wrong} → ${typed}</strong>: ${e.why} <em>(${e.skill})</em></div>`
+        : `<div class="feedback no">❌ <strong>${e.wrong}</strong> is a mistake, but <strong>${fixEsc(typed)}</strong> is not right yet. Try again! <em>(Hint: ${e.skill})</em></div>`);
+      // Like the quiz, only the first checked answer for each mistake is scored
+      if (!st.counted[i]) {
+        st.counted[i] = true;
+        gScore.answered++;
+        if (ok) gScore.correct++;
+        logAttempt({ set: "fixPara", section: "ENG Grammar", unitName: "Mixed Review: Unit 2 (Lessons 6–7) & Unit 3", prompt: "Fix the mistake (" + FIX_SETS[fixCur].title + "): " + e.wrong, answer: e.right[0] }, typed, ok);
+      }
+    });
+    saveGlobalScore();
+    updateGlobalScore();
+    renderFixPara();
+    const left = FIX_ERRORS.length - FIX_TOKENS.filter((t, i) => t.err >= 0 && st.mark[i] === "ok").length;
+    const head = left ? `<p><strong>${left} mistake${left > 1 ? "s" : ""} left to fix. Keep looking!</strong></p>` : `<p><strong>🎉 You fixed all 10 mistakes! Press New paragraph to try another one.</strong></p>`;
+    document.getElementById("fixFeedback").innerHTML = head + notes.join("");
+  }
+  function fixAnswerList(errors) {
+    return errors.map((e, i) => `${i + 1}. ${e.wrong} → <strong>${e.right[0]}</strong>: ${e.why} <em>(${e.skill})</em>`).join("<br>");
+  }
+  function showFixAnswers() {
+    const st = fixState;
+    st.open = -1;
+    st.typed = {};
+    st.mark = {};
+    FIX_TOKENS.forEach((t, i) => { if (t.err >= 0) { st.typed[i] = FIX_ERRORS[t.err].right[0]; st.mark[i] = "ok"; st.counted[i] = true; } });
+    renderFixPara();
+    document.getElementById("fixScore").textContent = "Answers shown";
+    document.getElementById("fixFeedback").innerHTML = `<div class="feedback ok" style="line-height:1.8">${fixAnswerList(FIX_ERRORS)}</div>`;
+  }
+  function fixPrintSets() {
+    const v = document.getElementById("gr2-which").value;
+    return v === "all" ? FIX_SETS : [FIX_SETS[+v]];
+  }
+  function fixParaPrint() {
+    const line = n => `<div style="width:48%;margin:9px 0">${n}. ______________ → ______________</div>`;
+    return fixPrintSets().map((set, k) => `<div${k > 0 ? ' class="key-page"' : ""}><h2>ENG Grammar Mixed Review: Unit 2 (Lessons 6–7) & Unit 3 — Fix the Paragraph: ${set.title}</h2>
+      <p>This paragraph has <strong>10 mistakes</strong> in possessive nouns and verbs. Cross out each mistake and write the correct word above it. Then list your corrections below.</p>
+      <p style="line-height:2.9;font-size:1.1em">${set.tokens.map(t => t.text).join("")}</p>
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between">${set.errors.map((e, i) => line(i + 1)).join("")}</div></div>`).join("");
+  }
+
+  function printGrammarReview2Shortcut() {
+    openPrintScreen();
+    document.getElementById("printSection").value = "grammarreview2";
+    document.getElementById("gr2-which").value = String(fixCur); // the story on screen
     updatePrintFields();
   }
 
@@ -33397,15 +33739,19 @@
       return;
     }
 
-    if (section === "vocab" || section === "vocabreview" || section === "readingreview" || section === "grammarreview" || section === "socialreview" || section === "sciencereview" || section === "mathreview") {
+    if (section === "vocab" || section === "vocabreview" || section === "vocabreview2" || section === "readingreview" || section === "grammarreview" || section === "grammarreview2" || section === "socialreview" || section === "sciencereview" || section === "mathreview") {
       const { unitIds, types } = section === "vocab" ? vocabPrintSelection()
         : section === "vocabreview" ? reviewPrintSelection()
+        : section === "vocabreview2" ? vocabReview2PrintSelection()
         : section === "grammarreview" ? grammarReviewPrintSelection()
+        : section === "grammarreview2" ? grammarReview2PrintSelection()
         : section === "socialreview" ? socialReviewPrintSelection()
         : section === "sciencereview" ? scienceReviewPrintSelection()
         : section === "mathreview" ? mathReviewPrintSelection() : readingReviewPrintSelection();
       if (!unitIds.length) { alert("Check at least one unit to print."); return; }
-      if (!types.length) { alert("Check at least one question type to print."); return; }
+      const withPara = section === "grammarreview2" && document.getElementById("gr2-para").checked;
+      if (section === "grammarreview2" && !document.getElementById("gr2-quiz").checked) types.length = 0;
+      if (!types.length && !withPara) { alert("Check at least one question type to print."); return; }
       // Split the chosen number of questions evenly across the question types.
       const countVal = document.getElementById("printCount").value;
       const total = types.reduce((n, t) => n + t.bank.length, 0);
@@ -33417,18 +33763,21 @@
         if (!moved) break;
       }
       const picked = types.map((t, i) => [t.title, t.bank, per[i]]).filter(t => t[2] > 0);
-      const sectionName = section === "readingreview" ? "Reading" : section === "grammarreview" ? "ENG Grammar" : section === "socialreview" ? "Social Studies" : section === "sciencereview" ? "Science" : section === "mathreview" ? "Math" : "Vocabulary Workshop";
+      const sectionName = section === "readingreview" ? "Reading" : section === "grammarreview" || section === "grammarreview2" ? "ENG Grammar" : section === "socialreview" ? "Social Studies" : section === "sciencereview" ? "Science" : section === "mathreview" ? "Math" : "Vocabulary Workshop";
       const unitName = section === "readingreview" ? "Review: Stories 1–5"
         : section === "grammarreview" ? "Mixed Review: Units 1–2"
+        : section === "grammarreview2" ? "Mixed Review: Unit 2 (Lessons 6–7) & Unit 3"
         : section === "socialreview" ? "Overall Quiz: Chapters 1 & 4"
         : section === "sciencereview" ? "Overall Quiz: Topics 1 & 2"
         : section === "mathreview" ? "Overall Quiz: Chapters 1 & 2"
         : section === "vocabreview" ? "Review: Units 1–4"
+        : section === "vocabreview2" ? "Mixed Review: Units 5–9"
         : unitIds.length === 1 ? UNITS[unitIds[0]].name
         : unitIds.map(id => UNITS[id].name.replace(/^Unit\s*/i, "")).reduce((a, b, i, arr) => a + (i === arr.length - 1 ? " & " : ", ") + b, "").replace(/^, /, "Units ");
 
       const keyParts = [];
-      const qParts = picked.map(([title, bank, n], ti) => {
+      if (withPara) fixPrintSets().forEach(set => keyParts.push(`<div style="break-inside:avoid"><h3>Fix the Paragraph: ${set.title}</h3><p style="line-height:1.6">${fixAnswerList(set.errors)}</p></div>`));
+      const qParts = (withPara ? fixParaPrint() : "") + picked.map(([title, bank, n], ti) => {
         const set = shuffle(bank).slice(0, n).map(q => {
           const opts = shuffle(q.options);
           return { ...q, opts, correctIdx: opts.indexOf(q.answer) };
@@ -33440,7 +33789,7 @@
           const bm = q.barModel ? `<p style="margin:6px 0 4px;font-style:italic">Sketch a bar model to solve, then fill in the blanks:</p>${q.barModel}` : "";
           return printQ(i+1, q.prompt, bm, opts);
         }).join("");
-        return `<div${ti > 0 ? ' class="key-page"' : ''}><h2>${sectionName} ${unitName} — ${title}</h2>${qs}</div>`;
+        return `<div${ti > 0 || withPara ? ' class="key-page"' : ''}><h2>${sectionName} ${unitName} — ${title}</h2>${qs}</div>`;
       }).join("");
 
       document.getElementById("printArea").innerHTML =
@@ -33496,7 +33845,7 @@
   // =========================================================================
   // ATTEMPT LOG + EXCEL EXPORT
   // =========================================================================
-  const SET_NAMES = { fill: "Fill in the Blank", syn: "Synonyms", ant: "Antonyms", storyQuiz: "Vocabulary Quiz", chapterQuiz: "Chapter Quiz", novelQuiz: "Novel Quiz", vocabReview: "Units 1–4 Review", readingReview: "Stories 1–5 Review", grammarReview: "Units 1–2 Mixed Review", socialReview: "Chapters 1 & 4 Overall Quiz", scienceReview: "Topics 1 & 2 Overall Quiz", mathReview: "Chapters 1 & 2 Overall Quiz" };
+  const SET_NAMES = { fill: "Fill in the Blank", syn: "Synonyms", ant: "Antonyms", storyQuiz: "Vocabulary Quiz", chapterQuiz: "Chapter Quiz", novelQuiz: "Novel Quiz", vocabReview: "Units 1–4 Review", vocabReview2: "Units 5–9 Mixed Review", readingReview: "Stories 1–5 Review", grammarReview: "Units 1–2 Mixed Review", grammarReview2: "Unit 2 (Lessons 6–7) & Unit 3 Mixed Review", fixPara: "Fix the Paragraph", socialReview: "Chapters 1 & 4 Overall Quiz", scienceReview: "Topics 1 & 2 Overall Quiz", mathReview: "Chapters 1 & 2 Overall Quiz" };
   let attemptLog = [];
   try { attemptLog = JSON.parse(localStorage.getItem("g4hub-log")) || []; } catch (e) {}
 
@@ -33565,7 +33914,9 @@
   renderGrid("subjectGrid", subjects, openSubject);
   renderGrid("unitGrid", units, openUnit);
   renderGrid("vocabReviewGrid", [{ id: "review14", icon: "📝", name: "Review Quiz: Units 1–4",
-    status: reviewWords().length + " words · review quiz", enabled: true }], openVocabReview);
+    status: reviewWords().length + " words · review quiz", enabled: true },
+    { id: "review59", icon: "📝", name: "Mixed Review: Units 5–9",
+    status: vr2Words().length + " words · " + REVIEW_SIZE + "-question mixed quiz", enabled: true }], g => g.id === "review59" ? openVocabReview2() : openVocabReview());
   renderGrid("storyGrid", stories, openStory);
   renderGrid("readingReviewGrid", [{ id: "rreview", icon: "📝", name: "Review Quiz: Stories 1–5",
     status: "30-question mixed quiz", enabled: true }], openReadingReview);
@@ -33578,8 +33929,12 @@
   renderGrid("mathReviewGrid", [{ id: "mreview", icon: "📝", name: "Overall Quiz: Chapters 1 & 2",
     status: CHAPTER_QUIZ_SIZE + "-question mixed quiz", enabled: true }], openMathReview);
   renderGrid("grammarUnitGrid", grammarUnits, openGrammarUnit);
+  document.getElementById("gr2-which").innerHTML = FIX_SETS.map((x, i) => `<option value="${i}">${i + 1}. ${x.title}</option>`).join("")
+    + `<option value="all">All ${FIX_SETS.length} paragraphs</option>`;
   renderGrid("grammarReviewGrid", [{ id: "greview", icon: "📝", name: "Mixed Review: Units 1–2",
-    status: GRAMMAR_QUIZ_SIZE + "-question mixed quiz", enabled: true }], openGrammarReview);
+    status: GRAMMAR_QUIZ_SIZE + "-question mixed quiz", enabled: true },
+    { id: "greview2", icon: "📝", name: "Mixed Review: Unit 2 (Lessons 6–7) & Unit 3",
+    status: GRAMMAR_QUIZ_SIZE + "-question mixed quiz", enabled: true }], g => g.id === "greview2" ? openGrammarReview2() : openGrammarReview());
   renderGrid("socialChapterGrid", socialChapters, openSocialChapter);
   renderGrid("socialReviewGrid", [{ id: "sreview", icon: "📝", name: "Overall Quiz: Chapters 1 & 4",
     status: SOCIAL_QUIZ_SIZE + "-question mixed quiz", enabled: true }], openSocialReview);
